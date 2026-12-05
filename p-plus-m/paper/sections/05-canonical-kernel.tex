@@ -1,0 +1,115 @@
+\section{The canonical kernel for every odd offset}\label{sec:canonical-kernel}
+
+Throughout this section $m = 2r - 1 \ge 3$ is odd, the index set is $I = \{0, \dots, 2r - 1\}$, and the notation is that of
+Section~\ref{sec:radial-reduction}. By Proposition~\ref{prop:radial-formula} everything about $A_{m-1}(N, 1)$ is contained in the
+\emph{canonical kernel}
+\[
+  \mathcal K_m(t, u) = K^{(0)}\bigl(t, u; \Lambda(\mathbf r), \Lambda(\mathbf r)\bigr),
+\]
+a formal power series in $t$, $u$ whose coefficients are polynomials in the radii. After three explicit exponential
+factors are split off, what remains is the \emph{normalised source} $C_m$, the object of the criterion in
+Section~\ref{sec:criterion}.
+
+\subsection{The normalised source}\label{subsec:normalised-source}
+
+By Lemma~\ref{lem:pair-blocks} the rows of $P$ and $Q$ on the canonical layer are indexed by sets of pairwise disjoint
+non-pair blocks whose complement $C$ is a union of canonical pairs. Three kinds of rows are special. The row
+with no non-pair block ($C = I$) contains no non-pair variable; its coefficient is $\sigma_r T$ in $P$, where
+$\sigma_r = -(-1)^r = (-1)^{r+1}$, and $T$ in $Q$. The row consisting of the whole index set ($C = \emptyset$) is
+$m!\, y_I$ in $P$ (since $-m_{2r} = (2r - 1)!$) and $y_I$ in $Q$. A \emph{single high boson} is a row with one block $B$
+and nothing else, so $B$ is a union of $h$ canonical pairs with $2 \le h \le r - 1$; its coefficients in $P$ and $Q$
+are $-m_{2h} (-1)^{r-h} s(B; C) \prod_{q \subseteq C} r_q$ and $s(B; C) \prod_{q \subseteq C} r_q$, where $q$ runs over the
+canonical pairs contained in $C$. The product of the two coefficients is $(2h - 1)!\, (-1)^{r-h} \prod_{q \subseteq C} \lambda_q$, and
+summing over $B$ gives
+\begin{equation}\label{eq:gm}
+  g_m(\lambda) = \sum_{q=1}^{r-2} (-1)^q\, (m - 2q)!\, e_q(\lambda),
+\end{equation}
+with $q = r - h$ the number of canonical pairs outside $B$. For instance $g_3 = 0$, $g_5 = -6 e_1$,
+$g_7 = -120 e_1 + 6 e_2$ and $g_9 = -5040 e_1 + 120 e_2 - 6 e_3$. The polynomial $g_m$ has integer coefficients and no
+constant term.
+
+\begin{lemma}\label{lem:normalised-source}
+Let $P'$ and $Q'$ be $P$ and $Q$ on the canonical layer without the row of the whole index set and the row without
+non-pair blocks, let $H_m = \langle e^{tP'}, e^{uQ'} \rangle_\np$, and let $C_m = e^{-tu\, g_m} H_m$. Then
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal K_m = \exp\bigl(m!\, tu + tu\, g_m + (\sigma_r t + u) T\bigr)\, C_m$;
+\item for all $a, b \ge 0$ there is $c_{a,b} \in \Q[\lambda_1, \dots, \lambda_r]$ with $[t^a u^b]\, C_m = T^{|a-b|}\, c_{a,b}$.
+\end{enumerate}
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+(a) The row without non-pair blocks is a scalar for the partial pairing, so it contributes the factor
+$e^{\sigma_r tT} e^{uT}$. The variable $y_I$ occurs in no other row, so the pairing factorises, and
+$\langle e^{t\, m!\, y_I}, e^{u y_I} \rangle = \sum_k (m!\, tu)^k k!/(k!)^2 = e^{m!\, tu}$. The definition of $C_m$ gives
+the remaining factor.
+(b) The proof of Lemma~\ref{lem:kind-degrees} applies to $P'$ and $Q'$, whose rows are rows of $P$ and $Q$: every
+monomial of $[t^a u^b] H_m$ has, in every index, degree at least $|a - b|$ and congruent to $a + b$ modulo $2$. On the
+canonical layer the degree in the two indices of the canonical pair $i$ is the exponent of $r_i$, so
+$[t^a u^b] H_m \in T^{|a-b|} \Q[\lambda]$. Multiplication by $e^{-tu\, g_m}$ shifts $a$ and $b$ by the same amount.
+\end{proof}
+
+Part (b) is the \emph{charge balance} of the source: in the coefficient of $t^a u^b$ every radius occurs to at least
+the power $|a - b|$. It gives the moment series of Section~\ref{sec:criterion} a factor $e_r^{|a-b|}$, which supplies the
+factorial divisibility of Lemma~\ref{lem:moment-integrality}.
+
+\subsection{Integrality in a box}\label{subsec:box-integrality}
+
+The coefficients of $H_m$ have factorial denominators, and Lemma~\ref{lem:exp-integrality} does not apply in general to $P'$ and $Q'$: on the
+canonical layer the single high bosons are monomials that consist of a single commuting variable. The next theorem shows that the exponential factor
+$e^{-tu\, g_m}$ removes every denominator $p$ that can occur below $2p$. It is a general statement about pairings of
+exponentials, and it rests on a translation identity: multiplication by a commuting variable is adjoint to the derivative,
+so the terms that are a single commuting variable can be moved into a shift of the variables. Let $p$ be a prime, $R$ a
+torsion-free commutative ring in which every integer prime to $p$ is invertible (below $R = \Z_{(p)}[r_1, \dots, r_r]$), and
+$\mathcal A = R[x_1, \dots, x_k] \otimes \bigwedge(\theta_1, \dots, \theta_\ell)$ with the normal pairing
+$\langle x^\nu \theta_J, x^{\nu'} \theta_{J'} \rangle = [\nu = \nu']\, [J = J'] \prod_j \nu_j!$, extended $R$-bilinearly; the pairings of
+exponentials below have coefficients in $R \otimes \Q$.
+
+\begin{theorem}\label{thm:box-integrality}
+Let $P, Q \in \mathcal A$ be sums of even monomials, none of them constant. Let $\ell_j$ and $q_j$ be the coefficients of the
+monomial $x_j$ in $P$ and $Q$, and $g_0 = \sum_j \ell_j q_j$. Then every coefficient of $t^a u^b$ with $0 \le a, b < 2p$ in
+\[
+  e^{-g_0 tu} \langle e^{tP}, e^{uQ} \rangle = e^{-g_0 tu} \sum_{a, b \ge 0} \frac{\langle P^a, Q^b \rangle}{a!\, b!}\, t^a u^b
+\]
+lies in $R$.
+\end{theorem}
+% Backing: [proved here].
+
+\begin{proof}
+Write $\ell = (\ell_j)$, $q = (q_j)$, $P_0 = P - \ell \cdot x$ and $Q_0 = Q - q \cdot x$. On each exterior part of the pairing,
+multiplication by $x_j$ is adjoint to $\partial/\partial x_j$, so $\langle e^{v \cdot x} f, h \rangle = \langle f, h(x + v) \rangle$ for a vector $v$ of
+commuting formal variables, and likewise with the two sides exchanged. Applying this with $v = t\ell$ and then with
+$v = uq$ gives
+\begin{equation}\label{eq:translation}
+  e^{-g_0 tu} \langle e^{tP}, e^{uQ} \rangle = \bigl\langle e^{t P_0(x + uq,\, \theta)},\, e^{u Q_0(x + t\ell,\, \theta)} \bigr\rangle.
+\end{equation}
+The translated monomials are even, so each exponential on the right is the product of the exponentials of its monomials,
+and a monomial with an odd variable occurs at most once. A monomial on the left without odd variables has the form
+$c\, t\, u^h x^\alpha$ with $c \in R$ and $|\alpha| + h \ge 2$, since $P_0$ has no constant term and no term that is a single $x_j$; on the
+right the form is $c'\, u\, t^{h'} x^\beta$ with $|\beta| + h' \ge 2$.
+
+Fix a term of the coefficient of $t^a u^b$ with $a, b < 2p$. Every monomial on the left contains $t$ exactly once, so the
+multiplicities on the left add up to at most $a$, and those on the right to at most $b$. Hence each side has at most one
+multiplicity $n \ge p$, and since $v_p(n!) = \lfloor n/p \rfloor \le 1$ for $n < 2p$, each side contributes at most one denominator
+$p$. The pairing contributes the numerator $\prod_j \nu_j!$, where $\nu$ is the common exponent of the commuting variables.
+If only the left side has a multiplicity $n \ge p$, of a monomial $c\, t\, u^h x^\alpha$, then $\alpha \ne 0$, because otherwise
+$h \ge 2$ and $b \ge hn \ge 2p$; since $\nu \ge n\alpha$ coordinatewise, $p$ divides $\prod_j \nu_j!$. The case of the right side alone
+is symmetric. If both sides have multiplicities $n, n' \ge p$, then $b \ge n' + hn$ and $a \ge n + h'n'$ force $h = h' = 0$, so
+$|\alpha| \ge 2$ and $v_p(\prod_j \nu_j!) \ge \sum_j \lfloor n \alpha_j/p \rfloor \ge 2$. In all cases the term lies in $R$.
+\end{proof}
+
+The box cannot be enlarged in either direction. Take $R = \Z_{(p)}$, and $P = xy$, $Q = x + y$ with two commuting variables.
+Then $g_0 = 0$, and \eqref{eq:translation} gives $\langle e^{txy}, e^{u(x+y)} \rangle = e^{tu^2}$, whose coefficient of $t^p u^{2p}$ is
+$1/p! \notin R$; exchanging $P$ and $Q$ gives the coefficient $1/p!$ at $t^{2p} u^p$.
+
+\begin{corollary}\label{cor:source-integrality}
+Let $p$ be a prime. Then $c_{a,b} \in \Z_{(p)}[\lambda_1, \dots, \lambda_r]$ for all $a, b < 2p$. In particular, for
+$p > m$ all coefficients $c_{a,b}$ with $a, b \le p + m$ are $p$-integral.
+\end{corollary}
+% Backing: [proved here].
+
+\begin{proof}
+Apply Theorem~\ref{thm:box-integrality} with $R = \Z_{(p)}[r_1, \dots, r_r]$, the non-pair variables as the $x_j$ and $\theta_j$, and
+$P'$, $Q'$ as $P$, $Q$. The rows are even, and $P'$, $Q'$ have no constant term. The monomials that are a single commuting variable are the single high bosons, so $g_0 = g_m$ by \eqref{eq:gm}. Hence
+$T^{|a-b|} c_{a,b} \in \Z_{(p)}[r]$, and dividing by the monomial $T^{|a-b|}$ keeps the coefficients.
+\end{proof}

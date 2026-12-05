@@ -1,0 +1,89 @@
+\section{Evaluation from the source}\label{sec:criterion}
+
+Theorem~\ref{thm:scalar-criterion} needs the coefficients $\phi_{m,k}$ with $k \le p + m$ modulo $p$. By the radial reduction they
+are radial moments of the source $C_m$, and since the coefficients of $C_m$ that enter are $p$-integral
+(Corollary~\ref{cor:source-integrality}), $C_m$ modulo $p$ suffices.
+
+Recall $\mathcal M_r = Z_r R_r$, so that $\mathcal M_r(\lambda^\beta) = \sum_\nu v_\nu \prod_i (\beta_i + \nu_i)!$ is an integer; it is applied
+coefficientwise to power series. By Lemma~\ref{lem:normalised-source} the source is a combination of the monomials
+$\mu = t^a u^b T^{|a-b|} \lambda^\alpha$; let $V_m$ be the free $\Z$-module on them. For such a monomial, with $d = |a - b|$ and
+$M = \max(a, b)$, put
+\[
+  H_\mu(z) = \sigma_r^{\max(b-a, 0)} \sum_{j, l \ge 0} \frac{\sigma_r^{\,j}\, \mathcal M_r\bigl(\lambda^\alpha e_r^{d+j} g_m^l\bigr)}{j!\,(j+d)!\,l!}\,
+  z^{M+j+l},
+\]
+and extend $F \mapsto H_F$ linearly to $V_m \otimes \Q$. The definition extends to formal series
+$F = \sum_{a,b} t^a u^b T^{|a-b|} f_{a,b}(\lambda)$ with $f_{a,b} \in \Q[\lambda_1, \dots, \lambda_r]$, such as $C_m$
+(Lemma~\ref{lem:normalised-source}(b)): only the pairs $a, b \le k$ contribute to the coefficient of $z^k$, and each $f_{a,b}$ has
+finitely many monomials. By the proof of
+Lemma~\ref{lem:source-moment-sum} below, $H_\mu$ is $\mathcal M_r$ applied to the part of $e^{z g_m + (\sigma_r t + u) T} \mu$ with equal powers
+of $t$ and $u$, written in $z = tu$. Because every radius occurs in $\mu$ to at least the power $d$, the factorials in the
+denominator are absorbed by the radial moment.
+
+\begin{lemma}\label{lem:moment-integrality}
+$H_\mu(z) \in \Z[[z]]$ for every monomial $\mu = t^a u^b T^{|a-b|} \lambda^\alpha$.
+\end{lemma}
+% Backing: [proved here]; Lean.
+
+\begin{proof}
+Write $g_m = \sum_{\eta \ne 0} g_\eta \lambda^\eta$ with $g_\eta \in \Z$; there is no constant term. Then
+$g_m^l/l! = \sum \prod_\eta (g_\eta^{a_\eta}/a_\eta!)\, \lambda^{\sum_\eta a_\eta \eta}$, the sum over the families $(a_\eta)$ with
+$\sum_\eta a_\eta = l$. For each $\eta$ choose a coordinate $i(\eta)$ with $\eta_{i(\eta)} \ge 1$, and put $A_i = \sum_{i(\eta) = i} a_\eta$.
+For an exponent $\nu$ of $\Delta_r^4$ the factorials in $\mathcal M_r$ have the arguments
+$b_i = \alpha_i + d + j + \nu_i + \sum_\eta a_\eta \eta_i \ge d + j + A_i$. Since $r \ge 2$, the inequalities $b_1 \ge (j + d) + A_1$,
+$b_2 \ge j + A_2$ and $b_i \ge A_i$ for $i \ge 3$ show that $\prod_i b_i!$ is divisible by $(j + d)!\, j! \prod_\eta a_\eta!$, because
+$x!/(y_1! \cdots y_k!)$ is an integer for $x \ge y_1 + \dots + y_k$.
+\end{proof}
+
+\begin{lemma}\label{lem:source-moment-sum}
+$H_{C_m} = Z_r\, \Phi_m$. For every $N$ the truncation $C_m^{\le N}$ of $C_m$ to $a, b \le N$ lies in $V_m \otimes \Q$, and
+$[z^k]\, H_{C_m^{\le N}} = Z_r\, \phi_{m,k}$ for $0 \le k \le N$.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+By Proposition~\ref{prop:radial-formula} and Lemma~\ref{lem:normalised-source}(a),
+\[
+  \frac{A_{m-1}(N, 1)}{N!} = R_r\bigl([t^N u^N]\, e^{m!\, z + z g_m} e^{(\sigma_r t + u) T} C_m\bigr),
+\]
+and all factors except $e^{(\sigma_r t + u)T}$ and
+$C_m$ depend on $t$ and $u$ only through $z = tu$. Hence only the \emph{diagonal part} of $C_m e^{(\sigma_r t + u)T}$ matters, the
+terms with equal powers of $t$ and $u$. For a monomial $t^a u^b$ with $a \ge b$ and $d = a - b$, the diagonal part of
+$t^a u^b e^{(\sigma_r t + u) T} = \sum_{i,k} \sigma_r^i T^{i+k} t^{a+i} u^{b+k}/(i!\, k!)$ consists of the terms $(i, k) = (j, j + d)$; for
+$a < b$ it consists of the terms $(i, k) = (j + d, j)$. Since $T^{2(d+j)} = e_r^{d+j}$, in both cases the diagonal part of
+$t^a u^b T^d e^{(\sigma_r t + u) T}$ is
+\[
+  \sigma_r^{\max(b-a, 0)} \sum_{j \ge 0} \sigma_r^{\,j}\, \frac{z^{M+j}\, e_r^{d+j}}{j!\, (j+d)!}.
+\]
+Expanding $e^{z g_m}$ (index $l$) and applying $\mathcal M_r$ gives $\sum_N Z_r\, A_{m-1}(N, 1)\, z^N/N! = e^{m!\, z} H_{C_m}(z)$, and
+Lemma~\ref{lem:phi} gives $H_{C_m} = Z_r \Phi_m$. Monomials with $\max(a, b) > N$ contribute only to the coefficients of $z^k$ with
+$k > N$.
+\end{proof}
+
+\begin{theorem}\label{thm:criterion}
+Let $m = 2r - 1 \ge 3$ be odd, $p > m$ prime and $c = m!$, and for $F \in V_m \otimes \Z_{(p)}$ put
+\[
+  W_{m,p}(F) = \sum_{j=0}^{p-1} (-1)^j\, j!\, c^{\,p-1-j}\, [z^{m+1+j}]\, H_F - \frac{c^m}{m}\, [z^0]\, H_F.
+\]
+Then $W_{m,p}(F) \in \Z_{(p)}$ depends modulo $p$ only on $F$ modulo $p$, the truncation $C_m^{\le p+m}$ of $C_m$ to $a, b \le p + m$
+lies in $V_m \otimes \Z_{(p)}$, and
+\[
+  \frac{D_{p+m}}{p^3} \equiv \frac{((m-1)!)^2}{Z_r}\, W_{m,p}\bigl(C_m^{\le p+m}\bigr) \pmod p.
+\]
+In particular, if $W_{m,p}(C_m^{\le p+m}) \not\equiv 0 \pmod p$, then $v_p(D_{p+m}) = 3$ and the Alon--Tarsi conjecture holds for
+$n = p + m$.
+\end{theorem}
+% Backing: [proved here], using [cited] [AT26, Theorem 7.4, Corollary 7.3]; Lean for the last step (from the conclusion of Lemma 6.2).
+
+\begin{proof}
+The weights $(-1)^j j!\, c^{p-1-j}$ and $c^m/m$ are integers, since $m$ divides $m!$, and $F \mapsto H_F$ maps $V_m$ to $\Z[[z]]$ by
+Lemma~\ref{lem:moment-integrality}. Hence $W_{m,p}$ is a $\Z_{(p)}$-linear map to $\Z_{(p)}$, and $W_{m,p}(pF) \equiv 0$. By
+Corollary~\ref{cor:source-integrality} the coefficients $c_{a,b}$ with $a, b \le p + m < 2p$ are $p$-integral, so
+$C_m^{\le p+m} \in V_m \otimes \Z_{(p)}$. By Lemma~\ref{lem:source-moment-sum} with $N = p + m$, $[z^k] H_{C_m^{\le N}} = Z_r \phi_{m,k}$ for
+$k \le N$, in particular $[z^0] H_{C_m^{\le N}} = Z_r$. With $c^{p-1-j} \equiv c^{-j} \pmod p$ this gives
+$W_{m,p}(C_m^{\le N}) \equiv Z_r \bigl( \sum_j (-1)^j j!\, c^{-j} \phi_{m,m+1+j} - c^m/m \bigr)$, and Theorem~\ref{thm:scalar-criterion} gives
+the claim. Every prime factor of $Z_r$ is at most $2r = m + 1$ (Lemma~\ref{lem:normalising-constant}), so $p$ does not divide $Z_r$.
+\end{proof}
+
+Using $[z^0] H_F$ instead of the constant $Z_r$ keeps $W_{m,p}$ linear, so it can be evaluated term by term on the monomials
+of $C_m$ modulo $p$.

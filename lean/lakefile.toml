@@ -1,0 +1,21 @@
+name = "alon-tarsi-p-plus"
+version = "0.1.0"
+defaultTargets = ["AlonTarsiPPlus"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+# Copied from the library of the paper "The Alon-Tarsi conjecture at orders 26, 94 and 118" (Common, four files).
+[[lean_lib]]
+name = "Common"
+roots = ["Common.DeterminantFormula", "Common.LatinSquare", "Common.PermanentFormula", "Common.WeightedPermanent"]
+
+# Copied from the library of the paper "The Alon-Tarsi conjecture at orders 26, 94 and 118" (AlonTarsiOrders, unchanged).
+[[lean_lib]]
+name = "AlonTarsiOrders"
+
+# The papers on the orders p + m.
+[[lean_lib]]
+name = "AlonTarsiPPlus"

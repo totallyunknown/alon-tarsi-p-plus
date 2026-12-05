@@ -1,0 +1,76 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{Background}\label{subsec:background}
+
+The sign of a Latin square is the product of the signs of its rows and columns read as
+permutations, and the Alon--Tarsi conjecture \cite{AT} states that for even $n$ the numbers of Latin squares
+of order $n$ with sign $+1$ and with sign $-1$ differ. Alon and Tarsi needed it for a statement on list colourings of
+graphs, Huang and Rota \cite{HR} connected it with Rota's basis conjecture, and the survey of Friedman and McGuinness
+\cite{FM} describes the main results. As in \cite[Section~1]{AT26} I use the form
+\[
+  D_n = [x_{11} x_{12} \cdots x_{nn}] \det(X)^n,
+\]
+so that $L_n^e - L_n^o = (-1)^{\binom n2} D_n$ by Janssen's identity \cite[Theorem~3.2]{Janssen}, and the conjecture for even $n$ is $D_n \ne 0$. It is
+known for $n = p - 1$ (Glynn \cite[Theorem~3.2]{Glynn}) and $n = p + 1$ (Drisko \cite[Theorem~9]{Drisko97}), $p$ an odd
+prime. Drisko's proof for $n = 2^r p$ \cite{Drisko98} relies on a doubling result of Zappa \cite{Zappa}, in which Glynn
+found a gap \cite[pp.~394--395]{Glynn}, so it does not establish these orders \cite[p.~7]{SW12}. In \cite{AT26} I added the orders
+$n = p + 3$ (for all primes $p < 10^6$ except $p = 59729$), the orders $n = p + 5$ (for all primes
+$7 \le p \le 300000$ except $p = 4787$), in particular $26$, $94$ and $118$, and showed that $120$ is the
+smallest even order for which the conjecture was still open \cite[Corollary~8.1]{AT26}.
+
+For $n = p + m$ with $2 \le m < p$ one has $v_p(n!\,(n-1)!) = 2$, where $v_p$ is the exponent of the largest power of $p$
+dividing an integer, and $D_n$ is divisible by $p^3$ \cite[Corollary~3.7]{SW12} (for odd
+$m$ with $3 \le m < p$ this is also part of \cite[Corollary~7.3]{AT26}). The method of \cite{AT26} determines the residue $D_n / p^3 \bmod p$.
+Its main tool is a pairing formula \cite[Theorem~7.4]{AT26}: a signed count of Latin rectangles with $m$ rows,
+$A_{m-1}(N,1)$, equals $\langle P^N, Q^N \rangle / N!$ for two fixed polynomials $P$, $Q$ in $2^{m+1} - 1$ variables, one
+for each nonempty subset of an index set of size $m + 1$; subsets of even size carry commuting variables, subsets
+of odd size anticommuting ones. For $m = 5$ this pairing was evaluated in closed form \cite[Theorem~7.13]{AT26};
+for $m = 7$ the concluding remarks of \cite{AT26} call the eight-index pairing ``the next challenge''.
+
+\subsection{Results}\label{subsec:results}
+
+The main result is a criterion that holds for every odd offset $m$ and every prime $p > m$ at once.
+
+\begin{theorem}\label{thm:intro-criterion}
+Let $m \ge 3$ be odd and $c = m!$. The power series $\Phi_m(z) = \sum_k \phi_{m,k} z^k$ of Section~\ref{subsec:scalar-criterion}, the
+pairing of \cite{AT26} without the variable of the whole index set, has integer coefficients and does not depend on any prime,
+and for every prime $p > m$
+\[
+  \frac{D_{p+m}}{p^3} \equiv \bigl((m-1)!\bigr)^2 \Bigl( \sum_{j=0}^{p-1} (-1)^j\, j!\, c^{-j}\, \phi_{m,m+1+j} - \frac{c^m}{m} \Bigr) \pmod p.
+\]
+In particular, if the right side is not $0$ modulo $p$, then $v_p(D_{p+m}) = 3$ and the Alon--Tarsi conjecture holds for
+$n = p + m$.
+\end{theorem}
+% Backing: [proved here], using [cited] [AT26, Theorem 7.4, Corollary 7.3]; Lean (= Theorem 2.6).
+
+The series $e^{m!\, z} \Phi_m(z)$ is the exponential generating function of the signed counts of Latin rectangles behind
+$D_{p+m}$ (Lemma~\ref{lem:phi}). The integrality of $\Phi_m$ follows from an elementary divisibility argument for factorials
+(Lemma~\ref{lem:exp-integrality}), and the proof of the congruence (Theorem~\ref{thm:scalar-criterion}) splits a sum of falling factorials
+at $k = m$. For $m = 5$ this is the criterion of \cite[Theorem~7.14]{AT26}, where the integrality came from a closed form. New compared
+with \cite{AT26} are the integrality for every odd $m$, which needs no closed form, and the evaluation described next. In
+addition, $\Phi_m$ is D-finite for every odd $m$ (Proposition~\ref{prop:d-finite}). Every
+even $n \ge 4$ that is not already covered by $p + 1$ has the form required here (Remark~\ref{rem:every-order}); whether the criterion
+decides a given order depends on whether the residue vanishes. Theorem~\ref{thm:intro-criterion} and the results it rests on are
+formalised in Lean and checked by the kernel (Section~\ref{sec:concluding}).
+
+To evaluate the criterion one needs $\phi_{m,k}$ for $k \le p + m$ modulo $p$. The rest of the paper expresses these coefficients as
+radial moments of a second object. I read the pairing as a Gaussian integral and integrate out everything that is not a pair variable. After
+averaging over the distinguished index, the diagonal coefficients of the result are invariant under the contragredient action
+of $\GL_{2r}$, $m = 2r - 1$, on the two antisymmetric matrices of pair variables, and on such invariants the pairing is the moment
+functional $R_r$ of $r$ radii with weight $\Delta(\lambda)^4 \exp(-\sum \lambda_i)$. Removing three explicit exponential factors
+leaves the \emph{source} $C_m$, a power series in two variables whose coefficients are polynomials in the radii. Its coefficients
+of $t^a u^b$ with $a, b < 2p$ are $p$-integral, by a translation argument (Theorem~\ref{thm:box-integrality}). Hence the required
+coefficients of $\Phi_m$ modulo $p$ are explicit $\mathbb F_p$-linear functions of $C_m$ modulo $p$, and the criterion becomes
+\[
+  \frac{D_{p+m}}{p^3} \equiv \frac{((m-1)!)^2}{Z_r}\, W_{m,p}\bigl(C_m^{\le p+m}\bigr) \pmod p
+\]
+with explicit integer weights and an integer $Z_r$ whose prime factors are at most $m + 1$ (Theorem~\ref{thm:criterion}). For $m = 3$
+the source is $C_3 = (1 - 2tu)^3 + \lambda_1 tu (1 - 2tu)$, and $\Phi_3 = (1 - 2z)(1 + 4z^3)/(1 + z)^4$ gives the residues of
+$D_8$, $D_{10}$ and $D_{14}$ (Section~\ref{sec:rem}). For every odd $m$, moreover, every coefficient of the kernel behind $C_m$ is a
+weighted Gaussian moment of a product of $r$ characteristic polynomials (Theorem~\ref{thm:gaussian-matrix}).
+
+Section~\ref{sec:ladder-pairing} recalls the pairing of \cite{AT26} and proves Theorem~\ref{thm:intro-criterion}, Sections~\ref{sec:symmetries}
+and~\ref{sec:radial-reduction} reduce the pair variables to $r$ radii, Section~\ref{sec:canonical-kernel} splits off the source and proves
+its integrality, and Section~\ref{sec:criterion} evaluates the criterion from the source. Section~\ref{sec:rem} treats $m = 3$,
+Section~\ref{sec:concluding} discusses larger offsets and open questions, and Appendix~\ref{sec:gaussian} gives the Gaussian
+matrix formula.

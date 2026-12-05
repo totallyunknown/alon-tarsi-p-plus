@@ -1,0 +1,47 @@
+/-
+Copyright (c) 2026 Nils Juenemann. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Nils Juenemann
+-/
+import AlonTarsiOrders.BEST
+import AlonTarsiOrders.CircuitDet
+import AlonTarsiOrders.CircuitPolynomial
+import AlonTarsiOrders.Classification
+import AlonTarsiOrders.ClassificationClosure
+import AlonTarsiOrders.ClassificationCycles
+import AlonTarsiOrders.ClassificationEGF
+import AlonTarsiOrders.ClassificationExpansion
+import AlonTarsiOrders.ClassificationGF
+import AlonTarsiOrders.ClassificationLeibniz
+import AlonTarsiOrders.ClassificationLetters
+import AlonTarsiOrders.ClassificationLocal
+import AlonTarsiOrders.ClassificationMarks
+import AlonTarsiOrders.ClassificationPowers
+import AlonTarsiOrders.ClassificationReduce
+import AlonTarsiOrders.ClassificationRestrict
+import AlonTarsiOrders.ClassificationSeries
+import AlonTarsiOrders.ClassificationSplit
+import AlonTarsiOrders.ClassificationStructure
+import AlonTarsiOrders.ClassificationTheta
+import AlonTarsiOrders.ClassificationTransfer
+import AlonTarsiOrders.ClassificationWeights
+import AlonTarsiOrders.ForestExpansion
+import AlonTarsiOrders.FullLayerReduction
+import AlonTarsiOrders.FullLayers
+import AlonTarsiOrders.LadderReduction
+import AlonTarsiOrders.LadderSum
+import AlonTarsiOrders.Lucas
+import AlonTarsiOrders.MainTheorems
+import AlonTarsiOrders.MatrixTree
+import AlonTarsiOrders.OrderTwentySix
+import AlonTarsiOrders.PadicDigits
+import AlonTarsiOrders.Pairing
+import AlonTarsiOrders.PairingAlgebra
+import AlonTarsiOrders.PairingCongruence
+import AlonTarsiOrders.PairingMobius
+import AlonTarsiOrders.PairingSign
+import AlonTarsiOrders.PairingTokens
+import AlonTarsiOrders.SecondDigit
+import AlonTarsiOrders.SignCancellation
+import AlonTarsiOrders.Unipotent
+import AlonTarsiOrders.Janssen

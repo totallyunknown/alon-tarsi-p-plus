@@ -1,0 +1,218 @@
+\section{The pairing and the scalar criterion}\label{sec:ladder-pairing}
+
+Throughout, $m = 2r - 1 \ge 3$ is an odd offset and $I = \{0, 1, \dots, 2r - 1\}$ is an index set of size $m + 1$.
+
+\subsection{The ladder congruence}\label{subsec:ladder-congruence}
+
+For $k \ge 0$, $N \ge 0$ and an integer $a$ let $A_k(N, a)$ be the signed count of \cite[Section~7.1]{AT26}: the
+sum of $\prod_i (-1)^{c(\sigma_i)} \det(aI + P_{\sigma_1} + \dots + P_{\sigma_k})$ over the $k$-tuples of
+pairwise arc-disjoint derangements of $[N]$; here $k = m - 1$ and $a = 1$. Let $U_n = D_n/(n!\,(n-1)!)$ for even $n$ be the
+normalised count of \cite{AT26}. The ladder congruence is \cite[Corollary~7.3]{AT26}.
+
+\begin{proposition}\label{prop:ladder-congruence}
+Let $m \ge 3$ be odd, $p > m$ prime and $n = p + m$. Then $p \mid A_{m-1}(n, 1)$ and
+\[
+  \frac{D_n}{p^3} \equiv \frac{(m-1)!}{m}\, \frac{A_{m-1}(n, 1)}{p}, \qquad
+  \frac{U_n}{p} \equiv \frac{A_{m-1}(n, 1)}{m \cdot m! \cdot p} \pmod p.
+\]
+\end{proposition}
+% Backing: [cited] [AT26, Corollary 7.3]; the second form uses n!/p = -m!, (n-1)!/p = -(m-1)! mod p; Lean (AT26 library).
+
+\begin{proposition}\label{prop:small-counts}
+$A_{m-1}(0, 1) = 1$ and $A_{m-1}(N, 1) = 0$ for $1 \le N \le m$.
+\end{proposition}
+% Backing: elementary; Lean.
+
+\begin{proof}
+For $1 \le N < m$ the sum is empty: $m - 1$ pairwise arc-disjoint derangements give every vertex $m - 1$
+distinct images different from itself, which needs $N \ge m$. For $N = m$ the identity and the $m - 1$
+derangements fill the all-ones matrix $J_m$, and $\det(J_m) = 0$ (as in the proof of
+\cite[Theorem~7.5]{AT26}).
+\end{proof}
+
+\subsection{The pairing}\label{subsec:pairing}
+
+For every nonempty subset $B$ of $I$ there is a variable $z_B$: commuting ($y_B$) if $|B|$
+is even, anticommuting ($\theta_B$) if $|B|$ is odd. Fix a total order of the nonempty subsets. For a
+set partition $\tau$ of $I$ let $z^\tau$ be the product of its block variables in this order and $s(\tau)$
+the sign of the permutation of $I$ obtained by writing the blocks in this order, each block
+increasing. (This sign is called $\varepsilon(\tau)$ in \cite{AT26}.) The product
+$s(\tau) z^\tau$ does not depend on the order of the blocks: swapping adjacent blocks $B$, $C$ changes both the sign of
+the word and the product of the block variables by $(-1)^{|B||C|}$. Let $\mathrm{wt}(\tau) = \prod_{B \in \tau} m_{|B|}$ with
+$m_k = (-1)^{k-1} (k-1)!$. Put
+\begin{equation}\label{eq:ptilde-q}
+  \Pt = -\sum_\tau \mathrm{wt}(\tau)\, s(\tau)\, z^\tau, \qquad Q = \sum_\tau s(\tau)\, z^\tau,
+\end{equation}
+both sums over all set partitions of $I$, and for $i \in I$ let $P_{(i)}$ be the part of $\Pt$ over the
+partitions in which $\{i\}$ is not a block. $P = P_{(0)}$ is the polynomial of \cite[Section~7.2]{AT26}. All
+monomials of $\Pt$ and $Q$ contain an even number of odd variables ($|I|$ is even), so they
+commute with each other. A \emph{normal monomial} is a product $y^\alpha \theta_J$ of a monomial in the even variables and
+the odd variables of a set $J$ of odd blocks in the fixed order. The bilinear pairing $\langle \cdot, \cdot \rangle$ on normal monomials is
+\[
+  \langle y^\alpha \theta_J, y^\beta \theta_{J'} \rangle = [\alpha = \beta]\, [J = J'] \prod_B \alpha_B!.
+\]
+
+The pairing formula is \cite[Theorem~7.4]{AT26} with $k = m - 1$.
+
+\begin{theorem}\label{thm:pairing-formula}
+For every $N \ge 0$, $\langle P^N, Q^N \rangle = N!\, A_{m-1}(N, 1)$.
+\end{theorem}
+% Backing: [cited] [AT26, Theorem 7.4] with k = m - 1 (k even, so the second statement applies); Lean (AT26 library).
+
+It is convenient to pass to exponential generating functions. Let $t$, $u$ be commuting formal
+variables and $z = tu$. Every partition monomial contains, for each index $k \in I$, exactly one variable $z_B$ with $k \in B$, so every
+monomial of $P^N$ contains $N$ such variables and every monomial of $Q^M$ contains $M$. A nonzero pairing needs equal
+monomials, hence $\langle P^N, Q^M \rangle = 0$ for $N \ne M$, and
+\begin{equation}\label{eq:egf-pairing}
+  \sum_N A_{m-1}(N, 1) \frac{z^N}{N!} = \sum_{N,M} \frac{t^N u^M \langle P^N, Q^M \rangle}{N!\, M!}
+    =: \langle e^{tP}, e^{uQ} \rangle.
+\end{equation}
+
+\subsection{An integer series and the criterion}\label{subsec:scalar-criterion}
+
+The variable $y_I$ of the whole index set occurs in only one monomial of $P$ and of $Q$, the one for the partition with a
+single block, with the coefficients $m!$ (since $-m_{2r} = (2r - 1)!$) and $1$. Splitting it off leaves a power series with
+integer coefficients, and the residue of $D_{p+m}/p^3$ becomes a finite sum of factorials times its coefficients. The
+integrality is a general fact about pairings of exponentials.
+
+\begin{lemma}\label{lem:exp-integrality}
+Let $F$ and $G$ be polynomials with integer coefficients in the variables $z_B$ whose monomials all contain an even number of
+odd variables. Assume that neither has a constant term or a monomial that consists of a single even variable. Then
+$a!\, b!$ divides $\langle F^a, G^b \rangle$ for all $a, b \ge 0$, that is, $\langle e^{tF}, e^{uG} \rangle \in \Z[[t, u]]$.
+\end{lemma}
+% Backing: [proved here]; Lean.
+
+\begin{proof}
+The monomials of $F$ commute, so $e^{tF}$ is the product of the exponentials of the monomials of $F$, and the same holds
+for $G$. A monomial that contains an odd variable squares to zero, so it occurs at most once in a nonzero product. The
+coefficient of $t^a u^b$ is therefore a sum of terms given by multiplicities $a_\mu$ of the monomials $\mu$ of $F$ and $b_\rho$ of
+the monomials $\rho$ of $G$. Up to sign and an integer factor, a term that pairs to a nonzero number is
+\[
+  \frac{M}{D_L D_R}, \qquad M = \prod_B \nu_B!, \quad D_L = \prod_\mu a_\mu!, \quad D_R = \prod_\rho b_\rho!,
+\]
+where $\nu_B$ is the common exponent of $y_B$ on the two sides. If $\mu$ has the exponent $e_{B\mu}$ in $y_B$, then
+$\nu_B = \sum_\mu e_{B\mu} a_\mu$, and since multinomial coefficients are integers, $\nu_B!$ is divisible by
+$\prod_\mu (e_{B\mu} a_\mu)!$ and hence by $\prod_\mu (a_\mu!)^{e_{B\mu}}$. A monomial with $a_\mu \ge 2$ contains no odd variable, so by
+assumption its degree $\sum_B e_{B\mu}$ is at least $2$. Hence $D_L^2$ divides $M$, and in the same way $D_R^2$ divides $M$.
+Comparing the exponent of each prime shows that $D_L D_R$ divides $\operatorname{lcm}(D_L^2, D_R^2)$, which divides $M$, so every term
+is an integer.
+\end{proof}
+
+Put $\overline P = P - m!\, y_I$, $\overline Q = Q - y_I$ and
+\begin{equation}\label{eq:phi}
+  \Phi_m(z) = \sum_{k \ge 0} \frac{\langle \overline P^{\,k}, \overline Q^{\,k} \rangle}{(k!)^2}\, z^k = \sum_{k \ge 0} \phi_{m,k}\, z^k.
+\end{equation}
+
+\begin{lemma}\label{lem:phi}
+$\Phi_m \in \Z[[z]]$, and
+\[
+  e^{m!\, z}\, \Phi_m(z) = \sum_{N \ge 0} A_{m-1}(N, 1)\, \frac{z^N}{N!}, \qquad
+  \phi_{m,k} = \frac{(-m!)^k}{k!} \quad (0 \le k \le m).
+\]
+\end{lemma}
+% Backing: [proved here]; Lean.
+
+\begin{proof}
+Every other set partition of $I$ has at least two blocks, so $\overline P$ and $\overline Q$ satisfy the assumptions of
+Lemma~\ref{lem:exp-integrality}. By the same count as for $P$ and $Q$, $\langle \overline P^{\,a}, \overline Q^{\,b} \rangle = 0$ for $a \ne b$, so $\langle e^{t\overline P}, e^{u\overline Q} \rangle = \Phi_m(tu)$, and its coefficients are integers.
+Since $y_I$ occurs in neither $\overline P$ nor $\overline Q$, the pairing factorises, and
+$\langle e^{t\, m!\, y_I}, e^{u y_I} \rangle = \sum_k (m!\, tu)^k\, k!/(k!)^2 = e^{m!\, tu}$. Hence
+$\langle e^{tP}, e^{uQ} \rangle = e^{m!\, z}\, \Phi_m(z)$, and \eqref{eq:egf-pairing} gives the identity. By
+Proposition~\ref{prop:small-counts} its right side is $1 + O(z^{m+1})$, so $\Phi_m = e^{-m!\, z} + O(z^{m+1})$. The identity
+determines $\Phi_m$, so $\Phi_m$ does not depend on the order of the subsets.
+\end{proof}
+
+The criterion follows by splitting the falling factorials of $N = p + m$ at $k = m$: the coefficients with $k \le m$ are
+known, and every later term contains exactly one factor $p$.
+
+\begin{theorem}\label{thm:scalar-criterion}
+Let $m \ge 3$ be odd, $p > m$ prime and $c = m!$. Then
+\[
+  \frac{D_{p+m}}{p^3} \equiv \bigl((m-1)!\bigr)^2 \Bigl( \sum_{j=0}^{p-1} (-1)^j\, j!\, c^{-j}\, \phi_{m,m+1+j} - \frac{c^m}{m} \Bigr) \pmod p.
+\]
+The right side depends only on $\phi_{m,m+1}, \dots, \phi_{m,p+m}$ modulo $p$. If it is not $0$ modulo $p$, then $v_p(D_{p+m}) = 3$
+and the Alon--Tarsi conjecture holds for $n = p + m$.
+\end{theorem}
+% Backing: [proved here], using [cited] [AT26, Theorem 7.4, Corollary 7.3]; Lean.
+
+\begin{proof}
+Put $N = p + m$ and $A = A_{m-1}(N, 1)$. Comparing the coefficients of $z^N$ in Lemma~\ref{lem:phi} gives
+\[
+  A = \sum_{k=0}^N (N)_k\, c^{N-k}\, \phi_{m,k}, \qquad (N)_k = \frac{N!}{(N-k)!}.
+\]
+For $k \le m$ Lemma~\ref{lem:phi} gives $(N)_k\, c^{N-k} \phi_{m,k} = (-1)^k \binom Nk c^N$, and since $m$ is odd,
+\[
+  \sum_{k=0}^m (-1)^k \binom Nk = (-1)^m \binom{N-1}{m} = -\frac{p\, (p+1) \cdots (p+m-1)}{m!}.
+\]
+The part of $A$ with $k \le m$ is $c^N$ times this sum. It is divisible by $p$, and after division by $p$ it is congruent to
+$-c^N/m \equiv -c^{m+1}/m$ modulo $p$, by Fermat's theorem.
+For $k = m + 1 + j$ with $0 \le j \le p - 1$ the falling factorial $(N)_k = (p + m) \cdots (p + 1)\, p\, (p - 1) \cdots (p - j)$
+contains exactly one factor $p$, and $(N)_k/p \equiv c\, (-1)^j j! \pmod p$; moreover $c^{N-k} = c^{p-1-j} \equiv c^{-j}$. Since the
+$\phi_{m,k}$ are integers (Lemma~\ref{lem:phi}), $p$ divides $A$ and
+\[
+  \frac{A}{p} \equiv c \Bigl( \sum_{j=0}^{p-1} (-1)^j\, j!\, c^{-j}\, \phi_{m,m+1+j} - \frac{c^m}{m} \Bigr) \pmod p.
+\]
+Proposition~\ref{prop:ladder-congruence} multiplies this by $(m-1)!/m$, and $c\, (m-1)!/m = ((m-1)!)^2$, which is prime to $p$.
+\end{proof}
+
+For $m = 5$ the series $\Phi_5$ is the series $H$ of \cite[Section~7.5]{AT26}, and Theorem~\ref{thm:scalar-criterion} is
+\cite[Theorem~7.14]{AT26}; there the integrality of $H$ came from its closed form. Section~\ref{sec:rem} gives $\Phi_3$ in closed
+form.
+
+\begin{remark}\label{rem:every-order}
+Every even $n \ge 4$ with $n - 1$ composite has the form $n = p + m$ required in Theorem~\ref{thm:scalar-criterion}: by Bertrand's
+postulate there is a prime $p$ with $n/2 < p < n$, and $m = n - p$ is odd with $m < p$, and $m \ne 1$ since $n - 1$ is composite.
+Hence the criterion excludes no even order that is not already covered by $p + 1$ \cite{Drisko97}; whether it decides a
+given order depends on whether the residue vanishes.
+\end{remark}
+% Backing: [proved here], using Bertrand's postulate (classical); Lean.
+
+\subsection{Blocks and rows}\label{subsec:blocks-rows}
+
+I call the variables of the
+two-element sets \emph{pair variables}, those of the even sets of size at least $4$ \emph{high bosons}, those of the odd
+sets of size at least $3$ \emph{high fermions}, and the $\theta_{\{i\}}$ \emph{singletons}.
+
+The \emph{canonical pairs} are $\{2i-2, 2i-1\}$, numbered $i = 1, \dots, r$. Let $J_2 = \begin{psmallmatrix} 0 & 1\\ -1 & 0 \end{psmallmatrix}$ and
+$\Lambda(\mathbf r) = \diag(r_1 J_2, \dots, r_r J_2)$ with $\mathbf r = (r_1, \dots, r_r)$. On $\Lambda(\mathbf r)$ the pair variable
+$y_{2i-2, 2i-1}$ takes the value $r_i$ and all other pair variables vanish; I call this specialisation the \emph{canonical
+layer}. Put $\lambda_i = r_i^2$ and $T = r_1 \cdots r_r = \pf(\Lambda(\mathbf r))$.
+
+For the later sections a closed formula in which the pair blocks are summed is more useful than the
+coefficients of single partition monomials. Call a block
+of size different from $2$ a \emph{non-pair block}. For a set of pairwise disjoint non-pair blocks
+$B_1, \dots, B_k$ (listed in the fixed order of the subsets) let $C = I \setminus (B_1 \cup \dots \cup B_k)$, let
+$s(B_1, \dots, B_k; C)$ be the sign of the word $B_1, \dots, B_k, C$ (each block and $C$ increasing), and let
+$Y_C$ be the principal submatrix of the antisymmetric matrix $Y = (y_{ij})$ on $C$, with $\pf(Y_\emptyset) = 1$ and
+$\pf(Y_C) = 0$ for odd $|C|$.
+
+\begin{lemma}\label{lem:pair-blocks}
+\begin{align*}
+  Q &= \sum s(B_1, \dots, B_k; C)\, \pf(Y_C)\, z_{B_1} \cdots z_{B_k},\\
+  \Pt &= -\sum \Bigl( \prod_i m_{|B_i|} \Bigr) (-1)^{|C|/2}\, s(B_1, \dots, B_k; C)\, \pf(Y_C)\, z_{B_1} \cdots z_{B_k},
+\end{align*}
+both sums over all sets of pairwise disjoint non-pair blocks whose complement $C$ has even cardinality ($k = 0$
+included). On the canonical
+layer $Y = \Lambda(\mathbf r)$, $\pf(Y_C)$ is the product of the $r_q$ over the canonical pairs $q$
+contained in $C$ if $C$ is a union of canonical pairs, and $0$ otherwise.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+Group the set partitions $\tau$ of $I$ by their non-pair blocks; the pair blocks of $\tau$ form a
+perfect matching $\pi$ of $C$. Since the order of the blocks does not matter, $s(\tau) z^\tau = s' z_{B_1} \cdots z_{B_k} \prod_{E \in \pi} y_E$, where
+$s'$ is the sign of the word $B_1, \dots, B_k$ followed by the pairs of $\pi$ (the pair variables are even
+and commute with everything). This sign is $s(B_1, \dots, B_k; C)$ times the sign of the word of $\pi$ as
+a rearrangement of $C$, and the sum over $\pi$ of the latter times $\prod y_E$ is $\pf(Y_C)$. In $\Pt$ every
+block contributes its factor $m_{|B|}$, and each of the $|C|/2$ pairs contributes $m_2 = -1$. On the
+canonical layer the only nonzero entries of $Y_C$ are $y_{2q-2, 2q-1} = r_q$ for the canonical pairs $q$
+inside $C$; so $\pf(Y_C) = 0$ unless $C$ is a union of canonical pairs, and then the only matching is the
+one into canonical pairs, whose word in increasing order is $C$ itself (sign $+1$).
+\end{proof}
+
+On the canonical layer, which is all that the later sections use, I call the terms of Lemma~\ref{lem:pair-blocks} the
+\emph{rows} of $\Pt$ and $Q$: there is one row for each set of pairwise disjoint non-pair blocks whose complement is a
+union of canonical pairs, and its coefficient is an integer times a product of radii.
+Throughout, the pairing will be applied with the left argument built from $\Pt$ (or $P$) and the
+right argument from $Q$, and I distinguish the two sides by a prime: the left polynomial is written
+in variables $z_B$, the right one in variables $z'_B$. The pairing contracts $z_B$ with $z'_B$.

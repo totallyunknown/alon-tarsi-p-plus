@@ -1,0 +1,10 @@
+# build artefacts
+.lake/
+build/
+*/paper/build/
+arxiv.tar.gz
+.DS_Store
+# internal notes and files, one tmp/ per paper and one at the top (README.md files are the public versions)
+tmp/
+*/tmp/
+*.o

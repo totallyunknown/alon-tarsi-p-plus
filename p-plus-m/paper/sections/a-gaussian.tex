@@ -1,0 +1,128 @@
+\section{A Gaussian matrix formula}\label{sec:gaussian}
+
+This appendix is not needed for the criterion. It gives a second description of $\mathcal K_m$, which replaces all $2^{2r} - 1$ variables by a matrix of Gaussian variables. Let
+$\mathbb E$ denote the Gaussian moment functional on polynomials in independent variables $X_{\alpha\beta}$:
+$\mathbb E[\prod X_{\alpha\beta}^{k_{\alpha\beta}}] = \prod \mu_{k_{\alpha\beta}}$ with $\mu_k = (k - 1)!!$ for even $k$ (so $\mu_0 = 1$) and $\mu_k = 0$ for odd
+$k$. The determinant of an empty matrix is $1$. Let $J$ be the all-ones matrix of the size of $X$.
+
+\begin{theorem}\label{thm:gaussian-matrix}
+Let $a, b \ge 0$, $d = |a - b|$, and let $X$ be the $a \times b$ matrix of the variables $X_{\alpha\beta}$. Put
+$\Delta_i = \det(X^T X - \lambda_i I_b)$ and $\Delta_* = \det((X - J)^T X - \lambda_1 I_b)$ if $a \ge b$, and
+$\Delta_i = \det(X X^T - \lambda_i I_a)$ and $\Delta_* = \det((X - J) X^T - \lambda_1 I_a)$ if $a < b$. Then
+\[
+  [t^a u^b]\, \mathcal K_m = \frac{(-1)^{a + r \max(a-b, 0)}\, T^d}{a!\, b!}\;
+  \mathbb E\Bigl[ \prod_{\alpha, \beta} (1 + X_{\alpha\beta})\; \Delta_* \prod_{i=2}^r \Delta_i \Bigr].
+\]
+In particular, for $a = b = N$,
+\[
+  [t^N u^N]\, \mathcal K_m = \frac{(-1)^N}{(N!)^2}\, \mathbb E\Bigl[ \prod_{\alpha, \beta} (1 + X_{\alpha\beta})\,
+  \det\bigl((X - J) X^T - \lambda_1 I_N\bigr) \prod_{i=2}^r \det\bigl(X X^T - \lambda_i I_N\bigr) \Bigr].
+\]
+\end{theorem}
+% Backing: [proved here]; [computed] check against P* for r = 4, a, b <= 3.
+
+For $a = b$ the two cases agree, since $\det(A^T B - \lambda I) = \det(A B^T - \lambda I)$ for square matrices $A$, $B$; the
+special case is written in the second form.
+
+The proof uses one exterior algebra per factor (a ``replica'') and the following count for a single canonical pair.
+
+\begin{lemma}\label{lem:one-pair}
+Let $a, b \ge 0$, $d = |a - b|$, let $A$, $A'$ be $a \times b$ matrices and $\rho$ a scalar in a commutative $\Q$-algebra.
+In the ordinary tensor product of the exterior algebras on $x_1, x'_1, \dots, x_a, x'_a$ and on $y_1, y'_1, \dots, y_b, y'_b$,
+the coefficient of $\prod_\alpha x_\alpha x'_\alpha \otimes \prod_\beta y_\beta y'_\beta$ in
+\[
+  \exp\Bigl( \sum_{\alpha, \beta} \bigl(A_{\alpha\beta}\, x_\alpha \otimes y_\beta + A'_{\alpha\beta}\, x'_\alpha \otimes y'_\beta\bigr)
+  - \rho \sum_\alpha x_\alpha x'_\alpha \otimes 1 + \rho \sum_\beta 1 \otimes y_\beta y'_\beta \Bigr)
+\]
+is $(-1)^{a-b} \rho^d \det(A^T A' - \rho^2 I_b)$ if $a \ge b$ and $\rho^d \det(A A'^T - \rho^2 I_a)$ if $a < b$.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+All summands of the exponent are even, commute and square to zero, so the exponential is the product of the factors
+$1 + (\text{summand})$. A product of summands that gives the top monomial covers a set $S$ of $k$ indices $\alpha$ and a
+set $T$ of $k$ indices $\beta$ by cross terms, through bijections $\sigma, \tau\colon S \to T$ for the unprimed and the primed
+variables, and covers the other indices by the $\rho$-terms. Since $x_\alpha x'_\alpha$ is even,
+$\prod_{\alpha \in S} (x_\alpha \otimes y_{\sigma\alpha})(x'_\alpha \otimes y'_{\tau\alpha}) = \prod_{\alpha \in S} x_\alpha x'_\alpha \otimes \prod_{\alpha \in S} y_{\sigma\alpha} y'_{\tau\alpha}$, and
+reordering the second factor into $\prod_{\beta \in T} y_\beta y'_\beta$ costs $\sgn \sigma \sgn \tau$. The coefficient is therefore
+\[
+  \sum_{k} (-\rho)^{a-k} \rho^{b-k} \sum_{|S| = |T| = k} \det A_{S,T} \det A'_{S,T}.
+\]
+For $a \ge b$ the prefactor is $(-1)^{a-b} \rho^d (-\rho^2)^{b-k}$, and by the Cauchy--Binet formula the inner sum over $S$
+is the principal minor of $A^T A'$ on $T$; the expansion of $\det(A^T A' - \rho^2 I_b)$ into principal minors gives the
+claim. The case $a < b$ is the same with the prefactor $\rho^d (-\rho^2)^{a-k}$ and the principal minors of $A A'^T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:gaussian-matrix}]
+Take $a$ copies of the exterior algebra of Section~\ref{sec:symmetries}, all inside one exterior algebra $E$ on generators
+$\xi_{\alpha i}$ ($1 \le \alpha \le a$, $i \in I$), and $b$ copies inside $E'$ on generators $\eta_{\beta i}$; write $\xi_{\alpha, B}$ and
+$\eta_{\beta, B}$ for the products over $i \in B$ in increasing order. By Lemma~\ref{lem:top-coefficient}, and since $P = P_{(0)}$ is
+$\Pt$ with $\theta_{\{0\}} = 0$,
+\[
+  P^a = (-1)^a\, [\Xi] \exp\Bigl( \sum_{B \ne \{0\}} m_{|B|}\, z_B \otimes \sum_\alpha \xi_{\alpha, B} \Bigr), \qquad
+  Q^b = [\Xi'] \exp\Bigl( \sum_{B} z_B \otimes \sum_\beta \eta_{\beta, B} \Bigr),
+\]
+with $\Xi = \prod_\alpha \xi_{\alpha, I}$ and $\Xi' = \prod_\beta \eta_{\beta, I}$: the summands for different copies commute, and
+$\xi_{\alpha, I}$ is even, so the top coefficient of the product is the product of the top coefficients. Extend the partial
+pairing to coefficients in $E$ and $E'$, with values in the ordinary tensor product $E \otimes E'$. For a single
+non-pair variable $z_B$ with coefficients $\omega$ on the left and $\omega'$ on the right, of the parity of $|B|$,
+$\langle e^{z_B \otimes \omega}, e^{z_B \otimes \omega'} \rangle = \sum_k k!\, (\omega \otimes \omega')^k/(k!)^2 = e^{\omega \otimes \omega'}$ if $z_B$ is even,
+and $1 + \omega \otimes \omega' = e^{\omega \otimes \omega'}$ if it is odd; expanding over the variables in the fixed order, the pairing of the
+two exponentials is the product of these factors, which commute. The pair variables stay as coefficients.
+
+Put $v_{\alpha\beta i} = \xi_{\alpha i} \otimes \eta_{\beta i}$. These elements commute and square to zero, and
+$\xi_{\alpha, B} \otimes \eta_{\beta, B} = \prod_{i \in B} v_{\alpha\beta i}$. With $U_{\alpha\beta} = \sum_i v_{\alpha\beta i}$ the sum over all
+blocks of size $k$ of these products is $U_{\alpha\beta}^k/k!$, so
+\[
+  \sum_{B \ne \emptyset} m_{|B|} \prod_{i \in B} v_{\alpha\beta i} = \sum_{k \ge 1} \frac{(-1)^{k-1}}{k}\, U_{\alpha\beta}^k = \log(1 + U_{\alpha\beta}).
+\]
+The non-pair blocks omit the pairs, which contribute $m_2 U_{\alpha\beta}^2/2$, and on the left the singleton $\{0\}$.
+Hence the contraction of the non-pair variables is
+\[
+  \prod_{\alpha, \beta} (1 + U_{\alpha\beta})\, e^{U_{\alpha\beta}^2/2} \cdot \exp\Bigl(-\sum_{\alpha, \beta} v_{\alpha\beta 0}\Bigr)
+  = \mathbb E\Bigl[ \prod_{\alpha, \beta} (1 + X_{\alpha\beta}) \exp\Bigl( \sum_{\alpha, \beta, i} (X_{\alpha\beta} - [i = 0])\, v_{\alpha\beta i} \Bigr) \Bigr],
+\]
+by $\mathbb E[(1 + X) e^{UX}] = (1 + U) e^{U^2/2}$ for a nilpotent $U$ (expand and use $\mu_{2k} = (2k)!/(2^k k!)$).
+On the canonical layer the pair variables add $-\sum_i r_i \sum_\alpha \xi_{\alpha, 2i-2}\, \xi_{\alpha, 2i-1}$ on the left (the
+factor $m_2 = -1$) and $\sum_i r_i \sum_\beta \eta_{\beta, 2i-2}\, \eta_{\beta, 2i-1}$ on the right. The exponent is now a sum of $r$
+commuting even parts, one for each canonical pair, and $\Xi = \prod_i \prod_\alpha \xi_{\alpha, 2i-2}\, \xi_{\alpha, 2i-1}$, similarly
+for $\Xi'$. Hence the top coefficient is the product over $i$ of the coefficients of Lemma~\ref{lem:one-pair} with
+$\rho = r_i$, $A' = X$, and $A = X$ except for the pair containing $0$, where $A = X - J$. With
+$[t^a u^b]\, \mathcal K_m = \langle P^a, Q^b \rangle_\np/(a!\, b!)$ this is the theorem.
+\end{proof}
+
+For the moment functional only the symmetrisation in $\lambda$ matters, because $R_r$ is symmetric. It has a closed form
+without the distinguished index. Let $\operatorname{Sym}$ be the average over the $r!$ permutations of $\lambda_1, \dots, \lambda_r$.
+
+\begin{corollary}\label{cor:symmetric-gaussian}
+Let $f_0 = 1$, $f_k = (k - 1)!!$ for even $k \ge 2$ and $f_k = k!!$ for odd $k$, and define a linear functional on
+polynomials in the $X_{\alpha\beta}$ by
+\[
+  \mathcal G_r\Bigl( \prod X_{\alpha\beta}^{k_{\alpha\beta}} \Bigr) = \Bigl( \prod f_{k_{\alpha\beta}} \Bigr) \Bigl( 1 - \frac{\chi(k)}{2r} \Bigr),
+  \qquad \chi(k) = \sum_{k_{\alpha\beta} \text{ even}} k_{\alpha\beta} + \#\{(\alpha, \beta) : k_{\alpha\beta} \text{ odd}\}.
+\]
+With $H_N = \prod_{i=1}^r \det(X X^T - \lambda_i I_N)$ for an $N \times N$ matrix $X$,
+\[
+  \operatorname{Sym} [t^N u^N]\, \mathcal K_m = \frac{(-1)^N}{(N!)^2}\, \mathcal G_r(H_N), \qquad
+  A_{m-1}(N, 1) = \frac{(-1)^N}{N!}\, R_r\bigl(\mathcal G_r(H_N)\bigr).
+\]
+\end{corollary}
+% Backing: [proved here].
+
+\begin{proof}
+Let $M_i = X X^T - \lambda_i I_N$ and $w = X \mathbf 1$. Since $(X - J) X^T = X X^T - \mathbf 1 w^T$, the matrix determinant
+lemma gives $\det((X - J) X^T - \lambda_i I_N) = \det M_i - w^T \adj(M_i) \mathbf 1$. The derivative of $\det M_i$ in
+the direction $J$ is $\tr(\adj(M_i)(\mathbf 1 w^T + w \mathbf 1^T)) = 2 w^T \adj(M_i) \mathbf 1$, as $\adj(M_i)$ is symmetric. Hence, with
+$D = \sum_{\alpha, \beta} \partial/\partial X_{\alpha\beta}$, the distinguished determinant is $\det M_i - \frac12 D \det M_i$. Averaging over
+the position of the distinguished index among the $r$ factors and using the Leibniz rule gives
+$\operatorname{Sym}[t^N u^N]\, \mathcal K_m = (-1)^N (N!)^{-2}\, \mathbb E[\prod (1 + X_{\alpha\beta})\, (H_N - D H_N/(2r))]$. Finally
+$\mathbb E[(1 + X) X^k] = f_k$, and $\mathbb E[(1 + X)\, k X^{k-1}]$ is $k f_k$ for even $k$ and $f_k$ for odd $k$, which gives the
+functional $\mathcal G_r$. The second formula follows from Proposition~\ref{prop:radial-formula}, since $R_r$ is symmetric.
+\end{proof}
+
+Each $X_{\alpha\beta}$ occurs in $H_N$ with degree at most $2r$, since the coefficients of $\det(X X^T - \lambda I_N)$ are sums of
+squares of minors of $X$. The formulas hold over $\Q$; for $a \ge p$ or $b \ge p$ the factorials in the denominators prevent a direct reduction modulo $p$.
+
+I checked Theorem~\ref{thm:gaussian-matrix} by computer, modulo a prime at random radii, against the coefficients of $\mathcal K_m$
+obtained from the pairing: for $r = 2$ with $a, b \le 6$, for $r = 3$ with $a, b \le 4$, for $r = 4$ with $a, b \le 2$ and for
+$r = 5$ with $a, b \le 1$.

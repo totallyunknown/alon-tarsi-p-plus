@@ -1,0 +1,166 @@
+\section{The radial reduction of the pair variables}\label{sec:radial-reduction}
+
+After all non-pair variables have been contracted, what remains is the pairing $\Cpair$ of
+polynomials in the pair variables $Y$, $Y'$ of the two sides. On invariant polynomials $\Cpair$ is an explicit moment
+functional of the squared radii (Lemma~\ref{lem:radial-evaluation}).
+
+Let $e_1, \dots, e_r$ be the elementary symmetric polynomials in
+$\lambda$, $\Delta_r(\lambda) = \prod_{i<j} (\lambda_i - \lambda_j)$, $\Delta_r^4 = \sum_\nu v_\nu \lambda^\nu$, and
+\[
+  Z_r = \sum_\nu v_\nu \prod_i \nu_i!, \qquad R_r(\lambda^\alpha) = \frac{1}{Z_r} \sum_\nu v_\nu \prod_i (\alpha_i + \nu_i)!,
+\]
+extended linearly. Since $\int_0^\infty \lambda^n e^{-\lambda}\, d\lambda = n!$, expanding $\Delta_r^4$ gives
+$R_r(f) = Z_r^{-1} \int f\, \Delta_r^4 e^{-e_1}\, d\lambda$, the integral over the positive orthant.
+
+Let $\GL(2r)$ act on pairs of antisymmetric matrices by $g.(Y, Y') = (g Y g^T, g^{-T} Y' g^{-1})$, and
+call a polynomial $F(Y, Y')$ in the pair variables \emph{invariant} if $F(g.(Y, Y')) = F(Y, Y')$ for all $g$.
+Write $p_k = \tr((Y Y')^k)$ for $k \ge 0$ (so $p_0 = 2r$), $P_k = \lambda_1^k + \dots + \lambda_r^k$ ($P_0 = r$),
+$\Lap = \sum_E \frac{\partial}{\partial y_E} \frac{\partial}{\partial y'_E}$ (sum over the $r(2r-1)$ pairs $E$), and
+$\Gamma(F, G) = \sum_E \frac{\partial F}{\partial y_E} \frac{\partial G}{\partial y'_E}$. On the symmetric polynomials in $\lambda$ let
+\[
+  L = \sum_i (\lambda_i \partial_i^2 + \partial_i) + 4 \sum_{i \ne j} \frac{\lambda_i \partial_i}{\lambda_i - \lambda_j}
+\]
+with $\partial_i = \partial/\partial\lambda_i$. $L$ maps symmetric polynomials to symmetric polynomials, since
+$\lambda_i \partial_i h - \lambda_j \partial_j h$ is divisible by $\lambda_i - \lambda_j$ for symmetric $h$.
+
+\begin{lemma}\label{lem:radial-evaluation}
+Let $F$ be an invariant polynomial and
+$h(\lambda) = F(\Lambda(\mathbf r), \Lambda(\mathbf r))$.
+\begin{enumerate}[label=(\alph*)]
+\item $F$ is a polynomial in $p_1, p_2, \dots$; on the canonical layer $p_k$ takes the value $2(-1)^k P_k$,
+  so $h$ is a symmetric polynomial in $\lambda_1, \dots, \lambda_r$.
+\item $\Lap F$ is invariant and $(\Lap F)(\Lambda(\mathbf r), \Lambda(\mathbf r)) = L h$.
+\item $\Cpair(F) = R_r(h)$.
+\end{enumerate}
+\end{lemma}
+% Backing: [proved here]; (a) uses the first fundamental theorem of invariant theory for GL(V)
+% [Procesi]. Lean: all three parts, over any field of characteristic zero; the first fundamental theorem
+% derived from Schur-Weyl duality, (c) via the algebraic form of the integration by parts.
+
+\begin{proof}
+(a) Scalars $g = cI$ act on a monomial of bidegree $(a, b)$ by $c^{2a - 2b}$, so $F$ is a sum of
+invariant bihomogeneous parts of bidegrees $(a, a)$. Such a part is, up to the factor $(a!)^2$, the
+restitution ($Y_1 = \dots = Y_a = Y$, $Y'_1 = \dots = Y'_a = Y'$) of its polarisation, a multilinear invariant of
+$(\Lambda^2 V)^{\otimes a} \otimes (\Lambda^2 V^*)^{\otimes a}$, $V = \C^{2r}$, which extends to an invariant linear form on
+$V^{\otimes 2a} \otimes V^{*\otimes 2a}$ by composing with the antisymmetrisations. By the first fundamental theorem for
+$\GL(V)$ in tensor form \cite[Chapter~9, Section~1.3]{Procesi}, such forms are spanned by the complete contractions of the $2a$ vector slots
+with the $2a$ covector slots. Equivalently, by Schur--Weyl duality, every endomorphism of $V^{\otimes 2a}$ that commutes with
+$\GL(V)$ is a linear combination of the permutations of the tensor factors. Each $Y_i$ has two vector slots and each $Y'_j$ two covector slots, so a
+complete contraction, evaluated on $Y_1 \otimes \dots \otimes Y'_a$, is up to sign a product of traces of
+alternating products $Y_{i_1} Y'_{j_1} Y_{i_2} Y'_{j_2} \cdots$, and its restitution is a product of $p_k$.
+On the canonical layer $\Lambda(\mathbf r) \Lambda(\mathbf r) = -\diag(\lambda_1 I_2, \dots, \lambda_r I_2)$, which gives the value
+of $p_k$.
+
+(b) $\Lap$ is the Laplacian of the invariant bilinear form $\sum_E y_E y'_E = -\frac12 \tr(Y Y')$, so it
+commutes with the action. For the restriction write $D(F) = (\Lap F)(\Lambda(\mathbf r), \Lambda(\mathbf r)) - L h$. Since
+$\Lap(FG) = F \Lap G + G \Lap F + \Gamma(F, G) + \Gamma(G, F)$ and
+$L(fg) = f L g + g L f + 2 \sum_i \lambda_i (\partial_i f)(\partial_i g)$, and since restriction to the canonical layer
+is a ring homomorphism, $D(FG) = F D(G) + G D(F) + B(F, G)$ with a biderivation $B$. By (a) it therefore
+suffices to check $D(p_k) = 0$ and $B(p_a, p_b) = 0$. With $A_E = e_{ij} - e_{ji}$ ($E = \{i < j\}$) one has
+$\partial Y / \partial y_E = A_E$ and
+\begin{equation}\label{eq:trace-identity}
+  \sum_E \tr(A_E X A_E Z) = \tr(X Z^T) - \tr(X) \tr(Z)
+\end{equation}
+for all square matrices $X$, $Z$ of size $2r$ (from $\sum_{i<j} A_E \otimes A_E = \sum_{i,j} (e_{ij} \otimes e_{ij} - e_{ij} \otimes e_{ji})$).
+Alternating products $Y Y' \cdots Y$ and $Y' Y \cdots Y'$ with an odd number of factors are antisymmetric.
+Hence $\partial p_b / \partial y_E = -2b\, (Y' (Y Y')^{b-1})_{ij}$ and $\partial p_a / \partial y'_E = -2a\, ((Y Y')^{a-1} Y)_{ij}$, and
+\[
+  \Gamma(p_b, p_a) = 4ab \sum_{i<j} N_{ij} M_{ij} = 2ab \tr(N M^T) = -2ab\, p_{a+b-1}
+\]
+with $N = Y' (Y Y')^{b-1}$, $M = (Y Y')^{a-1} Y$. Differentiating $\partial p_k / \partial y'_E = k \tr(A_E (Y Y')^{k-1} Y)$
+once more and applying \eqref{eq:trace-identity} (with $X = (Y Y')^s$, $Z = (Y' Y)^{k-1-s}$, and with $X = (Y Y')^{k-1}$, $Z = I$,
+where $\tr(I) = 2r$) gives
+\begin{equation}\label{eq:laplacian-power-sum}
+  \Lap p_k = k \Bigl( (k - 2r)\, p_{k-1} - \sum_{s=0}^{k-2} p_s\, p_{k-1-s} \Bigr).
+\end{equation}
+On the radial side, $\partial_i P_k = k \lambda_i^{k-1}$ and
+$\sum_{i \ne j} \lambda_i^k / (\lambda_i - \lambda_j) = \frac12 \sum_{s=0}^{k-1} (P_s P_{k-1-s} - P_{k-1})$, so
+$L P_k = k \bigl( -k P_{k-1} + 2 \sum_{s=0}^{k-1} P_s P_{k-1-s} \bigr)$. Restricting \eqref{eq:laplacian-power-sum} with
+$p_s \mapsto 2(-1)^s P_s$ gives $2(-1)^{k-1} k \bigl((k-2r) P_{k-1} - 2 \sum_{s=0}^{k-2} P_s P_{k-1-s}\bigr)$, and
+$L(2(-1)^k P_k)$ is the same because the term $s = k-1$ of the last sum is $P_0 P_{k-1} = r P_{k-1}$. Hence
+$D(p_k) = 0$. Further $\Gamma(p_a, p_b) + \Gamma(p_b, p_a)$ restricts to $8(-1)^{a+b} ab\, P_{a+b-1}$, which is
+$2 \sum_i \lambda_i\, \partial_i(2(-1)^a P_a)\, \partial_i(2(-1)^b P_b)$; so $B(p_a, p_b) = 0$.
+
+(c) By linearity assume that $F$ is bihomogeneous of bidegree $(a, a)$. Two degree recursions: for a monomial, $\Lap(y^\alpha y'^\beta) = \sum_E \alpha_E \beta_E\, y^{\alpha - e_E} y'^{\beta - e_E}$,
+so $\Cpair(\Lap G) = a\, \Cpair(G)$ for every $G$ homogeneous of degree $a$ in $Y$. On the radial side let
+$w = \Delta_r(\lambda)^4 e^{-e_1}$, so that $R_r(f) = Z_r^{-1} \int f w$. For symmetric $h$,
+\[
+  \sum_i \partial_i\bigl( \lambda_i (\partial_i h) w \bigr) = \Bigl( L h - \sum_i \lambda_i \partial_i h \Bigr) w,
+\]
+because $\partial_i \log w = -1 + 4 \sum_{j \ne i} 1/(\lambda_i - \lambda_j)$; the left side is a polynomial times
+$e^{-e_1}$, and each term integrates to $0$ over the orthant (the factor $\lambda_i$ makes the boundary term at
+$\lambda_i = 0$ vanish). Hence $R_r(L h) = \deg(h)\, R_r(h)$ for homogeneous $h$. Without integrals, this is the identity
+$\mathcal I(\partial_i(\lambda_i q)) = \mathcal I(\lambda_i q)$ for every polynomial $q$, where $\mathcal I(\lambda^c) = \prod_i c_i!$
+is the integral of $\lambda^c e^{-e_1}$ over the orthant and $Z_r R_r(f) = \mathcal I(\Delta_r^4 f)$; on a monomial $q = \lambda^c$
+both sides are $(c_i + 1) \prod_j c_j!$. Now induct on the degree $a$ of
+$F$ in $Y$: for $a = 0$, $F$ is constant and both sides of (c) agree; for $a \ge 1$, by (b) and induction,
+$\Cpair(F) = \Cpair(\Lap F)/a = R_r((\Lap F)(\Lambda(\mathbf r), \Lambda(\mathbf r)))/a = R_r(L h)/a = R_r(h)$, since $h$ has
+degree $a$.
+\end{proof}
+
+\begin{lemma}\label{lem:scaling}
+If $f$ is homogeneous of degree $D$ in $\lambda$, then
+\[
+  R_r(e_1^k f) = (r(2r-1)+D)(r(2r-1)+D+1) \cdots (r(2r-1)+D+k-1)\, R_r(f),
+\]
+and $R_r(f \exp(-c z e_1)) = R_r(f)\, (1 + cz)^{-r(2r-1)-D}$ as formal power series in $z$.
+\end{lemma}
+% Backing: [proved here]; Lean.
+
+\begin{proof}
+Substituting $\lambda \mapsto \lambda/s$ in the integral gives
+$\int f e^{-s e_1} \Delta_r^4\, d\lambda = s^{-(r(2r-1)+D)} \int f e^{-e_1} \Delta_r^4\, d\lambda$, since $\Delta_r^4$ has
+degree $4 \binom r2 = 2r(r-1)$ and $d\lambda$ contributes $r$. Differentiate $k$ times at $s = 1$; the second
+formula is the generating function of the first.
+\end{proof}
+
+\begin{lemma}\label{lem:normalising-constant}
+$Z_r = \prod_{j=1}^r (2j)!\, (2j-2)!/2$. In particular every prime factor of $Z_r$ is at most $2r$.
+\end{lemma}
+% Backing: [cited] the Laguerre case of Selberg's integral [Selberg],
+% and [computed] for r <= 5 by exact expansion of Delta_r^4 (1, 5, 61, 1259 and 38621 monomials); Lean for r = 4.
+
+\begin{proof}
+$Z_r$ is the integral of $\Delta_r^4 \exp(-\sum \lambda)$ over the positive orthant, the Laguerre form of
+Selberg's integral, obtained from \cite[(1.1)]{Selberg} by the substitution $t_i \mapsto t_i/\beta$ and the limit
+$\beta \to \infty$ (see \cite[Section~3.1]{Selberg}), with exponent $0$ and $\gamma = 2$, which equals
+$\prod_{j=0}^{r-1} \Gamma(1 + 2j)\, \Gamma(3 + 2j) / \Gamma(3)$. For $r \le 5$ the formula was also checked by
+expanding $\Delta_r^4$ exactly.
+\end{proof}
+
+The marked kernel $K^{(0)}$ of \eqref{eq:kernel}, with $L = P = P_{(0)}$, is not invariant, because
+the distinguished index $0$ breaks the symmetry. The diagonal coefficients of the average over all $2r$ choices are invariant,
+and on the canonical layer all choices give the same radial value.
+
+\begin{proposition}\label{prop:radial-formula}
+For every $N \ge 0$,
+\[
+  \frac{A_{m-1}(N, 1)}{N!} = R_r\bigl( [t^N u^N]\, K^{(0)}(t, u; \Lambda(\mathbf r), \Lambda(\mathbf r)) \bigr).
+\]
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+Let $H = \frac{1}{2r} \sum_{i \in I} K^{(i)}$. Setting $\theta_i = 0$ on the left keeps exactly the
+normal monomials whose singleton mask avoids $i$, so
+\[
+  H = \sum_k \frac{2r - k}{2r}\, \Kt_k :
+\]
+the weight depends only on the number $k$ of singletons, which the linear substitutions $g_*$ preserve. By
+Corollary~\ref{cor:kernel-equivariance}(a) the diagonal coefficients $[t^N u^N] H$ are therefore invariant in the sense of
+Lemma~\ref{lem:radial-evaluation} (with $g$ replaced by $g^T$; the factor $\det(g)^{N-N}$ is $1$). For fixed $t$ and $u$
+the kernel is only equivariant, and the determinant factors cancel exactly on the diagonal. By
+Corollary~\ref{cor:kernel-equivariance}(b) and \eqref{eq:egf-pairing},
+$\Cpair([t^N u^N] K^{(i)}) = A_{m-1}(N,1)/N!$ for every $i$, so $\Cpair([t^N u^N] H) = A_{m-1}(N,1)/N!$ as well.
+Lemma~\ref{lem:radial-evaluation}(c) gives
+\[
+  A_{m-1}(N,1)/N! = R_r([t^N u^N] H(\Lambda(\mathbf r), \Lambda(\mathbf r))).
+\]
+It remains to see that every $K^{(i)}$ has the same radial value as $K^{(0)}$. The permutations of $I$ that permute the
+canonical pairs as wholes, keeping or reversing the order inside each pair, act transitively on $I$. For such a permutation
+$\sigma$ with $\sigma(0) = i$ and its permutation matrix $g$, as in the proof of Corollary~\ref{cor:kernel-equivariance}(b),
+$K^{(i)}(t, u; g^T Y g, g^T Y' g) = K^{(0)}(\det(g)\, t, \det(g)\, u; Y, Y')$, and the factor $\det(g)^{N+M} = \pm 1$ on $[t^N u^M]$ is $1$
+on the diagonal. Now $g^T \Lambda(\mathbf r) g = \Lambda(\mathbf r')$, where $\mathbf r'$ is $\mathbf r$ with its entries permuted and possibly
+some signs changed. By Lemma~\ref{lem:kind-degrees} the diagonal coefficients contain only even powers of each $r_i$, so the
+signs do not matter, and $R_r$ is symmetric.
+\end{proof}

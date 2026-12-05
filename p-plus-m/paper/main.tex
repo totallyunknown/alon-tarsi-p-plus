@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage{float}
+\usepackage[colorlinks]{pubpaper}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns}
+
+\theoremstyle{plain}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+
+\DeclareMathOperator{\pf}{pf}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Lap}{Lap}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ext}{\mathrm{Ext}}                 % exterior algebra on e_0, ..., e_{2r-1} ("Ext")
+\newcommand{\Pt}{\tilde P}                      % "Ptilde"
+\newcommand{\Kt}{\tilde K}                      % "Ktilde"
+\newcommand{\Lt}{\tilde L}                      % "Ltilde"
+\newcommand{\np}{\mathrm{np}}                   % partial pairing <.,.>_np
+\newcommand{\Cpair}{C_{\mathrm{pair}}}          % "C_pair"
+
+\title{A modular criterion for the Alon--Tarsi conjecture at orders $p + m$}
+\author{Nils Juenemann\\ {\small\href{mailto:arxiv@nilsjuenemann.de}{\texttt{arxiv@nilsjuenemann.de}}}}
+\date{December 5, 2026}
+\hypersetup{pdftitle={A modular criterion for the Alon-Tarsi conjecture at orders p + m},pdfauthor={Nils Juenemann}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D_n$ be the coefficient of $\prod_{i,j=1}^n x_{ij}$ in $\det(X)^n$; the Alon--Tarsi conjecture states that $D_n \ne 0$ for
+even $n$. For every odd $m \ge 3$ I construct a power series $\Phi_m$ with integer coefficients, independent of the prime $p$,
+from a pairing associated with $m + 1$ indices, and show that for every prime $p > m$ the residue of $D_{p+m}/p^3$ modulo $p$ is
+an explicit sum of factorials times the coefficients of $\Phi_m$ up to $z^{p+m}$. The integrality follows from an elementary
+divisibility argument for pairings of exponentials. Moreover, $\Phi_m$ is D-finite for every odd $m$. A radial reduction by invariant theory expresses $\Phi_m$ through a source
+$C_m$ whose required coefficients are $p$-integral, so the criterion can be evaluated from $C_m$ modulo $p$ with explicit integer
+weights. In addition, every coefficient of the underlying kernel is a weighted Gaussian moment of a product of characteristic
+polynomials. For $m = 3$ the series is $\Phi_3 = (1 - 2z)(1 + 4z^3)/(1 + z)^4$, and the criterion reproduces the residues of
+$D_8$, $D_{10}$ and $D_{14}$.
+\end{abstract}
+
+% Sections are listed in sections/order.tex (edited by hand).
+\input{sections/order}
+
+\section*{Use of AI}
+AI tools (Claude by Anthropic and Codex by OpenAI) were used in the course of this research to explore mathematical
+ideas, develop and check proofs, implement and test computations, and prepare the manuscript. The author critically
+reviewed the mathematical arguments and references, cross-checked the computer-assisted results as described in
+Sections~\ref{sec:rem} and~\ref{sec:concluding} and Appendix~\ref{sec:gaussian}, and takes full responsibility for the
+content.
+
+\bibliographystyle{plainurl}
+{\small\raggedright\bibliography{references}}
+\end{document}

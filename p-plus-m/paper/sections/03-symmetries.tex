@@ -1,0 +1,129 @@
+\section{Symmetries of the pairing}\label{sec:symmetries}
+
+The full linear group $\GL_{2r}$ acts on the pairing, while its definition shows only the symmetric group of the indices.
+This action later reduces the pair variables to $r$ radii (Section~\ref{sec:radial-reduction}).
+
+The next lemma writes $Q$ and $\Pt$ as top coefficients of exponentials. Let $\Ext$ be the exterior
+algebra over $\C$ on $e_0, \dots, e_{2r-1}$, with $e_B = e_{b_1} \cdots e_{b_k}$ for $B = \{b_1 < \dots < b_k\}$, and
+let $A$ be the (super)algebra of the variables $z_B$ over $\C$. In the ordinary tensor product $A \otimes \Ext$,
+with $(a \otimes e)(a' \otimes e') = aa' \otimes ee'$, put, for constants $c_1, \dots, c_{2r}$,
+\[
+  X(c) = \sum_{B \ne \emptyset} c_{|B|}\, z_B \otimes e_B.
+\]
+The summands $X_B = c_{|B|} z_B \otimes e_B$ commute: exchanging $X_B$ and $X_C$ gives the sign $(-1)^{|B||C|}$ in both
+tensor factors, since $z_B$ is odd exactly when $|B|$ is odd. Moreover $X_B^2 = 0$, since $e_B^2 = 0$.
+
+\begin{lemma}\label{lem:top-coefficient}
+The coefficient of $1 \otimes e_I$ in $\exp(X(c))$ is
+\[
+  \sum_\tau \Bigl( \prod_{B \in \tau} c_{|B|} \Bigr) s(\tau)\, z^\tau.
+\]
+Consequently
+\begin{equation}\label{eq:top-coefficient}
+  Q = [e_I] \exp(X(1)), \qquad \Pt = -[e_I] \exp(X(m)), \quad m = (m_1, \dots, m_{2r}).
+\end{equation}
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+$\exp(X(c)) = \prod_B (1 + X_B)$. A product of distinct $X_B$ contributes to $e_I$ only if the
+blocks are disjoint and cover $I$, that is, form a partition $\tau$. In the fixed order,
+$X_{B_1} \cdots X_{B_k} = (\prod c)\, z^\tau \otimes e_{B_1} \cdots e_{B_k}$, and $e_{B_1} \cdots e_{B_k} = s(\tau) e_I$.
+\eqref{eq:top-coefficient} is the case $c = 1$ and $c = m$ together with \eqref{eq:ptilde-q}.
+\end{proof}
+
+For $g \in \GL_{2r}(\C)$ let $\alpha_g$ be the algebra automorphism of $\Ext$ with $\alpha_g(e_i) = \sum_j g_{ij} e_j$;
+then $\alpha_g(e_B) = \sum_{|C|=|B|} \det(g_{B,C})\, e_C$, where $g_{B,C}$ is the submatrix with rows $B$
+and columns $C$, and $\alpha_g(e_I) = \det(g)\, e_I$. Define the linear substitution $g_*$ of the variables
+by
+\begin{equation}\label{eq:linear-substitution}
+  (g_* z)_C = \sum_{|B| = |C|} \det(g_{B,C})\, z_B.
+\end{equation}
+It preserves the size of the index sets, hence parity. On the pair variables, written as the
+antisymmetric matrix $Y = (y_{ij})$, it is $Y \mapsto g^T Y g$.
+
+\begin{lemma}\label{lem:equivariance}
+\begin{enumerate}[label=(\alph*)]
+\item $Q(g_* z) = \det(g)\, Q(z)$ and $\Pt(g_* z) = \det(g)\, \Pt(z)$.
+\item For polynomials $f$, $h$ in the variables, $\langle f(g_* z), h((g^{-T})_* z) \rangle = \langle f, h \rangle$.
+\end{enumerate}
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+(a) By \eqref{eq:linear-substitution}, $\sum_C (g_* z)_C \otimes e_C = \sum_B z_B \otimes \alpha_g(e_B)$, so $X(c)$ evaluated at
+$g_* z$ is $(\mathrm{id} \otimes \alpha_g)(X(c))$; since $\mathrm{id} \otimes \alpha_g$ is an algebra automorphism,
+it commutes with $\exp$, and the $e_I$-coefficient is multiplied by $\det(g)$. By \eqref{eq:top-coefficient} this is the
+claim.
+
+(b) For each $k$, $g_*$ acts on the vector of degree-$k$ variables by the matrix $\Lambda^k(g)^T$, and
+$(g^{-T})_*$ by $\Lambda^k(g^{-T})^T = \Lambda^k(g)^{-1}$, the inverse transpose. The pairing is the
+bilinear form induced on the symmetric algebra of the even variables (the Fischer form,
+$\langle y^\alpha, y^\beta \rangle = [\alpha = \beta]\, \alpha!$) and on the exterior algebra of the odd variables (the
+determinant form, $\langle \theta_J, \theta_{J'} \rangle = [J = J']$) by the form for which the variables are
+orthonormal. Induced forms are invariant under $(A, A^{-T})$ whenever the form on linear forms is.
+\end{proof}
+
+The pairing will mostly be used partially. Let the \emph{non-pair variables} be all $z_B$ with $|B| \ne 2$.
+Every normal monomial is $y^\alpha w$ with $y^\alpha$ a monomial in pair variables and $w$ a normal
+monomial in non-pair variables. For $f$ (left) and $h$ (right) define the partial pairing
+\[
+  \langle y^\alpha w, y^{\alpha'} w' \rangle_\np = y^\alpha y'^{\alpha'} \langle w, w' \rangle,
+\]
+where $y'_E$ are the pair variables of the right side, kept apart from the left ones $y_E$. It is
+bilinear over the polynomials in pair variables, and $\langle f, h \rangle = \Cpair(\langle f, h \rangle_\np)$ with
+$\Cpair(y^\alpha y'^{\alpha'}) = [\alpha = \alpha']\, \alpha!$. For the left polynomial $L \in \{P_{(i)}, \Pt\}$
+put
+\begin{equation}\label{eq:kernel}
+  K_L(t, u; Y, Y') = \langle e^{tL}, e^{uQ} \rangle_\np = \sum_{N,M} \frac{t^N u^M \langle L^N, Q^M \rangle_\np}{N!\, M!},
+\end{equation}
+a formal power series in $t$, $u$ whose coefficients are polynomials in the entries of the two
+antisymmetric matrices $Y$, $Y'$. Write $K^{(i)} = K_{P_{(i)}}$ and $\Kt = K_{\Pt}$. Let $\Kt_k$ be the part
+of $\Kt$ coming from normal monomials with exactly $k$ singletons (the same $k$ on both sides,
+otherwise the pairing vanishes).
+
+\begin{corollary}\label{cor:kernel-equivariance}
+\begin{enumerate}[label=(\alph*)]
+\item $\Kt_k(t, u; g^T Y g, g^{-1} Y' g^{-T}) = \Kt_k(\det(g)\, t, \det(g)^{-1} u; Y, Y')$
+  for every $g \in \GL_{2r}(\C)$ and every $k$.
+\item For every $i \in I$ and $N \ge 0$, $\langle P_{(i)}^N, Q^N \rangle = \langle P^N, Q^N \rangle = N!\, A_{m-1}(N, 1)$.
+\end{enumerate}
+\end{corollary}
+% Backing: [proved here].
+
+\begin{proof}
+(a) The partial pairing is invariant under $(g_*, (g^{-T})_*)$ acting on the non-pair
+variables, with the pair variables as coefficients (Lemma~\ref{lem:equivariance}(b) applied coefficientwise), and
+these substitutions preserve the number of singletons. Combining with Lemma~\ref{lem:equivariance}(a) on both sides,
+$\langle \Pt^N, Q^M \rangle_\np$ evaluated at transformed pair variables equals $\det(g)^{N-M}$ times the original.
+
+(b) Let $g$ be the permutation matrix with $g_{j, \sigma(j)} = 1$ of the transposition $\sigma = (0\ i)$.
+Then $g_*$ maps every variable to plus or minus a variable of the same size, $(g_* z)_{\{j\}} = \pm \theta_{\{\sigma(j)\}}$,
+and setting $\theta_i = 0$ after the substitution is the same as setting $\theta_0 = 0$ before it.
+Hence $P_{(i)}(g_* z) = \det(g)\, P_{(0)}(z)$, while $Q(g_* z) = \det(g)\, Q(z)$, and $g^{-T} = g$. By
+Lemma~\ref{lem:equivariance}(b),
+$\langle P_{(i)}^N, Q^N \rangle = \langle P_{(i)}(g_* z)^N, Q((g^{-T})_* z)^N \rangle = \det(g)^{2N} \langle P^N, Q^N \rangle = \langle P^N, Q^N \rangle$,
+since $\det(g)^{2N} = 1$. The last equality in (b) is Theorem~\ref{thm:pairing-formula}.
+\end{proof}
+
+Finally, a degree count. The \emph{degree in the index $k$} of a normal monomial is the number of its
+variables $z_B$ with $k \in B$, counted with multiplicity.
+
+\begin{lemma}\label{lem:kind-degrees}
+Every monomial of $\Pt^N$ or $Q^N$ has degree $N$ in every index; hence $\langle P^N, Q^M \rangle = 0$ for $N \ne M$. For every $L$ as in
+\eqref{eq:kernel}, every monomial $y^\alpha y'^{\alpha'}$ of $[t^a u^b] K_L$ has, in every index, degree at least $|a - b|$ and congruent to
+$a + b$ modulo $2$, and every monomial $t^a u^b r^\gamma$ of $K_L(t, u; \Lambda(\mathbf r), \Lambda(\mathbf r))$ satisfies
+\[
+  \gamma_i \ge |a - b| \quad\text{and}\quad \gamma_i \equiv a + b \pmod 2 \qquad (i = 1, \dots, r).
+\]
+The same holds for the part of $K_L$ that comes from the normal monomials with a fixed set of singletons.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+Each partition monomial has degree $1$ in every index. A nonzero pairing of normal monomials requires equal monomials,
+hence equal degrees in every index. In the partial pairing the contracted parts $w$, $w'$ are equal, of degree $c$ in a given
+index, say, so $y^\alpha y'^{\alpha'}$ has degree $(a - c) + (b - c)$ in this index with $0 \le c \le \min(a, b)$, which is at least
+$|a - b|$ and congruent to $a + b$ modulo $2$. On the canonical layer only $y_{2i-2,2i-1}$ and $y'_{2i-2,2i-1}$ survive, and they
+are the only surviving variables containing the index $2i - 2$, so $\gamma_i$ is the degree in this index.
+\end{proof}
