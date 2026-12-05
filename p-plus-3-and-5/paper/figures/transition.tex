@@ -1,0 +1,37 @@
+% Figure: a transition system T of K_3^* with c(T) = 2.
+% Transitions: at 1: (2,1) -> (1,2), (3,1) -> (1,3); at 2: (1,2) -> (2,1), (3,2) -> (2,3);
+% at 3: (1,3) -> (3,2), (2,3) -> (3,1). Closed trails: 1 -> 2 -> 1 and 1 -> 3 -> 2 -> 3 -> 1.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  vx/.style={circle, draw=black!45, fill=black!4, minimum size=30pt, inner sep=0pt},
+  ta/.style={thick, blue!70!black},
+  tb/.style={thick, red!70!black, dashed},
+  arr/.style={-{Stealth[length=2mm]}}]
+  \node[vx] (1) at (0,0) {};
+  \node[vx] (2) at (3.6,0) {};
+  \node[vx] (3) at (1.8,2.8) {};
+  \foreach \v/\pos/\anc in {1/below left/south west, 2/below right/south east, 3/above/north} {\node[\pos=1pt, inner sep=0pt] at (\v.\anc) {$\v$};}
+  % the six arcs; s-uv and e-uv are their end points on the vertex circles
+  \foreach \u/\v in {1/2, 2/1, 2/3, 3/2, 1/3, 3/1}
+    {\path (\u) to[bend left=26] coordinate[pos=0] (s-\u\v) coordinate[pos=1] (e-\u\v) (\v);}
+  % trail A: 1 -> 2 -> 1
+  \draw[ta, arr] (1) to[bend left=26] (2);
+  \draw[ta, arr] (2) to[bend left=26] (1);
+  \draw[ta] (e-12) .. controls ($(e-12)!0.5!(s-21)!0.6!(2)$) .. (s-21);
+  \draw[ta] (e-21) .. controls ($(e-21)!0.5!(s-12)!0.6!(1)$) .. (s-12);
+  % trail B: 1 -> 3 -> 2 -> 3 -> 1
+  \draw[tb, arr] (1) to[bend left=26] (3);
+  \draw[tb, arr] (3) to[bend left=26] (2);
+  \draw[tb, arr] (2) to[bend left=26] (3);
+  \draw[tb, arr] (3) to[bend left=26] (1);
+  \draw[tb] (e-13) .. controls ($(e-13)!0.5!(s-32)!1.5!(3)$) .. (s-32);
+  \draw[tb] (e-32) .. controls ($(e-32)!0.5!(s-23)!0.6!(2)$) .. (s-23);
+  \draw[tb] (e-23) .. controls ($(e-23)!0.5!(s-31)!0.4!(3)$) .. (s-31);
+  \draw[tb] (e-31) .. controls ($(e-31)!0.5!(s-13)!0.6!(1)$) .. (s-13);
+  % the closed trails
+  \begin{scope}[shift={(5.0,2.0)}, every node/.style={anchor=west}]
+    \draw[ta] (0,0) -- (0.6,0); \node at (0.7,0) {$1 \to 2 \to 1$};
+    \draw[tb] (0,-0.6) -- (0.6,-0.6); \node at (0.7,-0.6) {$1 \to 3 \to 2 \to 3 \to 1$};
+    \node at (-0.05,-1.4) {$c(T) = 2$};
+  \end{scope}
+\end{tikzpicture}

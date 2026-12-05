@@ -7,7 +7,7 @@
 # The build rules and the style file are in tex/ (a copy of ../tex at the time of the split, so that the repository is
 # self-contained).
 
-PAPERS := p-plus-m
+PAPERS := p-plus-3-and-5 p-plus-m
 
 .PHONY: all clean $(PAPERS)
 

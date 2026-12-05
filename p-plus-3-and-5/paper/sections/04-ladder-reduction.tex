@@ -1,0 +1,34 @@
+\section{The second digit sits at a ladder value}\label{sec:4}
+
+Corollary~\ref{cor:3.2} says more than $p \mid g_n(1-n)$: modulo $p$, the whole polynomial $g_n$ vanishes to order
+at least $m - 1$ at $t \equiv 1-m$. The points $1-n$ and $1-m$ differ by $p$, and a Taylor expansion between them turns the
+order of vanishing into a congruence modulo $p^2$. I call the values $g_n(-k)$ at the integers $1 \le k \le n-2$ the
+\emph{ladder values}; they lie at the forced roots of $j_n$. Figure~\ref{fig:ladder} shows their positions and the step from $1-m$ to $1-n$.
+
+\begin{proposition}\label{prop:4.1}
+Let $p$ be a prime and $n = p + m$ with $m \ge 3$. Then $g_n(1-m) \equiv 0 \pmod p$ and
+$g_n(1-n) \equiv g_n(1-m) \pmod{p^2}$.
+\end{proposition}
+
+\begin{proof}
+Write $g_n(1 - m - p) = \sum_{k \ge 0} c_k (-p)^k$ with the integers $c_k = g_n^{(k)}(1-m)/k!$. The terms with $k \ge 2$
+are divisible by $p^2$. If $m \ge 3$, Corollary~\ref{cor:3.2} shows that $g_n$ vanishes modulo $p$ to order at least
+$2$ at $1-m$, so $c_0 = g_n(1-m) \equiv 0$ and $c_1 \equiv 0 \pmod p$, and the term with $k = 1$ is divisible by $p^2$
+as well.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{figures/ladder}
+\caption{The ladder values of $g_n$ for $n = p + m$ (schematic; rings mark the forced roots of $j_n$, dots the ladder values). Modulo $p$ the points $1-n$ and $1-m$ coincide, and $g_n$ vanishes there to order at least $m-1$; for $m \ge 3$ the Taylor expansion over the step of length $p$ gives $g_n(1-n) \equiv g_n(1-m) \pmod{p^2}$.}
+\label{fig:ladder}
+\end{figure}
+
+For $n = p + m$ with $2 \le m < p$ one has $v_p(n!\,(n-1)!) = 2$, where $v_p(x)$ is the exponent of the largest power of $p$ dividing $x$. By Lemma~\ref{lem:2.4} and Corollary~\ref{cor:3.2},
+$D_n$ (for even $n$) is divisible by $p^3$, and it is divisible by exactly $p^3$ if and only if
+$g_n(1-n) \not\equiv 0 \pmod{p^2}$. For $m \ge 3$ this is the condition $g_n(1-m) \not\equiv 0 \pmod{p^2}$ on a ladder
+value. The question has moved from the point $1-n$, where nothing is known, to a point where only few factors of the
+determinant power are involved: by Lemma~\ref{lem:2.2}, $j_n$ near $t = -k$ is governed by $\det(I-X)^k$, and
+Lemma~\ref{lem:5.1} below writes the ladder value $g_n(-k)$, through $j_n'(-k)$, as a sum over $k$ partial
+derangements. For $m = 3$ there are two. (For $m = 2$ the Taylor expansion has one more term; this case is treated in
+Appendix~\ref{sec:A}.)

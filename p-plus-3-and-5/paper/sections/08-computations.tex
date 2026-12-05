@@ -1,0 +1,88 @@
+\section{Computations}\label{sec:comp}
+
+\paragraph{The order $26$.}
+For $p = 23$ the partial sums of $j!\,6^{-j}$ modulo $23$ give $K_6(23) \equiv 5$, so $4K_6(23) - 5 \equiv 15$ and
+Theorem~\ref{thm:1.1} gives $U_{26}/23 \equiv -6 \cdot 15 \equiv 2 \pmod{23}$. Since $26!/23 \equiv -6$ and
+$25!/23 \equiv -2$ modulo $23$ by Wilson's theorem, $D_{26}/23^3 \equiv 12 \cdot 2 \equiv 1 \pmod{23}$. This proves
+Corollary~\ref{cor:1.2}. As a
+check of the reduction in Theorem~\ref{thm:6.1}, I also evaluated the generating function of Theorem~\ref{thm:5.5}
+exactly for $n = 26$ in rational arithmetic; it gives $g_{26}(-2) \equiv 483 = 23 \cdot 21 \pmod{23^2}$, and indeed
+$6(4\cdot 5 - 5) = 90 \equiv 21 \pmod{23}$. The independent checks of Theorem~\ref{thm:5.5} are described in
+Appendix~\ref{sec:B}.
+
+\paragraph{The orders $p + 3$ and $p + 2$.}
+I computed $K_6(p)$ and $K_2(p)$ for all primes $p < 10^6$ (each in $O(p)$ operations). The congruence
+$4K_6(p) \equiv 5$ holds only for $p = 59729$, and $K_2(p) \equiv 1$ only for $p = 234781$; the latter agrees with
+Berndsen's search below $2^{20}$ \cite{Berndsen}. Heuristically, if the
+residues behaved like random elements of $\F_p$, one would expect about $\sum_p 1/p$ exceptions below $x$, which grows
+like $\log\log x$; the two single exceptions are consistent with this. The theorem of Glynn covers $n = p-1$ and the
+theorem of Drisko covers $n = p+1$, and Theorem~\ref{thm:1.1} covers $n = p+3$ unless $p = 59729$.
+
+\paragraph{The orders $p + 5$.}
+Theorem~\ref{thm:closed} rests on exact computations: the elimination of the Grassmann variables ($1\,651\,018$ terms, exact
+integers), the $361$ weights $W_{G,\lambda}$ (exact solution of the Vandermonde systems), the reduction of the occurring
+hypergeometric series to $\Phi_0$ by Lemma~\ref{lem:contig}, the polynomials $N_A$, $N_B$, and the elimination giving the
+differential equation (exact polynomial arithmetic). The programs that carry out the whole chain, starting from the
+definition of $P$ and $Q$ in Theorem~\ref{thm:7.4} (export of the summands of the pairing, elimination of the Grassmann
+variables, moments, Vandermonde systems, weights, $N_A$, $N_B$ and the differential equation), are available at
+\url{https://github.com/totallyunknown/alon-tarsi-orders-code} (tag \texttt{alon-tarsi-26-v1}); the elimination takes about two minutes and 6\,GB of memory. In addition there is a
+short stand-alone program that reads only the $361$ weights and the polynomials and checks the closed form, the
+differential equation and the recurrence, and recomputes the residues for $n = 94$ and $n = 118$ and
+Table~\ref{tab:8.1}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rrr@{\qquad}rrr@{\qquad}rrr}
+\hline
+$p$ & $A/p$ & $D/p^3$ & $p$ & $A/p$ & $D/p^3$ & $p$ & $A/p$ & $D/p^3$ \\
+\hline
+7 & 3 & 6 & 37 & 27 & 26 & 71 & 17 & 39 \\
+11 & 4 & 6 & 41 & 22 & 40 & 73 & 42 & 41 \\
+13 & 7 & 5 & 43 & 30 & 15 & 79 & 36 & 78 \\
+17 & 3 & 11 & 47 & 15 & 25 & 83 & 37 & 78 \\
+19 & 16 & 16 & 53 & 27 & 13 & 89 & 41 & 1 \\
+23 & 13 & 21 & 59 & 11 & 41 & 97 & 72 & 74 \\
+29 & 2 & 27 & 61 & 22 & 8 & 101 & 55 & 62 \\
+31 & 19 & 23 & 67 & 15 & 5 & 103 & 27 & 6 \\
+ & & & & & & 107 & 89 & 42 \\
+ & & & & & & 109 & 70 & 9 \\
+ & & & & & & 113 & 20 & 96 \\
+\hline
+\end{tabular}
+\caption{The residues of $A/p = S_5(p)$ and $D/p^3$ modulo $p$, where $A = A_4(p+5,1)$ and $D = D_{p+5}$, for $7 \le p \le 113$.}
+\label{tab:8.1}
+\end{table}
+
+I checked these computations in several independent ways, among them a second evaluation of the pairing that does not
+use Section~\ref{sec:7.4} and gives the same polynomials $N_A$, $N_B$; see Appendix~\ref{sec:B}.
+
+With the recurrence of Theorem~\ref{thm:closed}, $S_5(p)$ costs $O(p)$ operations. I computed it for all primes
+$7 \le p \le 300\,000$. It vanishes only for $p = 4787$; the order $4792 = 4787 + 5$ is covered by Glynn's theorem ($4793$ is
+prime). As for $p + 3$, one or two exceptions in this range are what one would expect from random residues
+($\sum 1/p \approx 1.8$ over these primes).
+Table~\ref{tab:8.1} lists $S_5(p) = A_4(p+5,1)/p$ and $D_{p+5}/p^3$ modulo $p$ for $p \le 113$. All these orders except
+$94$ and $118$ were already covered by Drisko, Glynn or Theorem~\ref{thm:1.1}.
+
+\begin{figure}[ht]
+\centering
+\input{figures/coverage}
+\caption{The even orders $4 \le n \le 300$, each marked by the first family that covers it: $n - 1$ prime (Drisko), $n + 1$ prime (Glynn), $n = p + 3$ with a prime $p \ge 5$, $p \ne 59729$ (Theorem~\ref{thm:1.1}), and $n = p + 5$ with a prime $7 \le p \le 300\,000$, $p \ne 4787$ (Theorem~\ref{thm:crit5}). The orders $n \le 10$ are all of the form $p \pm 1$, the twelve black cells are the open orders, and the orders $26$, $94$ and $118$ are framed.}
+\label{fig:coverage}
+\end{figure}
+
+Combining the families $p - 1$, $p + 1$, $p + 3$ with Theorem~\ref{thm:orders94} gives the following.
+
+\begin{corollary}\label{cor:comp}
+The Alon--Tarsi conjecture holds for all even $n \le 118$. The smallest even order for which it is open is $120$.
+\end{corollary}
+
+Indeed, every even $n$ with $12 \le n \le 116$, $n \ne 94$, has $n-1$, $n+1$ or $n-3$ prime, the orders $94$ and $118$
+are covered by Theorem~\ref{thm:orders94}, and none of $119$, $121$, $117$ and $115$ is prime. Adding the orders $p + 5$
+with $p \le 300\,000$, $p \ne 4787$, the even orders up to $300$ that remain open are
+$120$, $122$, $124$, $146$, $188$, $206$, $208$, $218$, $220$, $248$, $290$, $300$; up to $1000$ and $2000$ there are
+$62$ and $182$ of them, against $109$ and $280$ without the orders $p + 5$. Figure~\ref{fig:coverage} shows which family covers each even order up to $300$.
+Huang and Rota \cite[Section~3]{HR} showed that the Alon--Tarsi conjecture for an even $n$ implies Rota's basis conjecture in
+dimension $n$ over fields of characteristic zero (see also \cite[p.~2]{SW12}), so Corollary~\ref{cor:comp} also gives
+Rota's basis conjecture in these dimensions over such fields. Over a field of characteristic $p$ this argument needs
+$D_n \not\equiv 0 \pmod p$, which fails here for the prime $p$ used.

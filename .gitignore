@@ -8,3 +8,5 @@ arxiv.tar.gz
 tmp/
 */tmp/
 *.o
+# separate repository (github.com/totallyunknown/alon-tarsi-orders-code), cloned here
+p-plus-3-and-5/code/

@@ -1,0 +1,59 @@
+% Keep Figure 9 and Table 1 of Section 8 before the concluding remarks.
+\FloatBarrier
+\section{Concluding remarks}\label{sec:rem}
+
+The main limitation of the method is the evaluation of the pairing in Theorem~\ref{thm:7.4}. For an even
+order $n = p + m$ with $3 \le m < p$, Lemma~\ref{lem:7.1} and Corollary~\ref{cor:7.3} reduce the second $p$-adic digit
+to the signed count $A_{m-1}(n,1)$ of Latin rectangles with $m$ rows modulo $p^2$, and Theorem~\ref{thm:7.4} turns this
+count into a pairing in a number of variables that depends on $m$ but not on $p$ (the cost of evaluating it grows
+with $p$). For a single order there are many primes $p$ between
+$n/2$ and $n - 3$, and each of them could be used.
+
+For $m = 2$ and $m = 3$ the second digit is an explicit factorial sum (Theorems~\ref{thm:1.1} and~\ref{thm:berndsen}). The
+exceptional primes, at which the sum takes the forbidden value, are rare in the range I examined (one each below
+$10^6$), and I see no way to describe them in general; the situation is analogous to Kurepa's left factorial hypothesis
+\cite{Kurepa}. For $m = 5$, Theorem~\ref{thm:crit5} is a criterion of the same kind, with the integer coefficients $H_k$ of the
+series of Theorem~\ref{thm:closed} in place of the powers of a fixed number; below $300\,000$ the only exceptional prime is
+$4787$. I do not know whether $S_5(p)$ can be expressed through finitely many sums $K_c(p)$; the closed form shows at
+least that the Euler series $\sum (N+4)!\,x^N$ is its only non-rational ingredient. For $m = 7$, which is the next case and would give the
+order $120 = 113 + 7$, the pairing has eight indices; partitions with two blocks of size $4$ occur, and the contraction
+used in Lemma~\ref{lem:7.6} no longer separates the variables. The pairing is still a finite object, and the methods of
+Sections~\ref{sec:7.4} and~\ref{sec:7.5} (Pfaffian moments and contiguity of hypergeometric series) may extend to it, with
+eight indices and more Pfaffian minors; carrying this out is the next challenge. It would go a long way: every even $n \le 10^4$ except $9584$ has a prime $p$ with
+$n - p \in \{-1, 1, 3, 5, \dots, 31\}$, and $9584$ needs the offset $33$. A method for general odd $m$ would settle
+the conjecture far beyond the present range, up to isolated exceptional primes.
+
+The second $p$-adic digit can vanish, and then the method needs the third digit. This happens for
+$n = 59732 = 59729 + 3$ and $n = 234783 = 234781 + 2$. It also happens in a structured way for $n = 2p$: there
+$m = p$, Proposition~\ref{prop:4.1} gives only $g_{2p}(1-2p) \equiv g_{2p}(1-p) \pmod{p^2}$, and for $p = 3, 5$ one
+has $v_p(U_{2p}) = p - 1$. The fixed points of the cyclic group in Theorem~\ref{thm:3.1} account for only part of this
+valuation. For $n = 26 = 2 \cdot 13$ this route would require control modulo a high power of $13$, which is why the
+prime $23 = 26 - 3$ is the natural one to use.
+
+It would be interesting to know whether Theorem~\ref{thm:3.1} has a $p$-adic refinement, that is, an expression for
+$J_{p+m}$ modulo $p^2$ in terms of $J_p$, $J_m$ and their derivatives. Such a refinement would give the second digit for
+all $m$ at once; Theorem~\ref{thm:7.5} is its analogue modulo $p$ for the counts $A_k$. I also do not know a
+combinatorial interpretation of the factorial sums $K_6(p)$ in terms of Latin squares; by Section~\ref{sec:6} they count
+permutations of $p-1$ points weighted by $(-5)^{\text{number of fixed points}}$.
+
+Theorem~\ref{thm:closed} uses, besides paper proofs, the exact computations listed in Section~\ref{sec:comp} and the
+classical Lemma~\ref{lem:decomp}; Theorem~\ref{thm:orders94}, the orders $p + 5$ and Table~\ref{tab:8.1} depend on it.
+
+\paragraph{Formalisation.}
+The numbered results of Sections~\ref{sec:2} to~\ref{sec:6}, Lemmas~\ref{lem:7.1} and~\ref{lem:7.2}, Corollary~\ref{cor:7.3},
+Theorems~\ref{thm:7.4} and~\ref{thm:7.5} and Proposition~\ref{prop:A.1}, and with them Theorem~\ref{thm:1.1} and
+Corollary~\ref{cor:1.2} (also in the form $L_{26}^e \ne L_{26}^o$, with Janssen's identity), are formalised in Lean~4
+\cite{Lean4}, version 4.34.0, with Mathlib \cite{mathlib}, release v4.34.0, and checked by the kernel. The formal
+statement for the order $26$ is $L_{26}^e \ne L_{26}^o$, with the sign of a Latin square defined by its rows and columns
+as in Section~\ref{sec:1}; the chain to it runs through $D_n$ as the signed count of Latin squares by symbol
+permutations, so the coefficient forms of $D_n$ in Section~\ref{sec:1} and of $c_{n-1}(J-I)$ in Section~\ref{sec:2} are not needed;
+the formalisation works with the signed counts of the corresponding decompositions, and it proves Janssen's identity
+as well. In
+Sections~\ref{sec:2} to~\ref{sec:6} the exceptions are the logarithmic identity in Lemma~\ref{lem:2.2} and
+Remark~\ref{ex:2.5}; in the formalisation the sum \eqref{eq:5.2} is evaluated through powers of transfer matrices instead of the list
+of components in Section~\ref{sec:5.4}. For Theorem~\ref{thm:94} the formalisation derives $D_{94} \ne 0$ and
+$D_{118} \ne 0$ from the two residues of $A_4$ in Theorem~\ref{thm:orders94}; these residues, Section~\ref{sec:7.4},
+Lemmas~\ref{lem:7.6} and~\ref{lem:contig}, Theorems~\ref{thm:closed} and~\ref{thm:crit5}, Section~\ref{sec:comp}, Appendix~\ref{sec:A} beyond
+Proposition~\ref{prop:A.1} and the second statement of Theorem~\ref{thm:berndsen} are not formalised. The Lean sources
+are available at \url{https://github.com/totallyunknown/latin-squares-lean} (tag \texttt{alon-tarsi-26-v1});
+\texttt{lake build} in the repository checks all proofs.

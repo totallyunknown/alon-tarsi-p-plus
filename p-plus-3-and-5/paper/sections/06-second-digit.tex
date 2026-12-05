@@ -1,0 +1,75 @@
+\section{The second digit modulo \texorpdfstring{$p$}{p}}\label{sec:6}
+
+This section reduces the formula of Section~\ref{sec:5} modulo $p^2$ for $n = p+3$ (the case $n = p+2$ is in
+Appendix~\ref{sec:A}). The
+falling factorials in the coefficient extraction contribute exactly one factor $p$ for all but a few indices, and
+Fermat's and Wilson's theorems turn the remaining sum into a factorial sum. For a prime $p$ and an integer $c$ prime to
+$p$ put
+\[
+  K_c(p) = \sum_{j=0}^{p-1} j!\, c^{-j} \pmod p .
+\]
+By Wilson's theorem, $j!\,(p-1-j)! \equiv (-1)^{j+1}$, so $K_c(p) \equiv -\sum_{i<p} (-c)^i/i!$, and since
+$(p-1)!\sum_{i \le p-1} (y-1)^i/i!$ is the sum of $y^{\operatorname{fix}(\pi)}$ over $\pi \in S_{p-1}$, one also has
+\[
+  K_c(p) \equiv \sum_{\pi \in S_{p-1}} (1-c)^{\operatorname{fix}(\pi)} \pmod p .
+\]
+For $c = 1$ this is Kurepa's left factorial $!p$ \cite{Kurepa}.
+
+\begin{theorem}\label{thm:6.1}
+For every prime $p \ge 5$, $g_{p+3}(-2) \equiv 6p\,\bigl(4K_6(p) - 5\bigr) \pmod{p^2}$.
+\end{theorem}
+
+\begin{proof}
+Let $n = p+3$; then $a = 1/(p+1)$, $\alpha = 1/p$, $\beta = 1/(p(p+1))$, and the exponent in Theorem~\ref{thm:5.5}
+is $cz$ with $c = (p+2)(p+3)/p$. Let $H(z) = (1-2y)\,\mathcal D(z)/(1+x)^3$ and $h_j = [z^j]H$, so that
+$S_n = \sum_{j=0}^{n} (n)_j\, c^{n-j} h_j$. Substitute $z = p\,w$. Then $x = w$, $y = w/(p+1)$ and $n = p+3$, so
+$H(pw)$ is a power series in $w$ whose coefficients $\eta_j = p^j h_j$ are, after expanding $1/(1+w)$ and
+$1/(1 - 2w/(p+1))$, polynomials with integer coefficients in $p$ and $1/(p+1)$; in particular they are $p$-integral, and
+reducing modulo $p$ amounts to setting $p = 0$, so $\eta_j \equiv \eta_j^{(0)} \pmod p$, where $\eta_j^{(0)}$ are the
+coefficients of the series $H_0(w)$ obtained by setting $p = 0$. A direct simplification of the formulas of
+Theorem~\ref{thm:5.5} with $x = w$, $y = w$, $n = 3$ (the values at $p = 0$) gives
+\[
+  H_0(w) = -\frac{(2w-1)(4w^3+1)}{(1+w)^4} = -8 + \frac{36}{1+w} - \frac{60}{(1+w)^2} + \frac{42}{(1+w)^3}
+  - \frac{9}{(1+w)^4} ;
+\]
+the pole at $w = 1/2$ cancels. Now
+\[
+  S_n = p^{-n} \Sigma, \qquad \Sigma = \sum_{j=0}^{n} (n)_j\, \bigl((p+2)(p+3)\bigr)^{n-j} \eta_j ,
+\]
+and by Theorem~\ref{thm:5.5}, $g_n(-2) = (p+1)^{p+3}((p-1)!)^{p+2}\, \Sigma / (2(p+3)^2)$, where the factor in front of
+$\Sigma$ is a $p$-adic unit (as $p \nmid 18$) and, by Wilson's theorem and since $p+2$ is odd, is $\equiv -1/18 \pmod p$.
+
+For $j \ge 4$ the falling factorial $(n)_j = (p+3)(p+2)(p+1)p(p-1)\cdots(p+4-j)$ contains exactly one factor $p$, with
+quotient $\equiv 6(-1)^{j-4}(j-4)! \pmod p$, and $((p+2)(p+3))^{n-j} \equiv 6^{4-j}$. From the partial fractions,
+$\eta_j^{(0)} = (-1)^j q(j)$ for $j \ge 1$, with
+$q(j) = 36 - 60(j+1) + 21(j+1)(j+2) - \tfrac32 (j+1)(j+2)(j+3)$. Writing $i = j - 4$,
+\[
+  \frac{1}{p}\sum_{j \ge 4} (n)_j ((p+2)(p+3))^{n-j}\eta_j \equiv 6 \sum_{i=0}^{p-1} i!\, 6^{-i}\, q(i+4) \pmod p .
+\]
+Here $q(i+4) = 36 + 18(i+1) + 3(i+1)(i+2) - \tfrac32(i+1)(i+2)(i+3)$, and
+$\sum_{i<p} i!\,6^{-i}(i+1)\cdots(i+r) \equiv 6^r\bigl(K_6(p) - \sum_{l<r} l!\,6^{-l}\bigr)$, since the terms with
+$i + r \ge p$ vanish. This evaluates the sum to $6(-72 K_6(p) + 162) = -432K_6(p) + 972$.
+
+For $j \le 3$ the factors are units. Using $\eta_0 = 1$, $\eta_1 = -2(p+3)$, $\eta_2 = (p+3)(p^2+8p+6)/(p+1)$,
+$\eta_3 = -(p+3)(p+6)(3p+2)/(p+1)$ and $((p+2)(p+3))^{n-j} \equiv 6^{p-1}\, 6^{4-j}\bigl(1 + \tfrac{5}{6}(3-j)p\bigr)
+\pmod{p^2}$ (since $(p+2)(p+3) = 6(1 + \tfrac56 p + \tfrac16 p^2)$ and $n - j = p + 3 - j$), the four terms are, up to the common factor $6^{p-1}$ and modulo $p^2$,
+\[
+  (1296 + 3240p) + (-3888 - 9072p) + (3888 + 9072p) + (-1296 - 3672p) = -432p .
+\]
+Since this is divisible by $p$, the factor $6^{p-1} \equiv 1 \pmod p$ may be dropped. Altogether
+$\Sigma/p \equiv -432 - 432K_6(p) + 972 = 540 - 432K_6(p)$, and
+$g_n(-2)/p \equiv -\tfrac{1}{18}(540 - 432K_6(p)) = 24K_6(p) - 30 = 6(4K_6(p) - 5) \pmod p$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:1.1}]
+For $n = p+3$, Proposition~\ref{prop:4.1} and Theorem~\ref{thm:6.1} give
+$g_n(1-n) \equiv 6p(4K_6(p) - 5) \pmod{p^2}$, and $U_n = -g_n(1-n)$ by Lemma~\ref{lem:2.4}, since $n$ is even. This
+is the congruence of Theorem~\ref{thm:1.1}, and $D_n = n!(n-1)!\,U_n$ by Lemma~\ref{lem:2.4}(3). Since
+$v_p(n!(n-1)!) = 2$ (Section~\ref{sec:4}) and $p \nmid 6$, the condition $4K_6(p) \not\equiv 5$ gives $v_p(D_n) = 3$; in
+particular $D_n \ne 0$, and $L_n^e \ne L_n^o$ by Janssen's identity.
+\end{proof}
+
+As a check, $p = 5$ gives $K_6(5) \equiv \sum_{j<5} j! = 34 \equiv 4$ and $4K_6(5) - 5 \equiv 1$, so
+$v_5(U_8) = 1$; and $p = 7$ gives $K_6(7) \equiv \sum_{j<7} (-1)^j j! = 620 \equiv 4$ and $4K_6(7) - 5 \equiv 4$, so
+$v_7(U_{10}) = 1$. Both agree with the values $U_8 = 6210846720 = 2^{17}\cdot 3^6 \cdot 5 \cdot 13$ and
+$U_{10} = -27369126116720640000$, which is divisible by $7$ exactly once.

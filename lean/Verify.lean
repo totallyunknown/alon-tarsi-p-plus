@@ -3,6 +3,7 @@ Copyright (c) 2026 Nils Juenemann. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Nils Juenemann
 -/
+import AlonTarsiOrders
 import AlonTarsiPPlus
 
 /-! Run `lake env lean Verify.lean`: prints the main statements, the definitions they rest on, and their axioms.
@@ -147,3 +148,71 @@ Every theorem below should depend only on `propext`, `Classical.choice` and `Quo
 #check @AlonTarsiPPlus.normalisingConstant_four
 #print axioms AlonTarsiPPlus.normalisingConstant_four
 #print axioms AlonTarsiPPlus.prime_not_dvd_normalisingConstant_four
+
+-- The Alon-Tarsi conjecture at orders 26, 94 and 118: definitions
+#print LatinSquare.IsLatin
+#print DeterminantFormula.signedLatinCount
+#print DeterminantFormula.alonTarsiNumber
+#print AlonTarsiOrders.alonTarsiEvenOdd
+#print AlonTarsiOrders.unipotentSignedCount
+#print AlonTarsiOrders.kurepaSum
+#print AlonTarsiOrders.fullLayerPoly
+#print AlonTarsiOrders.FullLayerResidue94
+#print AlonTarsiOrders.FullLayerResidue118
+
+-- Theorem 1.1, Corollary 1.2, Theorem 1.3 (given the residues), Janssen's identity
+#check @AlonTarsiOrders.unipotentSignedCount_add_three
+#print axioms AlonTarsiOrders.unipotentSignedCount_add_three
+#check @AlonTarsiOrders.theoremFiveSix
+#print axioms AlonTarsiOrders.theoremFiveSix
+#check @AlonTarsiOrders.alonTarsi_add_three_uncond
+#print axioms AlonTarsiOrders.alonTarsi_add_three_uncond
+#check @AlonTarsiOrders.alonTarsi_26
+#print axioms AlonTarsiOrders.alonTarsi_26
+#check @AlonTarsiOrders.alonTarsiEvenOdd_26_ne_zero
+#print axioms AlonTarsiOrders.alonTarsiEvenOdd_26_ne_zero
+#check @AlonTarsiOrders.alonTarsiEvenOdd_94_ne_zero
+#print axioms AlonTarsiOrders.alonTarsiEvenOdd_94_ne_zero
+#check @AlonTarsiOrders.alonTarsiEvenOdd_118_ne_zero
+#print axioms AlonTarsiOrders.alonTarsiEvenOdd_118_ne_zero
+#print axioms AlonTarsiOrders.alonTarsi_ninetyFour
+#print axioms AlonTarsiOrders.alonTarsi_oneHundredEighteen
+#print axioms AlonTarsiOrders.unipotentSignedCount_modEq_two
+#check @AlonTarsiOrders.janssen_sign_identity
+#print axioms AlonTarsiOrders.janssen_sign_identity
+#print axioms AlonTarsiOrders.alonTarsiEvenOdd_eq
+#print axioms AlonTarsiOrders.signedLatinCount_eq_zero_of_odd
+
+-- Sections 2 to 7 and Appendix A
+#print axioms AlonTarsiOrders.Multidigraph.circuitPoly_eq_mul_deleteArc
+#print axioms AlonTarsiOrders.circuitPolyLoops_eq
+#print axioms AlonTarsiOrders.coeff_det_pow
+#print axioms AlonTarsiOrders.circuitPolyStar_eq_mul_ladderPoly
+#print axioms AlonTarsiOrders.diagSignedCount_eq_ladderPoly
+#print axioms DeterminantFormula.ldf_signedLatinCount_eq_alonTarsi
+#print axioms AlonTarsiOrders.signedLatinCount_eq_unipotent
+#print axioms AlonTarsiOrders.circuitPolyLoops_add_modEq
+#print axioms AlonTarsiOrders.map_circuitPolyLoops_prime
+#print axioms AlonTarsiOrders.pow_dvd_map_ladderPoly_add
+#print axioms AlonTarsiOrders.ladderPoly_eval_modEq
+#print axioms AlonTarsiOrders.ladderPoly_eval_neg_eq
+#print axioms AlonTarsiOrders.natCast_sq_mul_card_isArborescence_eq_det_fin
+#print axioms AlonTarsiOrders.det_smul_one_sub_outLaplacian
+#print axioms AlonTarsiOrders.lambdaSumW_arcSet
+#print axioms AlonTarsiOrders.pairSum_eq_ladderS
+#print axioms AlonTarsiOrders.ladderS_eq_leibniz
+#print axioms AlonTarsiOrders.leibnizSum_eq_coeff
+#print axioms AlonTarsiOrders.ladderPoly_add_three_eval_neg_two
+#print axioms AlonTarsiOrders.ladderPoly_fullLayer_zmod
+#print axioms AlonTarsiOrders.ladderPoly_fullLayer_modEq
+#print axioms AlonTarsiOrders.fullLayer_eval_one
+#print axioms AlonTarsiOrders.fullLayer_derivative
+#print axioms AlonTarsiOrders.fullLayer_latin
+#print axioms AlonTarsiOrders.fullLayer_corollary
+#print axioms AlonTarsiOrders.fullLayer_corollary_exact
+#print axioms AlonTarsiOrders.pairing_formula
+#print axioms AlonTarsiOrders.fullLayer_pairing
+#print axioms AlonTarsiOrders.fullLayer_congruence
+#print axioms AlonTarsiOrders.prime_dvd_fullLayer
+#print axioms AlonTarsiOrders.signedLatinCount_add_five
+#print axioms AlonTarsiOrders.ladderPoly_eval_modEq_two

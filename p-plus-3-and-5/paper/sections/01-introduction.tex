@@ -1,0 +1,176 @@
+\section{Introduction}\label{sec:1}
+
+The \emph{sign} of a Latin square is the product of the signs of its $n$ rows and its $n$ columns, each read as a
+permutation, and $L_n^e$ and $L_n^o$ denote the numbers of Latin squares of order $n$ with sign $+1$ and $-1$. Alon and
+Tarsi \cite{AT} conjectured that $L_n^e \ne L_n^o$ for every even $n$. They needed this for a statement on list
+colourings of graphs, and Huang and Rota \cite{HR} connected it with Rota's basis conjecture; the survey of Friedman
+and McGuinness \cite{FM} describes many equivalent forms. The form I use is the coefficient
+\[
+  D_n = [x_{11}x_{12}\cdots x_{nn}] \det(X)^n
+\]
+of the product of all entries in the $n$-th power of the determinant of an $n \times n$ matrix $X$ of indeterminates.
+Expanding the $n$ factors into permutations shows that $D_n$ is the number of Latin squares whose $n$ symbol
+permutations have product of signs $+1$, minus the number of the others (Section~\ref{sec:2}). A Latin square is
+\emph{row-even} if the product of the signs of its rows is $+1$, and $L_n^{re}$, $L_n^{ro}$ count the row-even and
+row-odd squares. By conjugation $D_n = L_n^{re} - L_n^{ro}$, and by Janssen's identity
+\cite[Theorem~3.2]{Janssen} (see also \cite[Proposition~2]{Wanless04} and \cite[(1.2)]{SW12}), the product of the row, column and symbol signs of a Latin square
+is $(-1)^{\binom n2}$ (Janssen writes $(-1)^{\lfloor n/2 \rfloor}$, which is the same sign), so that
+\[
+  L_n^e - L_n^o = (-1)^{\binom n2} D_n .
+\]
+For odd $n \ge 3$, swapping two columns changes the sign of every row and shows $D_n = 0$; the conjecture is about even $n$.
+
+\subsection{Historical context}
+
+The conjecture is known for $n = p+1$ (Drisko \cite[Theorem~9]{Drisko97}) and for $n = p-1$ (Glynn \cite{Glynn}), where $p$ is an
+odd prime. Glynn determines $D_{p-1}$ modulo $p$; Drisko determines $D_{p+1}$ modulo $p^3$, the first power of $p$ that
+does not divide it. After his proof Drisko suggested trying the orders $p^k + 1$, $p + 3$ and $pq + 1$ next
+\cite[Section~5]{Drisko97} (see also \cite[p.~6]{SW12}). Zappa \cite{Zappa} gave a doubling argument, from $n$ to $2n$, on
+which Drisko \cite{Drisko98} based the case $n = 2^r p$, but Glynn \cite{Glynn} found a gap in it (see also
+\cite[p.~7]{SW12}). The smallest even order not of the form $p \pm 1$ is $26$, and $n = 26$ has been the smallest open case
+\cite[Corollary~3.4]{Glynn}, \cite[Section~1.1]{FM}. Stones and Wanless \cite{SW12} showed that Drisko's method cannot work for any of these: for every
+$t \le n$ one has $D_{n+1} \equiv 0 \pmod{t^3}$ unless $t = n$ is an odd prime \cite[Corollary~3.7]{SW12}. For
+$n = p+3$ the number $D_n$ is therefore divisible by $p^3$, and a proof along these lines needs the next $p$-adic
+digit. Berndsen \cite[Section~2.9.4]{Berndsen} took the next step for the unipotent version at $n = p+2$ (see below) and
+remarked that $p+3$, which would include $n = 26$, did not seem within reach of those techniques.
+
+\subsection{Results}
+
+The aim of this paper is to go one $p$-adic digit further. For $n = p+3$ the next digit can be computed in closed form.
+
+\begin{theorem}\label{thm:1.1}
+Let $p \ge 5$ be a prime and $n = p+3$, and let
+\[
+  K_6(p) = \sum_{j=0}^{p-1} j!\, 6^{-j} \pmod p .
+\]
+Then $D_n = n!\,(n-1)!\,U_n$ with an integer $U_n \equiv 0 \pmod p$, and
+\[
+  \frac{U_n}{p} \equiv -6\,\bigl(4K_6(p) - 5\bigr) \pmod p .
+\]
+In particular, if $4K_6(p) \not\equiv 5 \pmod p$, then $D_n$ is divisible by exactly $p^3$, and the Alon--Tarsi
+conjecture holds for $n$.
+\end{theorem}
+
+Here $U_n$ is the signed number of normalised unipotent Latin squares defined below; the factor $n!(n-1)!$ is
+divisible by exactly $p^2$, since $p \le n-1 < 2p$. For $p = 23$ one finds $K_6(23) \equiv 5$, so
+$4K_6(23) - 5 \equiv 15$.
+
+\begin{corollary}\label{cor:1.2}
+The Alon--Tarsi conjecture holds for $n = 26$. More precisely, $D_{26} = L_{26}^{re} - L_{26}^{ro}$ satisfies
+\[
+  \frac{D_{26}}{23^3} \equiv 1 \pmod{23} .
+\]
+\end{corollary}
+
+The condition of Theorem~\ref{thm:1.1} is a congruence for a sum of factorials, of the same kind as Kurepa's left
+factorial hypothesis \cite{Kurepa}, which in its usual form (equivalent to Kurepa's original statement
+$\gcd(!n, n!) = 2$ for $n > 1$, see \cite[Section~1]{Sami97}) asserts that $\sum_{j<p} j!$ is never divisible by an odd prime $p$; it is open and has been verified for all
+odd primes $p < 2^{40}$ \cite{ABT}, and a proof claimed in \cite{BB04} was withdrawn \cite{BB11}. I checked all primes
+$5 \le p < 10^6$ and found exactly one with $4K_6(p) \equiv 5$, namely $p = 59729$. Hence the conjecture holds for all
+even $n = p+3$ with $p < 10^6$, $p \ne 59729$. Up to $300$ this adds the orders $26$, $34$, $50$, $56$, $64$, $76$, $86$, $92$, $116$, $134$, $142$, $154$, $160$, $170$, $176$, $184$, $202$, $214$, $236$, $244$, $254$, $260$, $266$, $274$, $286$, $296$
+to the orders $p \pm 1$. Together with the theorems of Drisko and Glynn this gives the conjecture for all even
+$n \le 92$.
+
+The next open orders were $94 = 89 + 5$ and $118 = 113 + 5$. For $n = p + m$ with $m \ge 3$ the second $p$-adic digit
+turns out to depend only on a signed count of Latin rectangles with $m$ rows (Section~\ref{sec:7}), which can be written
+as a pairing of two powers in an algebra with commuting and anticommuting variables. For $m = 5$ I evaluate this pairing
+in closed form: up to a rational factor, the generating function of these counts is the Euler series
+$\sum_N (N+4)!\,x^N$ at $x = u/(1+6u)^3$ (Theorem~\ref{thm:closed}). The proof combines an elementary computation of
+Pfaffian moments with an exact computer elimination of the anticommuting variables. As for $p + 3$, the second digit
+becomes a Kurepa-type sum, now over the integer coefficients of a fixed power series that satisfies an explicit linear
+differential equation (Theorem~\ref{thm:crit5}).
+
+\begin{theorem}[computer-assisted]\label{thm:94}
+The Alon--Tarsi conjecture holds for $n = 94$ and $n = 118$. More precisely,
+\[
+  \frac{D_{94}}{89^3} \equiv 1 \pmod{89}, \qquad \frac{D_{118}}{113^3} \equiv 96 \pmod{113} .
+\]
+\end{theorem}
+
+Hence the conjecture holds for all even $n \le 118$, and by a result of Huang and Rota \cite{HR} also Rota's basis
+conjecture in these dimensions over fields of characteristic zero. The smallest open order is now $120$
+(Corollary~\ref{cor:comp}). The criterion of Theorem~\ref{thm:crit5} holds for all primes $7 \le p \le 300\,000$
+except $p = 4787$, whose order $4792$ is covered by Glynn's theorem. Up to $300$ this adds, besides $94$ and $118$, the
+orders $144$, $186$, $204$, $216$, $246$, $288$ and $298$.
+
+The same method applies to Zappa's extension of the conjecture \cite{Zappa}. A Latin square of order $n$ is
+\emph{unipotent} if all entries on its main diagonal are equal. Let $U_n$ be the number of unipotent Latin squares with
+diagonal symbol $1$ and first row $(1, 2, \dots, n)$, each counted with the product of the signs of its $n$ symbol
+permutations (the permutation of symbol $s$ maps each row to the column where $s$ occurs). Equivalently,
+$(n-1)!\,U_n$ is the coefficient of the product of the off-diagonal entries in $\det(X)^{n-1}$
+(Lemma~\ref{lem:2.4}). For even $n$ one has $D_n = n!\,(n-1)!\,U_n$, which was used in Theorem~\ref{thm:1.1}. By Janssen's
+identity, $U_n = (-1)^{\binom n2}(U_n^e - U_n^o)$ in the notation of \cite[Section~1]{SW12}, where the parity of a
+square is that of its rows and columns. The extended conjecture says that $U_n \ne 0$ for all $n$. For odd $n$ it is
+known for $n = p$ (Drisko \cite{Drisko98}). Stones and Wanless proved $R_n^e \equiv R_n^o \pmod p$ for reduced
+squares of order $n \ge p+2$ \cite[Theorem~3.5]{SW12} and remarked after that theorem, omitting the details, that
+the numbers $R_n^\pi$ of reduced squares in the four parity classes $\pi$ allowed by Janssen's identity are all
+congruent modulo $p$; together
+with their Table~1, which expresses $U_n^e$ and $U_n^o$ through these numbers, this gives $p \mid U_{p+2}$. Berndsen
+\cite[Theorem~2.25]{Berndsen} determined the next digit at $n = p+2$; up to the sign convention his result reads as
+follows in the present normalisation, and Appendix~\ref{sec:A} gives a new proof.
+
+\begin{theorem}[Berndsen]\label{thm:berndsen}
+Let $p \ge 3$ be a prime. Then $U_{p+2} \equiv 0 \pmod p$ and
+\[
+  \frac{U_{p+2}}{p} \equiv \sum_{j=1}^{p-1} j!\,2^{-j} \pmod p .
+\]
+\end{theorem}
+
+Berndsen checked that the sum is nonzero modulo $p$ for all primes $3 \le p < 2^{20}$ except $p = 234781$; my
+computation up to $10^6$ agrees.
+
+\subsection{The proof and its main ingredients}
+
+The starting point is the \emph{circuit partition polynomial} $j_n(t)$ of the complete directed graph $K_n^*$ without
+loops: the sum of $t^{c(T)}$ over all ways $T$ of decomposing the arcs into closed trails, where $c(T)$ is the number
+of trails. It is divisible by $t(t+1)\cdots(t+n-2)$, and the quotient $g_n(t)$ satisfies
+$U_n = (-1)^{n-1} g_n(1-n)$ for every $n$. Hence the conjecture asks that the integer polynomial $g_n$ does not vanish
+at $t = 1-n$. The first new ingredient is a Lucas-type congruence modulo $p$ for these polynomials
+(Theorem~\ref{thm:3.1}), proved by letting a cyclic group of order $p$ act on $p$ of the vertices. For $n = p + m$ it
+shows that $g_n$ vanishes modulo $p$ to order at least $m-1$ at $t \equiv 1-m$. This is the obstruction of Stones and Wanless in
+polynomial form, and it has a useful consequence: for $m \ge 3$ a Taylor expansion gives $g_n(1-n) \equiv g_n(1-m) \pmod{p^2}$. The
+second $p$-adic digit of $U_n$ is therefore determined by the value of $g_n$ at the small integer $1-m$, a
+\emph{ladder value}. At $t = -k$ the polynomial is a determinant power with only $k$ factors, and the ladder value
+becomes a sum over $k$ partial derangements of the number of Eulerian circuits of the remaining graph. The BEST theorem
+and the matrix-tree theorem turn the circuit counts into determinants, and after expanding the determinants, a sign
+cancellation in sums over partial derangements (Lemma~\ref{lem:5.4}) collapses the sum to a short list of
+configurations. For $k = 1$ and $k = 2$ this
+gives closed formulas, and reducing them modulo $p^2$ gives the factorial sums above.
+
+This explicit route stops at $k = 2$: the number of configurations grows quickly with $k$. For larger offsets the paper
+takes a second route, which only works modulo $p^2$ but avoids the classification. A cyclic group argument shows that
+modulo $p^2$ only $k$-tuples of derangements moving every vertex contribute, that is, Latin rectangles with $k+1$ rows
+(Lemma~\ref{lem:7.1}). For even $k$ a M\"obius inversion over set partitions turns their signed count into a pairing
+of two powers in an algebra whose number of variables depends only on $k$ (Theorem~\ref{thm:7.4}). This pairing
+formula, and the congruence modulo $p$ of Lucas type that it implies (Theorem~\ref{thm:7.5}), are the main structural
+results of the second part; the orders $94$ and $118$ are their first applications. Figure~\ref{fig:overview} shows how the parts of the proof fit together.
+
+In combinatorial terms the pairing formula works as follows.
+Section~\ref{sec:7} adds one more permutation $\pi_0$ to the rows $\pi_1, \dots, \pi_{k+1}$ of the rectangle. Lay the
+permutation matrices of $\pi_0, \dots, \pi_{k+1}$ on top of each other. Row $v$ then has entries in the columns
+$\pi_0(v), \dots, \pi_{k+1}(v)$, and the condition on the tuple says, row by row, which of these columns coincide. By inclusion and exclusion over set partitions, as in Gessel's
+treatment of Latin rectangles \cite{GesselBAMS}, each row becomes a signed sum of patterns, and the $N$ rows give an
+$N$-th power. The condition that every $\pi_i$ is a permutation concerns the columns and gives a second $N$-th power. What remains is to glue the patterns of the rows to those of the columns, and the pairing counts
+these gluings. Draw the rows on one line and the columns on another, and join the glued pieces by lines. The sign of
+the tuple is then, up to signs that depend only on single rows and columns, $(-1)$ to the number of crossings between
+lines that join pieces of odd size, and configurations with two such lines of the same type cancel in pairs.
+Anticommuting variables are a bookkeeping device for exactly this crossing parity, in the same way as the Pfaffian
+records signed perfect matchings. The gain is that $N$ enters only as an exponent, while the number of variables stays
+fixed. For five layers this makes generating functions, Gaussian integrals and the symmetry of antisymmetric
+$6 \times 6$ matrices available.
+
+\begin{figure}[ht]
+\centering
+\input{figures/overview}
+\caption{The structure of the proof for $n = p + m$ with a prime $p$. The common part reduces $g_n(1-n) = \pm U_n$ modulo $p^2$ to the ladder value $g_n(1-m)$. The common part uses Lemma~\ref{lem:2.4}, Theorem~\ref{thm:3.1} with Corollary~\ref{cor:3.2}, and Proposition~\ref{prop:4.1}. The branch $m = 3$ evaluates this value in closed form (Lemmas~\ref{lem:5.1} to~\ref{lem:5.4} and Theorem~\ref{thm:5.5}), reduces it modulo $p^2$ (Theorem~\ref{thm:6.1}) and gives Theorem~\ref{thm:1.1} and the order $26$. The branch for odd $m$ writes it modulo $p^2$ as a signed count of Latin rectangles (Lemma~\ref{lem:7.1}, Corollary~\ref{cor:7.3}) and evaluates the count for $m = 5$ (Theorem~\ref{thm:7.4}, Section~\ref{sec:7.4}, Theorems~\ref{thm:closed} to~\ref{thm:orders94}).}
+\label{fig:overview}
+\end{figure}
+
+\subsection{Organisation}
+
+Sections~\ref{sec:2} to~\ref{sec:6} follow the first route and prove Theorem~\ref{thm:1.1}, and Section~\ref{sec:7}
+follows the second route and proves Theorem~\ref{thm:94}. Section~\ref{sec:comp} reports the computations and
+Section~\ref{sec:rem} the limits of the method. Appendix~\ref{sec:A} treats the order $p + 2$
+(Theorem~\ref{thm:berndsen}), and Appendix~\ref{sec:B} describes the independent checks of the computations.
+Readers interested only in the order $26$ need Sections~\ref{sec:2} to~\ref{sec:6} and the first paragraph of
+Section~\ref{sec:comp}; anticommuting variables appear only in Section~\ref{sec:7}.

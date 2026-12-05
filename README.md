@@ -1,18 +1,22 @@
 # The Alon-Tarsi conjecture at the orders p + m
 
-The paper *A modular criterion for the Alon-Tarsi conjecture at orders p + m* (`p-plus-m/`) with its LaTeX sources and
-a Lean 4 formalisation of parts of it. Further papers on the orders p + m will be added to this repository.
+Papers on the Alon-Tarsi conjecture for even orders n = p + m with a prime p, with their LaTeX sources and a Lean 4
+formalisation of parts of them.
+
+| Directory | Paper | Status |
+|---|---|---|
+| `p-plus-3-and-5/` | *The Alon-Tarsi conjecture at orders 26, 94 and 118* | preprint hexagon:2611.01286v1 |
+| `p-plus-m/` | *A modular criterion for the Alon-Tarsi conjecture at orders p + m* | preprint (cited version: tag `p-plus-m-v1`) |
 
 | Directory | Content |
 |---|---|
-| `p-plus-m/` | *A modular criterion for the Alon-Tarsi conjecture at orders p + m*: LaTeX sources and PDF |
-| `lean/` | Lean 4 formalisation (Lean 4.34.0, Mathlib v4.34.0): the library of the paper, with the library `AlonTarsiOrders` of *The Alon-Tarsi conjecture at orders 26, 94 and 118*; `lake env lean Verify.lean` prints the formalised statements and their axioms |
+| `lean/` | Lean 4 formalisation (Lean 4.34.0, Mathlib v4.34.0): library `AlonTarsiOrders` for *orders 26, 94 and 118*, library `AlonTarsiPPlus` for *orders p + m*, and the shared library `Common`; `lake env lean Verify.lean` prints the formalised statements and their axioms |
 | `tex/` | build rules and style file of the papers |
 
 ## Building
 
 ```
-make p-plus-m                          # the PDF (needs tectonic)
+make                                   # all PDFs (needs tectonic); or make p-plus-m, make p-plus-3-and-5
 cd lean && lake exe cache get && lake build && lake env lean Verify.lean
 ```
 
@@ -20,8 +24,8 @@ cd lean && lake exe cache get && lake build && lake env lean Verify.lean
 
 The preprint *The Alon-Tarsi conjecture at orders 26, 94 and 118* (hexagon:2611.01286v1) cites its formalisation as
 tag `alon-tarsi-26-v1` of https://github.com/totallyunknown/latin-squares-lean and its programs and data as tag
-`alon-tarsi-26-v1` of https://github.com/totallyunknown/alon-tarsi-orders-code. The library `AlonTarsiOrders` in
-`lean/` starts from that version.
+`alon-tarsi-26-v1` of https://github.com/totallyunknown/alon-tarsi-orders-code. The programs and data stay in that
+repository; the library `AlonTarsiOrders` in `lean/` starts from the cited version, unchanged.
 
 ## Licence
 

@@ -1,0 +1,22 @@
+% Figure: a cycle of pi with the word sigma^2 b tau^3 b^2 (Section 5.4); the path of each layer and the vertices in both V(P).
+\begin{tikzpicture}[font=\footnotesize,
+  ls/.style={-{Stealth[length=1.6mm]}, semithick, blue!70!black},
+  lt/.style={-{Stealth[length=1.6mm]}, semithick, dashed, orange!80!black},
+  lb/.style={-{Stealth[length=1.6mm]}, very thick, black},
+  both/.style={circle, fill=black, inner sep=1.4pt},
+  one/.style={circle, draw=black, fill=white, inner sep=1.4pt}]
+  \def\R{1.3}
+  % letters at the vertices v_0, ..., v_7 (angle 90 - 45k): sigma, sigma, b, tau, tau, tau, b, b
+  \foreach \k/\st/\lab in {0/ls/\sigma, 1/ls/\sigma, 2/lb/\mathsf b, 3/lt/\tau, 4/lt/\tau, 5/lt/\tau, 6/lb/\mathsf b, 7/lb/\mathsf b} {
+    \draw[\st] ({90-45*\k-4}:\R) arc[start angle={90-45*\k-4}, end angle={90-45*(\k+1)+4}, radius=\R];
+    \node at ({90-45*\k-22.5}:{\R+0.3}) {$\lab$};
+  }
+  % vertices: filled if in both V(P_sigma) and V(P_tau)
+  \foreach \k/\s in {0/both, 1/one, 2/both, 3/both, 4/one, 5/one, 6/both, 7/both}
+    {\node[\s] at ({90-45*\k}:\R) {};}
+  % the path of sigma (letters sigma and b, from v_6 to v_3) and the path of tau (letters tau and b, from v_2 to v_0)
+  \draw[blue!70!black, thin, {Bar[width=4pt]}-{Bar[width=4pt]}] (180:{\R+0.75}) arc[start angle=180, end angle=-45, radius={\R+0.75}];
+  \node[blue!70!black, anchor=west] at (40:{\R+0.95}) {path of $\sigma$: $\mathsf b^2 \sigma^2 \mathsf b$};
+  \draw[orange!80!black, thin, {Bar[width=4pt]}-{Bar[width=4pt]}] (0:{\R-0.5}) arc[start angle=0, end angle=-270, radius={\R-0.5}];
+  \node[orange!80!black] at (0,0) {\shortstack{path of $\tau$\\ $\mathsf b \tau^3 \mathsf b^2$}};
+\end{tikzpicture}
