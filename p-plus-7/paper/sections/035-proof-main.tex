@@ -1,0 +1,23 @@
+\section{Proof of Theorem~\ref{thm:order-120}}\label{sec:proof-main}
+
+Appendix~\ref{sec:computing} evaluates $W_p(P^*)$ for the ten primes. $P^*$ is evaluated modulo $p$ at $1\,077\,440$ points by the
+point formula of Theorem~\ref{thm:point-formula}; the radial symmetrisations of its shift coefficients are reconstructed by
+interpolation under the degree bounds of Proposition~\ref{prop:degree-bounds} (Lemma~\ref{lem:lower-set-interpolation}) and contracted
+with the radial moments of Section~\ref{sec:radial-moments}. All controls of Section~\ref{subsec:controls} passed, and the sector values
+are listed in Section~\ref{subsec:family-run}. The result is:
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{10}{r}}
+\toprule
+$p$ & $113$ & $139$ & $181$ & $199$ & $211$ & $241$ & $283$ & $293$ & $317$ & $337$\\
+$W_p(P^*) \bmod p$ & $101$ & $44$ & $74$ & $76$ & $107$ & $176$ & $108$ & $228$ & $145$ & $18$\\
+\bottomrule
+\end{tabular}
+\end{center}
+% Backing: [computed] (Appendix A, Section A.4.3); reproduced from the stored blocks with the published program.
+
+\begin{proof}[Proof of Theorem~\ref{thm:order-120}]
+By Theorem~\ref{thm:uniform-precise}, $D_n/p^3 \equiv 720^2\, W_p(P^*)/Z_4 \pmod p$, which gives the residues of
+Theorem~\ref{thm:order-120}; they are nonzero, so $v_p(D_n) = 3$. For example, for $p = 113$: $Z_4 \equiv 55$ and $720^2 \equiv 69$, so
+$720^2/Z_4 \equiv 67$ and $D_{120}/113^3 \equiv 67 \cdot 101 \equiv 100$.
+\end{proof}

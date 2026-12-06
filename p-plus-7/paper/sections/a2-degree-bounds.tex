@@ -1,0 +1,45 @@
+\subsection{Degree bounds}\label{sec:degree-bounds}
+
+To reconstruct the polynomials $\widehat R_d$ from point values one needs a priori bounds on their degrees
+in $z$ and in the $\lambda_i$. In $z$, $\deg_z C_d \le 77 - d$ and $\deg_z \widehat R_d \le 77 - d$ by Proposition~\ref{prop:prefactor}(c); the
+bounds in the radii follow from the expansion \eqref{eq:finite-expansion}.
+
+\begin{proposition}\label{prop:degree-bounds}
+For $0 \le d \le 7$ and $M \subseteq \{1, \dots, 7\}$:
+\begin{enumerate}[label=(\alph*)]
+
+\item $\deg_{r_i} \Pi_M \le 20 + 2|M|$ for every $i$, hence $\deg_{r_i} C_d \le 34$ and $\deg_{\lambda_i} \widehat R_d \le 17 - \lceil d/2 \rceil$;
+\item $\deg_r \Pi_M \le 56 + 3|M|$, hence the total degree of $C_d$ in $r$ is at most $76$ and $\deg_\lambda \widehat R_d \le 38 - 2d$.
+
+\end{enumerate}
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+(a) Consider a term of \eqref{eq:finite-expansion}. In the Pfaffian minor an entry involving $r_i$ is an entry
+$\Omega_{I,J}$ with $I \cup J$ the complement of the canonical pair $i$; there are $10$ such unordered
+pairs $\{I, J\}$ on each side, and each occurs at most once in a matching, so the minor has $r_i$-degree at
+most $20$. A row with $s$ singletons contributes, together with the Wick factor of its boson, at most $s$ to
+the $r_i$-degree. There are three cases. Without a boson, the row coefficient contains each radius at most once. With a boson
+and $s \ge 2$, the row and a Wick mean (a multiple of $\pf(Y_C)$ or $y_C$, Lemma~\ref{lem:bosonic-data}(c)) contribute at most $1$
+each. With a boson and $s = 1$, the row is of type $1+3+4$ (Lemma~\ref{lem:singleton-rows}) and has no pair block, so only the mean
+contributes. Covariances are radius-free. The rows of both sides use $2|M|$ singletons. Since
+$\omega$ and $\beta$ are radius-free, $\deg_{r_i} C_d \le 20 + 14 = 34$; dividing by $T^d$ leaves $r_i$-degree $34 - d$, so
+$\deg_{\lambda_i} \widehat R_d \le \lfloor (34 - d)/2 \rfloor = 17 - \lceil d/2 \rceil$.
+
+(b) Give each singleton (on either side) the weight $3/2$, each three-set fermion the weight $1/2$
+and each five-set fermion the weight $0$. In a term of \eqref{eq:finite-expansion} every Grassmann index
+is covered exactly once, either by a row or by an edge of the matching. An edge has radius degree
+at most the sum of the weights of its endpoints: $\Omega$-entries have degree $1 = 1/2 + 1/2$, three-set to
+five-set entries and the identity edges have degree $0$. A row with its Wick mean has radius degree at most
+$n_2 + 2 h_4 + h_6$ (a four-set mean is a multiple of a $4 \times 4$ Pfaffian, a six-set mean a pair variable),
+which is at most $(3s + f_3)/2$, the weight of the row, by Lemma~\ref{lem:singleton-rows}(iii); a covariance is radius-free.
+Summing, the degree is at most $2 \cdot 56 \cdot \frac12 + 2|M| \cdot \frac32 = 56 + 3|M| \le 77$. All radius exponents of $C_d$
+have the parity of $d$, so its total degree is even, hence at most $76$; dividing by $T^d$ (degree $4d$) and passing to
+$\lambda$ gives $38 - 2d$.
+\end{proof}
+
+\begin{remark}\label{rem:sharper-bounds}
+Write $[d] = d - 2\lfloor d/2 \rfloor \in \{0, 1\}$. The computation of Section~\ref{sec:computation} works with $R_d = C_d/T^{[d]} = e_4^{\lfloor d/2 \rfloor} \widehat R_d$, for which (a) and (b) give
+$\deg_{\lambda_i} R_d \le 17 - [d]$ and $\deg_\lambda R_d \le 38 - 2[d]$.
+\end{remark}

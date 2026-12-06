@@ -1,0 +1,28 @@
+\section{Concluding remarks}\label{sec:open-points}
+
+Several questions remain.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{An independent evaluation.} Unlike the orders $94$ and $118$ in \cite{AT26}, the ten orders rest on one evaluation
+  of Theorem~\ref{thm:point-formula}, checked as in Section~\ref{subsec:controls}. A second evaluation built differently would give
+  the same kind of certificate.
+\item \emph{Larger offsets.} The eight even orders below $400$ not covered here need an offset $m \ge 9$. For ten indices
+  the singleton-free row type $4 + 3 + 3$ is cubic in the high variables, so the elimination of Section~\ref{sec:prefactor} is no
+  longer Gaussian \PI{Section~8}.
+\item \emph{Further primes.} For $p > 337$ the criterion can be evaluated in the same way. For a prime with $W_p(P^*) \equiv 0$
+  the criterion is inconclusive; a further $p$-adic digit, which would also need a refinement of the ladder congruence of
+  \cite[Corollary~7.3]{AT26}, or a different prime may still decide the order.
+\end{enumerate}
+
+\paragraph{Formalisation.}
+The following are formalised in Lean~4 \cite{Lean4} (version 4.34.0) with Mathlib \cite{mathlib} (release v4.34.0) and
+checked by the kernel: Lemma~\ref{lem:singleton-rows}; Lemma~\ref{lem:moment-sum}, with $H_P$ defined by
+\eqref{eq:moment-functional}; Theorem~\ref{thm:uniform-precise}, with the identity $H_{P^*} = Z_4 \Phi_7$ of
+Theorem~\ref{thm:moment-identity}(b) as a hypothesis; Lemma~\ref{lem:weights-mod-p3}(a) and~(b); the identity
+\eqref{eq:gradient-identity}; the statement of Lemma~\ref{lem:lower-set-interpolation} that the values at the points
+$x_\alpha$ determine $f$; and the statements of \cite{PartI} used here that are formalised there. From the identity
+$H_{P^*} = Z_4 \Phi_7$ and the ten values of $W_p(P^*)$ modulo $p$ in Section~\ref{sec:proof-main}, the formalisation derives
+Theorem~\ref{thm:order-120}, and it checks the arithmetic of the tables in Sections~\ref{sec:proof-main}
+and~\ref{subsec:family-run}. Not formalised are the elimination of Section~\ref{sec:prefactor}, which gives $P^*$ and
+Theorem~\ref{thm:moment-identity}, the point formula and the degree bounds of Appendix~\ref{sec:computing}, the recursion of
+Proposition~\ref{prop:moment-recursion}, and the computation. The sources are in the directory \texttt{lean} of the
+repository (Section~\ref{subsec:code-data}), and \texttt{lake build} checks these proofs.

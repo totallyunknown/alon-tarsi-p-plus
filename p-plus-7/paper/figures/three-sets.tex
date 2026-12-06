@@ -1,0 +1,29 @@
+% Figure: the three-sets on the canonical layer and the blocks of Omega (proof of Lemma 7.7).
+\begin{tikzpicture}[font=\footnotesize, x=0.85cm, y=1cm]
+  % (a) a three-set meeting three canonical pairs once each
+  \begin{scope}
+    \node at (-1.1, 0) {(a)};
+    \foreach \q/\a/\b in {1/0/1, 2/2/3, 3/4/5, 4/6/7}
+      {\draw[black!25, line width=9pt, line cap=round] (\a,0) -- (\b,0);
+       \node[black!55] at ({(\a+\b)/2},-0.5) {$r_{\q}$};}
+    \draw[line width=2.2pt] (6,0) -- (7,0);
+    \foreach \i in {0,2,4} {\fill (\i,0) circle (3.2pt);}
+    \foreach \i in {1,3,5} {\filldraw[fill=white, thick] (\i,0) circle (3.2pt);}
+    \foreach \i in {0,...,7} {\node at (\i,0.42) {$\i$};}
+    \node[anchor=west] at (8.1,0) {$I = \{0,2,4\}$, $J = \{1,3,5\}$:\quad
+      $\begin{pmatrix} 0 & r_4\\ -r_4 & 0 \end{pmatrix}$};
+  \end{scope}
+  % (b) a three-set made of a canonical pair and one element of another pair
+  \begin{scope}[yshift=-1.9cm]
+    \node at (-1.1, 0) {(b)};
+    \foreach \q/\a/\b in {1/0/1, 2/2/3, 3/4/5, 4/6/7}
+      {\draw[black!25, line width=9pt, line cap=round] (\a,0) -- (\b,0);
+       \node[black!55] at ({(\a+\b)/2},-0.5) {$r_{\q}$};}
+    \draw[line width=2.2pt] (6,0) -- (7,0);
+    \foreach \i in {0,2,3} {\fill (\i,0) circle (3.2pt);}
+    \foreach \i in {1,4,5} {\filldraw[fill=white, thick] (\i,0) circle (3.2pt);}
+    \foreach \i in {0,...,7} {\node at (\i,0.42) {$\i$};}
+    \node[anchor=west] at (8.1,0) {$I = \{0,2,3\}$, $J = \{1,4,5\}$:\quad
+      $C_1 = \begin{pmatrix} 0 & r_4 & r_3\\ r_4 & 0 & r_2\\ r_3 & r_2 & 0 \end{pmatrix}$};
+  \end{scope}
+\end{tikzpicture}

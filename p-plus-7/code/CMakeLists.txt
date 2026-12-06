@@ -1,0 +1,27 @@
+cmake_minimum_required(VERSION 3.13)
+project(pplus7 CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+set(CMAKE_CXX_FLAGS_RELEASE "-O3")
+
+# Optimize for the build machine; off by default. No fast-math: all arithmetic is exact integer arithmetic.
+option(PPLUS7_NATIVE "Optimize for the build machine (-march=native, or -mcpu=native where that is the flag)" OFF)
+if(PPLUS7_NATIVE)
+  include(CheckCXXCompilerFlag)
+  check_cxx_compiler_flag(-march=native HAVE_MARCH_NATIVE)
+  if(HAVE_MARCH_NATIVE)
+    add_compile_options(-march=native)
+  else()
+    add_compile_options(-mcpu=native)
+  endif()
+endif()
+
+find_package(Threads REQUIRED)
+file(GLOB PPLUS7_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp)
+add_executable(pplus7 ${PPLUS7_SOURCES})
+target_link_libraries(pplus7 PRIVATE Threads::Threads)

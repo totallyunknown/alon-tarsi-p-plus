@@ -9,9 +9,14 @@ import AlonTarsiPPlus
 /-! Run `lake env lean Verify.lean`: prints the main statements, the definitions they rest on, and their axioms.
 Every theorem below should depend only on `propext`, `Classical.choice` and `Quot.sound`. -/
 
--- Definitions (D_n and A_k(N, a) come from the library `AlonTarsiOrders`)
+-- Definitions (D_n, A_k(N, a) and U_n come from the library `AlonTarsiOrders`)
 #print DeterminantFormula.signedLatinCount
 #print AlonTarsiOrders.fullLayerPoly
+#print AlonTarsiPPlus.FullLayerResidue120
+#print AlonTarsiPPlus.FullLayerResidue344
+#print AlonTarsiPPlus.AlonTarsiConclusion
+#print AlonTarsiPPlus.ChargeMonomial
+#print AlonTarsiPPlus.castP
 #print AlonTarsiPPlus.vandermonde
 #print AlonTarsiPPlus.radialMoment
 #print AlonTarsiPPlus.monomialMoment
@@ -132,22 +137,136 @@ Every theorem below should depend only on `propext`, `Classical.choice` and `Quo
 #check @AlonTarsiPPlus.normalisingConstant_pos
 #print axioms AlonTarsiPPlus.normalisingConstant_pos
 
--- Part I, Proposition 2.2 (A_k(0, a) = 1, A_k(N, a) = 0 for 1 ≤ N ≤ k, A_k(k + 1, 1) = 0)
-#check @AlonTarsiPPlus.fullLayerPoly_zero
-#print axioms AlonTarsiPPlus.fullLayerPoly_zero
-#check @AlonTarsiPPlus.fullLayerPoly_eq_zero_of_le
-#print axioms AlonTarsiPPlus.fullLayerPoly_eq_zero_of_le
-#check @AlonTarsiPPlus.fullLayer_eval_one_eq_zero
+-- Theorem 1.1 (given the residues of A(n)/p)
+#check @AlonTarsiPPlus.alonTarsi_add_seven
+#print axioms AlonTarsiPPlus.alonTarsi_add_seven
+#check @AlonTarsiPPlus.alonTarsi_ten_orders
+#print axioms AlonTarsiPPlus.alonTarsi_ten_orders
+#print axioms AlonTarsiPPlus.alonTarsi_120
+#print axioms AlonTarsiPPlus.alonTarsi_146
+#print axioms AlonTarsiPPlus.alonTarsi_188
+#print axioms AlonTarsiPPlus.alonTarsi_206
+#print axioms AlonTarsiPPlus.alonTarsi_218
+#print axioms AlonTarsiPPlus.alonTarsi_248
+#print axioms AlonTarsiPPlus.alonTarsi_290
+#print axioms AlonTarsiPPlus.alonTarsi_300
+#print axioms AlonTarsiPPlus.alonTarsi_324
+#print axioms AlonTarsiPPlus.alonTarsi_344
+-- Theorem 1.1 from Theorem 3.11 (b) (a hypothesis) and the computed values W_p(P*) of Section 4
+#print AlonTarsiPPlus.MomentIdentity
+#check @AlonTarsiPPlus.fullLayer_modEq_of_wSeven
+#print axioms AlonTarsiPPlus.fullLayer_modEq_of_wSeven
+#check @AlonTarsiPPlus.fullLayerResidues_of_wSeven
+#print axioms AlonTarsiPPlus.fullLayerResidues_of_wSeven
+#check @AlonTarsiPPlus.alonTarsi_ten_orders_of_wSeven
+#print axioms AlonTarsiPPlus.alonTarsi_ten_orders_of_wSeven
+-- The printed numbers of Section 4 and Section A.4
+#print AlonTarsiPPlus.Consistent
+#print axioms AlonTarsiPPlus.table_consistent
+#print axioms AlonTarsiPPlus.arithmetic_113
+#print axioms AlonTarsiPPlus.smallCases_113
+#print axioms AlonTarsiPPlus.normalisingConstant_four_value
+
+-- Part I, Propositions 2.1 and 2.2 for m = 7
+#check @AlonTarsiPPlus.ladder_congruence
+#print axioms AlonTarsiPPlus.ladder_congruence
+#check @AlonTarsiPPlus.small_counts
+#print axioms AlonTarsiPPlus.small_counts
 #print axioms AlonTarsiPPlus.fullLayer_eval_one_eq_zero
--- Part I, Lemma 4.2 (scaling): first formula for every r, second formula for r = 4
+
+-- Lemma 3.5 (singleton rows)
+#check @AlonTarsiPPlus.singleton_rows
+#print axioms AlonTarsiPPlus.singleton_rows
+#print axioms AlonTarsiPPlus.singletonRowTable_aL_aR
+#print axioms AlonTarsiPPlus.singleton_rows_i
+#print axioms AlonTarsiPPlus.singleton_rows_ii
+#print axioms AlonTarsiPPlus.singleton_rows_iii
+#print axioms AlonTarsiPPlus.singleton_rows_iv
+#print axioms AlonTarsiPPlus.singleton_free_rows
+
+-- Section 3.6: Diag (3.7) and the moment series H_P (3.8)
+#print AlonTarsiPPlus.diag
+#print AlonTarsiPPlus.diagPoly
+#print AlonTarsiPPlus.momentHPoly
+#print AlonTarsiPPlus.momentH
+#check @AlonTarsiPPlus.momentHPoly_eq_sum
+#print axioms AlonTarsiPPlus.momentHPoly_eq_sum
+-- Lemma 3.12 (a): the coefficients of H_μ (3.10), with Part I, Lemma 4.2 (scaling)
+#print AlonTarsiPPlus.weightM
+#print AlonTarsiPPlus.gCoeff
+#check @AlonTarsiPPlus.coeff_momentH
+#print axioms AlonTarsiPPlus.coeff_momentH
 #check @AlonTarsiPPlus.radialMoment_eOne_pow_mul
 #print axioms AlonTarsiPPlus.radialMoment_eOne_pow_mul
 #check @AlonTarsiPPlus.radialMomentQ_coeff_scaling
 #print axioms AlonTarsiPPlus.radialMomentQ_coeff_scaling
--- Part I, Lemma 4.3 for r = 4
+-- Lemma 3.12 (b): H_μ has integer coefficients
+#check @AlonTarsiPPlus.factorial_dvd_weightM
+#print axioms AlonTarsiPPlus.factorial_dvd_weightM
+#print AlonTarsiPPlus.hInt
+#check @AlonTarsiPPlus.coeff_momentH_eq_hInt
+#print axioms AlonTarsiPPlus.coeff_momentH_eq_hInt
+
+-- Theorem 3.13: the functional W_p (3.11) and the criterion for p + 7
+#print AlonTarsiPPlus.hCoeffLin
+#print AlonTarsiPPlus.wSeq
+#print AlonTarsiPPlus.wSeven
+#check @AlonTarsiPPlus.hCoeffLin_rat
+#print axioms AlonTarsiPPlus.hCoeffLin_rat
+#check @AlonTarsiPPlus.wSeven_rat
+#print axioms AlonTarsiPPlus.wSeven_rat
+#check @AlonTarsiPPlus.wSeven_map
+#print axioms AlonTarsiPPlus.wSeven_map
+#check @AlonTarsiPPlus.wSeven_congr
+#print axioms AlonTarsiPPlus.wSeven_congr
+#check @AlonTarsiPPlus.wSeven_int_eq
+#print axioms AlonTarsiPPlus.wSeven_int_eq
+#check @AlonTarsiPPlus.criterion_seven
+#print axioms AlonTarsiPPlus.criterion_seven
+-- Part I, Lemma 4.3 for r = 4: Z_4 = 3009871872000, and p ∤ Z_4 for p > 7
 #check @AlonTarsiPPlus.normalisingConstant_four
 #print axioms AlonTarsiPPlus.normalisingConstant_four
 #print axioms AlonTarsiPPlus.prime_not_dvd_normalisingConstant_four
+
+-- Lemma A.8: the factorials in the coefficients of H_μ modulo p
+#print AlonTarsiPPlus.weightQuot
+#print AlonTarsiPPlus.unitPart
+#check @AlonTarsiPPlus.weightQuot_dvd
+#print axioms AlonTarsiPPlus.weightQuot_dvd
+#check @AlonTarsiPPlus.weightQuot_modP
+#print axioms AlonTarsiPPlus.weightQuot_modP
+#check @AlonTarsiPPlus.weightQuot_modP_of_modEq
+#print axioms AlonTarsiPPlus.weightQuot_modP_of_modEq
+#print axioms AlonTarsiPPlus.factorial_dvd_radialMoment
+
+-- Proposition A.7: the gradient identity (A.4)
+#print AlonTarsiPPlus.gradientForm
+#check @AlonTarsiPPlus.gradient_identity
+#print axioms AlonTarsiPPlus.gradient_identity
+#print axioms AlonTarsiPPlus.gradientForm_two_two
+#print axioms AlonTarsiPPlus.gradientForm_two_three
+#print axioms AlonTarsiPPlus.gradientForm_three_three
+#print axioms AlonTarsiPPlus.sum_pderiv_esymm
+#print axioms AlonTarsiPPlus.sum_X_mul_pderiv_esymm
+
+-- Lemma A.9: interpolation on a lower set
+#print AlonTarsiPPlus.newtonPoly
+#check @AlonTarsiPPlus.eq_of_eval_gridPoint
+#print axioms AlonTarsiPPlus.eq_zero_of_eval_gridPoint
+#print axioms AlonTarsiPPlus.eq_of_eval_gridPoint
+#print axioms AlonTarsiPPlus.isMonicBelow_newtonPoly
+
+-- Not in the paper: the p-adic compensation, an earlier form of the criterion (kept in the library)
+#print AlonTarsiPPlus.MomentShape
+#check @AlonTarsiPPlus.MomentShape.boundary_compensation
+#print axioms AlonTarsiPPlus.MomentShape.boundary_compensation
+#print axioms AlonTarsiPPlus.MomentShape.compensated_add_smul
+#print axioms AlonTarsiPPlus.MomentShape.second_digit_seven
+#print axioms AlonTarsiPPlus.MomentShape.boundary_compensation_radialShift
+#print axioms AlonTarsiPPlus.MomentShape.second_digit_seven_Z4
+#print axioms AlonTarsiPPlus.MomentShape.direct_contraction
+#print axioms AlonTarsiPPlus.factorialWeight_mul_unitParts
+#print axioms AlonTarsiPPlus.unipotent_120
 
 -- The Alon-Tarsi conjecture at orders 26, 94 and 118: definitions
 #print LatinSquare.IsLatin

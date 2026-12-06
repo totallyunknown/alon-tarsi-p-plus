@@ -1,0 +1,86 @@
+\section{Introduction}\label{sec:introduction}
+
+\subsection{Background}\label{subsec:background}
+
+The sign of a Latin square is the product of the signs of its rows and columns read as
+permutations, and the Alon--Tarsi conjecture \cite{AT} states that for even $n$ the numbers of Latin squares
+of order $n$ with sign $+1$ and with sign $-1$ differ; the survey \cite{FM} and \PI{Section~1.1} describe its background.
+As in \cite[Section~1]{AT26} I use the form
+\[
+  D_n = [x_{11} x_{12} \cdots x_{nn}] \det(X)^n,
+\]
+so that $L_n^e - L_n^o = (-1)^{\binom n2} D_n$ by Janssen's identity \cite[Theorem~3.2]{Janssen}, and the conjecture for even $n$ is $D_n \ne 0$. It is
+known for $n = p \pm 1$ with $p$ an odd prime \cite[Theorem~3.2]{Glynn}, \cite[Theorem~9]{Drisko97}, and for $n = p + 3$ and
+$n = p + 5$ for large ranges of primes \cite{AT26}; after \cite[Corollary~8.1]{AT26}, $120$ was the smallest even order for which it
+was open.
+
+For $n = p + m$ with odd $m$ and $3 \le m < p$ the number $D_n$ is divisible by $p^3$ \cite[Corollary~3.7]{SW12}; here and
+below $v_p$ is the exponent of the largest power of $p$ dividing an integer. In the companion paper \cite{PartI} I proved a
+criterion for these orders: $D_{p+m}/p^3 \bmod p$ is a finite sum of factorials times the coefficients of a power series
+$\Phi_m$ with integer coefficients, which does not depend on $p$ \PI{Theorem~2.6}, and these coefficients can be computed from a
+\emph{source} $C_m$ modulo $p$ \PI{Theorem~6.3}. Both come from a pairing of \cite{AT26} with $2^{m+1} - 1$ variables on each
+side. This paper evaluates the criterion for
+$m = 7$, the eight-index pairing that the concluding remarks of \cite{AT26} call ``the next challenge''.
+
+\subsection{Results}\label{subsec:results}
+
+The main result rests on exact computations.
+
+\begin{theorem}\label{thm:order-120}
+For the following ten pairs $(p, n)$ with $n = p + 7$, the number $D_n/p^3$ is an integer with the stated residue modulo $p$:
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{10}{r}}
+\toprule
+$n$ & $120$ & $146$ & $188$ & $206$ & $218$ & $248$ & $290$ & $300$ & $324$ & $344$\\
+$p$ & $113$ & $139$ & $181$ & $199$ & $211$ & $241$ & $283$ & $293$ & $317$ & $337$\\
+$D_n/p^3 \bmod p$ & $100$ & $12$ & $160$ & $44$ & $45$ & $40$ & $198$ & $118$ & $57$ & $152$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence $v_p(D_n) = 3$, and the Alon--Tarsi conjecture holds for these ten orders.
+\end{theorem}
+% Backing: [computed] (Appendix A) on top of Theorem 3.13.
+
+Together with the families $p \pm 1$, $p + 3$ and $p + 5$, these results cover all even $n < 400$ except $122$, $124$, $208$, $220$,
+$302$, $304$, $326$ and $328$. Figure~\ref{fig:coverage} shows which family
+covers each even order up to $400$.
+
+\begin{figure}[ht]
+\centering
+\input{figures/coverage}
+\caption{The even orders $4 \le n \le 400$, each marked by the first family that covers it ($n - 1$ or $n + 1$ prime
+\cite{Drisko97, Glynn}, $n = p + 3$ or $p + 5$ \cite{AT26}, and the ten orders of Theorem~\ref{thm:order-120}, framed). The eight
+black cells are the orders not covered.}
+\label{fig:coverage}
+\end{figure}
+
+For $m = 7$ the source can be replaced by a polynomial $P^* \in \Z[t, u, r_1, \dots, r_4]$, independent of $p$: it is the part of
+the eight-index pairing that remains after all variables except the $28$ pair variables have been integrated out, written
+in four radii. Theorem~\ref{thm:uniform-precise} gives $D_{p+7}/p^3 \equiv 720^2\, W_p(P^*)/Z_4 \pmod p$ with
+$Z_4 = 3009871872000$ and an explicit functional $W_p$ with integer weights. Theorem~\ref{thm:order-120} follows from this and the
+values $W_p(P^*) \ne 0$ for the ten primes (Section~\ref{sec:proof-main}).
+
+\subsection{The idea}\label{subsec:idea}
+
+For eight indices every row of the pairing without singletons is at most quadratic in the variables of the blocks of size
+at least $3$, because three such blocks do not fit into eight indices. Hence the elimination can be done in closed form:
+the whole index set and the seven-element blocks give scalar factors, the even blocks Gaussian and the odd blocks
+Grassmann Gaussian integrals, and the singletons enter through finitely many insertions. After normalisation by explicit
+powers of $\beta = 1 + 36 z$ the result is the polynomial $P^*$, and the exponential factors left outside are absorbed into a
+power series with integer coefficients, to which the criterion of \cite{PartI} applies, so $P^*$ modulo $p$ suffices. The same elimination, carried out at a single point while the singletons
+are still present, gives a closed point formula. I evaluated it modulo $p$ at about one million points and reconstructed
+the radial symmetrisation of $P^*$ modulo $p$, which is all that $W_p$ needs, by interpolation under proved degree bounds.
+
+Section~\ref{sec:part-one} fixes the notation of \cite{PartI}, Section~\ref{sec:prefactor} carries out the elimination and proves
+the criterion for $p + 7$, Section~\ref{sec:proof-main} proves Theorem~\ref{thm:order-120}, and Appendix~\ref{sec:computing} gives the
+point formula and the computation; Figure~\ref{fig:pipeline} shows how the parts fit together.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{\input{figures/pipeline}}
+\caption{The structure of the paper. The top row is proved (Section~\ref{sec:prefactor} with \cite{PartI}); the bottom row is the
+computation of Appendix~\ref{sec:computing}, which evaluates the same polynomial $P^*$ and is checked by the controls of
+Section~\ref{subsec:controls}.}
+\label{fig:pipeline}
+\end{figure}

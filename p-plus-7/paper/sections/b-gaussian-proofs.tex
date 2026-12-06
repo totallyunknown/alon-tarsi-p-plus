@@ -1,0 +1,30 @@
+\section{Proofs of the Gaussian lemmas}\label{sec:gaussian-proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:bosonic-gaussian}]
+Both sides are formal power series in the entries of $K$ and $\ell$ whose coefficients are polynomials in those of $G$, so it suffices
+to prove the identity for small complex $K$, $\ell$. With $w' = \bar w$, $C_b$ is the complex Gaussian expectation
+$\pi^{-n} \int f(w, \bar w)\, e^{-\bar w^T w}\, dw$, since $\pi^{-n} \int w^\alpha \bar w^\beta e^{-\bar w^T w}\, dw = [\alpha = \beta]\, \alpha!$. The
+exponent is $-\frac12 Z^T (J - K) Z + \ell^T Z$, with $(J - K)^{-1} = \Sigma$ and $\det(J - K) = \det(J) \det(I - JK)$; completing the
+square and Wick's theorem \cite[Theorem~A.3]{CSS} give the claim.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:berezin}]
+Take monomials $x_J$ and $y_{J'}$. The top coefficient needs every $x_a$ and every $y_a$ once; the product
+can only supply pairs $x_a y_a$ with $a$ outside $J$, so $J' = J$. Let $|J| = k$, $K$ the complement,
+$|K| = m$. Now $\prod_{a \in K} x_a y_a = (-1)^{m(m-1)/2} x_K y_K$, $x_J y_J x_K y_K = (-1)^{km} x_J x_K y_J y_K$, and
+$x_J x_K$, $y_J y_K$ are the ordered monomials times the same shuffle sign. Since
+$n(n-1)/2 = k(k-1)/2 + m(m-1)/2 + km$, the top coefficient of $x_J y_J \prod_a (1 + x_a y_a)$ is
+$(-1)^{n(n-1)/2} (-1)^{k(k-1)/2}$. With $\rho(y_J) = (-1)^{k(k-1)/2} y_J$ and $\langle x_J, x_J \rangle = 1$ this is the first
+claim, and the same computation gives \eqref{eq:berezin-mask}.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:grassmann-gaussian}]
+Apply Lemma~\ref{lem:berezin} with $n = d$. The part of degree $k = |L| + 2q$ of $\psi'_L E(A')$ is $\psi'_L$ times the part
+of degree $2q$ of $E(A')$, and $k(k-1)/2 \equiv |L|(|L|-1)/2 + q \pmod 2$; so $\rho(\psi'_L E(A')) = \sg_{|L|}\, \psi'_L E(-A')$.
+Moreover $E(A)(x)\, E(-A')(y) \prod_a (1 + x_a y_a) = E(\Mcal)(x, y)$, because the three factors are even and
+commute and the exponents add up to $\frac12 (x, y)^T \Mcal (x, y)$. Hence the pairing is $\pm$ the top
+coefficient of $x_K y_L E(\Mcal)(x, y) = \sum_S \pf(\Mcal_S)\, x_K y_L (x, y)_S$, and only $S$, the complement of
+$K \cup (d + L)$, contributes, with the sign of the reordering of $x_K y_L (x, y)_S$ into the top monomial. For
+$K = L = \emptyset$ the signs are $\sg_d$ and $1$.
+\end{proof}
+

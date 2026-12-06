@@ -1,0 +1,531 @@
+\section{The orders \texorpdfstring{$p + 7$}{p + 7}: eliminating the large blocks}\label{sec:prefactor}
+
+On the canonical layer all non-pair variables can be integrated out. The result is a polynomial
+$P^* \in \Z[t, u, r_1, \dots, r_4]$ with
+\begin{equation}\label{eq:source-prefactor}
+  C_7 = \exp\Bigl( -\frac{216\, z^2 e_2}{\beta} - \frac{108\, z\, (u - t)\, T}{\beta} \Bigr)\, \beta^{-49}\, P^*,
+\end{equation}
+This identity follows from \PI{Lemma~5.1} and Proposition~\ref{prop:prefactor}(a), since $z g_7 = -120 z e_1 + 6 z e_2$. The
+polynomial $P^*$ has integer coefficients and charges $|a - b| \le 7$.
+
+A polynomial $P \in \Q[t, u, r_1, \dots, r_4]$ is \emph{charge balanced} if every monomial $t^a u^b r^\gamma$ satisfies
+$\gamma_i \ge |a - b|$ and $\gamma_i \equiv a + b \pmod 2$ for $i = 1, \dots, 4$, as the source does \PI{Lemma~5.1}; equivalently, it is a
+combination of the monomials $t^a u^b T^{|a-b|} \lambda^\alpha$ with $\alpha \in \N^4$. It has \emph{shift band $7$} if moreover
+$|a - b| \le 7$ in every monomial.
+
+With $(m_1, \dots, m_8) = (1, -1, 2, -6, 24, -120, 720, -5040)$, the coefficient $-\prod m_{|B|}$ of $s(\tau) z^\tau$ in $\Pt$
+is, for the partition types that occur below:
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{l*{10}{c}}
+\toprule
+type & $8$ & $7{+}1$ & $6{+}2$ & $6{+}1{+}1$ & $5{+}3$ & $4{+}4$ & $4{+}2{+}2$ & $3{+}3{+}2$ & $3{+}3{+}1{+}1$ & $2{+}2{+}2{+}2$\\
+in $\Pt$ & $5040$ & $-720$ & $-120$ & $120$ & $-48$ & $-36$ & $6$ & $4$ & $-4$ & $-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+There are $28$ pair variables, $70 + 28$ high bosons (four- and six-element sets), $56 + 56$ high fermions (three- and
+five-element sets) and eight singletons.
+
+\subsection{The whole block and the seven-element blocks}\label{subsec:whole-and-seven-blocks}
+
+For $M \subseteq \{1, \dots, 7\}$ let $\theta_M$ be the product of the $\theta_{\{a\}}$, $a \in M$, in increasing order.
+Let $P_c$ be $P$ with the variable $y_I$ of the whole index set, the eight seven-block variables and
+$\theta_0$ set to zero, and $Q_c$ the same for $Q$. For a polynomial in the variables, its \emph{exact mask $M$
+part} is the sum of its normal monomials whose singleton part is $\theta_M$ (on the right side,
+$\theta'_M$). For two power series $f$, $h$ let $\langle f, h \rangle_M$ be the partial pairing restricted to exact mask
+$M$ on both sides, and put
+\[
+  C_M(t, u; Y, Y') = \langle e^{t P_c}, e^{u Q_c} \rangle_M.
+\]
+
+\begin{lemma}\label{lem:whole-seven-blocks}
+$K^{(0)}(t, u; Y, Y') = e^{5040 z} \sum_{M \subseteq \{1,\dots,7\}} \omega^{7-|M|}\, C_M(t, u; Y, Y')$.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+The factor $e^{5040 z}$ of the whole block is that of \PI{Lemma~5.1}; let $P_1$ be $P$ without this row.
+For $i \in \{1, \dots, 7\}$ let $\eta_i$ be the variable of the seven-element set $I \setminus \{i\}$; it
+occurs only in the type $7+1$ term, which is $-720\, s_i \theta_i \eta_i$ in $P$ and $s_i \theta_i \eta_i$ in $Q$
+($s_i = \pm 1$). The variable $\eta_0$ occurs only together with $\theta_0$, which is absent from
+$P$, so it pairs to zero, and $\theta_0$ may be removed from $Q$. The products $\theta_i \eta_i$ are even and
+square to zero, so $e^{tP_1} = e^{t P_2} \prod_i (1 - 720\, t s_i \theta_i \eta_i)$ with $P_2$ free of the $\eta_i$, and similarly on the
+right. Since $\eta_i$ occurs nowhere else, a nonzero pairing uses $\theta_i \eta_i$ on both sides or on
+neither, and if it uses it, $\theta_i$ occurs nowhere else on either side. For an even monomial $a$ in
+variables disjoint from those of the normal monomials $x$, $x'$, one has $\langle ax, ax' \rangle = \langle a, a \rangle \langle x, x' \rangle$ (the
+reordering signs agree on both sides), and $\langle \theta_i \eta_i, \theta_i \eta_i \rangle = 1$. The pairing is
+the sum over $S \subseteq \{1, \dots, 7\}$ of $(-720 z)^{|S|}$ times the pairing of $e^{tP_c}$, $e^{uQ_c}$ with $\theta_i$,
+$i \in S$, set to zero. Splitting the latter by exact masks $M$ (disjoint from $S$) and summing
+$(-720z)^{|S|}$ over $S \subseteq \{1, \dots, 7\} \setminus M$ gives $(1 - 720z)^{7-|M|}$.
+\end{proof}
+
+\subsection{Three Gaussian lemmas}\label{subsec:gaussian-lemmas}
+
+The first and the third lemma are formal versions of Wick's theorem for bosonic and for fermionic Gaussian integrals
+(compare \cite[Theorems~A.3 and~A.15]{CSS}), and the second writes the pairing of odd variables as a Grassmann--Berezin
+integral \cite[Section~A.4]{CSS}. Their proofs are standard computations; they are given in
+Appendix~\ref{sec:gaussian-proofs}.
+
+\begin{lemma}\label{lem:bosonic-gaussian}
+Let $R$ be a commutative $\Q$-algebra which is complete with
+respect to an ideal $\Id$ (below: power series in $t$, $u$ over a polynomial ring, $\Id = (t, u)$). Let
+$w = (w_1, \dots, w_n)$ and $w'$ be even variables, $Z = (w, w')$, and let $C_b$ be the $R$-linear map with
+$C_b(w^\alpha w'^\beta) = [\alpha = \beta]\, \alpha!$. Let $K$ be a symmetric $2n \times 2n$ matrix and $\ell$ a
+vector of length $2n$, both with entries in $\Id$, and $J = \begin{psmallmatrix} 0 & I_n\\ I_n & 0 \end{psmallmatrix}$. Put
+$\Sigma = (I - JK)^{-1} J$ (a symmetric matrix) and $\mu = \Sigma \ell$. For a polynomial $G(Z)$ let
+$E[G]$ be given by Wick's rule,
+\[
+  E[Z_{c_1} \cdots Z_{c_k}] = \sum \prod_{\text{matched } i, i'} \Sigma_{c_i c_{i'}} \prod_{\text{unmatched } i} \mu_{c_i},
+\]
+the sum over the partial matchings of $\{1, \dots, k\}$. Then
+\[
+  C_b\bigl( \exp(\ell^T Z + \tfrac12 Z^T K Z)\, G(Z) \bigr) = \det(I - JK)^{-1/2} \exp(\tfrac12 \ell^T \Sigma \ell)\, E[G],
+\]
+where $\det(I - JK)^{-1/2}$ is the square root with constant term $1$.
+\end{lemma}
+% Backing: [proved here] (a standard formal Gaussian identity).
+
+
+
+The odd variables are handled by a Berezin form of the pairing. For a polynomial $g$ in Grassmann
+variables with homogeneous parts $g_k$ of degree $k$ put
+\[
+  \rho(g) = \sum_k (-1)^{k(k-1)/2} g_k .
+\]
+On even elements $\rho$ multiplies the part of degree $2q$ by $(-1)^q$ and is a ring homomorphism.
+
+\begin{lemma}\label{lem:berezin}
+Let $x_1, \dots, x_n$ and $y_1, \dots, y_n$ be anticommuting variables, and let $f$, $g$ be polynomials in
+$n$ Grassmann variables. Then
+\[
+  \langle f, g \rangle = (-1)^{n(n-1)/2}\, [x_1 \cdots x_n y_1 \cdots y_n]\, f(x)\, \rho(g)(y) \prod_{a=1}^n (1 + x_a y_a),
+\]
+where $[\,\cdot\,]$ denotes the coefficient of the monomial in the indicated order. Moreover, for every
+subset $M$ of $\{1, \dots, n\}$ and every scalar $c$,
+\begin{equation}\label{eq:berezin-mask}
+  (-1)^{n(n-1)/2}\, [x_1 \cdots x_n y_1 \cdots y_n] \Bigl( c\, x_M y_M \prod_{a \notin M} x_a y_a \Bigr) = (-1)^{|M|(|M|-1)/2} c,
+\end{equation}
+where $x_M$, $y_M$ are the increasing products.
+\end{lemma}
+% Backing: [proved here].
+
+
+
+For Grassmann variables $\psi_0, \dots, \psi_{d-1}$ and an antisymmetric matrix $A$ put
+$E(A) = \exp(\sum_{i<j} A_{ij} \psi_i \psi_j) = \sum_J \pf(A_J)\, \psi_J$ ($J$ of even size, $\psi_J$ increasing).
+
+\begin{lemma}\label{lem:grassmann-gaussian}
+Let $A$, $A'$ be antisymmetric $d \times d$ matrices over a
+commutative ring, $\Mcal = \begin{psmallmatrix} A & 1_d\\ -1_d & -A' \end{psmallmatrix}$ ($1_d$ the identity matrix), and
+$\sg_k = (-1)^{k(k-1)/2}$. For increasing index sets $K, L \subseteq \{0, \dots, d-1\}$ there is a sign
+$\epsilon_{K,L} \in \{\pm 1\}$, depending only on $K$, $L$ and $d$, with
+\[
+  \langle \psi_K E(A), \psi'_L E(A') \rangle = \epsilon_{K,L} \pf\bigl( \Mcal \setminus (K, d + L) \bigr),
+\]
+where $\Mcal \setminus (K, d + L)$ is $\Mcal$ with the rows and columns $K$ and $d + L$ removed,
+and the Pfaffian of an odd-sized matrix is $0$. In particular
+$\langle E(A), E(A') \rangle = \sum_J \pf(A_J) \pf(A'_J) = \sg_d \pf(\Mcal)$.
+\end{lemma}
+% Backing: [proved here].
+
+
+
+\subsection{The singleton-free kernel on the canonical layer}\label{subsec:singleton-free-kernel}
+
+Specialise the pair variables to the canonical layer, $Y = Y' = \Lambda(\mathbf r)$. This is a ring
+homomorphism, and the partial pairing is linear over the pair variables, so it may be done before
+the contraction. Write $w$ for the left high bosons ($w_B$, $|B| \in \{4, 6\}$), $\psi$ for the left high
+fermions and $\theta$ for the left singletons, and primes on the right. The left core $P_c$ is then a sum of rows \PI{Section~2.4} whose blocks have
+sizes $1, 3, 4, 5, 6$, with $\{0\}$ excluded as a singleton block. A row has $s$ singletons, $f$ high
+fermions and $h$ high bosons, and its block sizes satisfy
+\begin{equation}\label{eq:kind-count}
+  s + 3 f_3 + 5 f_5 + 4 h_4 + 6 h_6 + 2 n_2 = 8, \qquad s + f \text{ even},
+\end{equation}
+where $f_3$, $f_5$ count the three- and five-element blocks, $h_4$, $h_6$ the four- and six-element ones,
+and $n_2$ the pair blocks; $f = f_3 + f_5$ and $h = h_4 + h_6$. All degree and order counts below rest on
+the following finite list.
+
+\begin{lemma}\label{lem:singleton-rows}
+The solutions of \eqref{eq:kind-count} with $1 \le s \le 7$ are the $13$ types
+\begin{center}
+\upshape
+\begin{tabular}{rrrrrrlrr}
+\toprule
+$s$ & $f_3$ & $f_5$ & $h_4$ & $h_6$ & $n_2$ & type & $a_L$ & $a_R$\\
+\midrule
+1 & 0 & 1 & 0 & 0 & 1 & $1+5+2$ & 0 & 1\\
+1 & 1 & 0 & 0 & 0 & 2 & $1+3+2+2$ & 0 & 1\\
+1 & 1 & 0 & 1 & 0 & 0 & $1+3+4$ & 0 & 0\\
+2 & 0 & 0 & 0 & 0 & 3 & $1+1+2+2+2$ & 0 & 2\\
+2 & 0 & 0 & 0 & 1 & 0 & $1+1+6$ & 0 & 1\\
+2 & 0 & 0 & 1 & 0 & 1 & $1+1+4+2$ & 0 & 1\\
+2 & 2 & 0 & 0 & 0 & 0 & $1+1+3+3$ & 1 & 1\\
+3 & 0 & 1 & 0 & 0 & 0 & $1+1+1+5$ & 1 & 2\\
+3 & 1 & 0 & 0 & 0 & 1 & $1+1+1+3+2$ & 1 & 2\\
+4 & 0 & 0 & 0 & 0 & 2 & $1^4+2+2$ & 1 & 3\\
+4 & 0 & 0 & 1 & 0 & 0 & $1^4+4$ & 1 & 2\\
+5 & 1 & 0 & 0 & 0 & 0 & $1^5+3$ & 2 & 3\\
+6 & 0 & 0 & 0 & 0 & 1 & $1^6+2$ & 2 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+($1^k$ stands for $k$ singletons) with $a_L = (s + f)/2 - 1$ and $a_R = (s - f)/2 + 1 - h$. Consequently:
+\begin{enumerate}[label=(\roman*)]
+\item $h \le 1$, $f \le 2$, and $f \le 1$ if $h = 1$.
+\item $a_L$ and $a_R$ are integers with $0 \le a_L \le 2$ and $0 \le a_R \le 4$; if $h = 1$, then $a_L \le 1$ and
+  $a_R \le 2$.
+
+\item $n_2 + 2 h_4 + h_6 \le (3s + f_3)/2$.
+\item The only type with two high fermions is $1+1+3+3$, the only type with a high boson and a
+  high fermion is $1+3+4$, and the only type with a six-set boson is $1+1+6$; the high fermions of the
+  first two are three-sets.
+\end{enumerate}
+The rows with $s = 0$ are of the types $2+2+2+2$, $6+2$, $4+2+2$, $4+4$, $3+3+2$ and $5+3$. ($s = 8$ is
+excluded because $\theta_0$ does not occur.)
+\end{lemma}
+% Backing: [proved here]; the enumeration was also [computed].
+
+\begin{proof}
+Since $s \ge 1$, the blocks of size at least $3$ use at most $7$ indices; hence $h \le 1$, $f \le 2$, and $f \le 1$ if $h = 1$, which is (i).
+Since $s + f$ is even and $s + 3f \le 8$, one has $2 \le s + f \le 6$ (for $f = 0$ because $s \le 7$), and $s + f \le 4$ if $h = 1$;
+moreover $f \le s$, since $f = 2$ forces $s = 2$ and $f = 1$ makes $s$ odd. This gives (ii). By \eqref{eq:kind-count},
+\[
+  \tfrac12 (3s + f_3) - (n_2 + 2 h_4 + h_6) = 2 (s + f - 2) + \tfrac12 f_5 + 2 h_6 \ge 0,
+\]
+which is (iii). For the list, there is at most one block of size at least $4$. If it is a six-set, then $s = 2$ and there is nothing
+else. If it is a five-set, then $f_3 = h = 0$. If it is a four-set, the remaining $4 - s$ indices hold one three-set ($s = 1$), one
+pair ($s = 2$) or nothing ($s = 4$). Otherwise $f_3 \in \{0, 1, 2\}$ with $s$ of the same parity, and $f_3 = 2$ forces $s = 2$. In
+each case the remaining indices are pairs, and (iv) is read off the list.
+\end{proof}
+
+Accordingly
+\begin{equation}\label{eq:core-decomposition}
+\begin{aligned}
+  P_c &= -T + l^T w + \tfrac12 w^T \Kmat w + \tfrac12 \psi^T G \psi + V,\\
+  Q_c &= \phantom{-}T + l'^T w' + \tfrac12 w'^T \Kmat' w' + \tfrac12 \psi'^T G' \psi' + V',
+\end{aligned}
+\end{equation}
+where $V$, $V'$ are the sums of the rows with $s \ge 1$ (the \emph{singleton rows}). The bosonic quadratic form splits
+into $2 \times 2$ blocks, one for each complementary pair of four-sets, so its Gaussian integral is explicit.
+
+\begin{lemma}\label{lem:bosonic-data}
+For a four-element set $B$ let $\sigma_B = s(\{B, B^c\})$ and for a
+six-element set $D$ let $\sigma_D = s(\{D, D^c\})$. The matrix $\Kmat$ has the entries $\Kmat_{B,B^c} =
+\Kmat_{B^c,B} = -36\, \sigma_B$, and $\Kmat'$ the entries $\sigma_B$, one $2 \times 2$ block for each of the $35$
+complementary pairs, and no others. The linear terms are $l_B = 6\, \sigma_B \pf(Y_{B^c})$, $l'_B = \sigma_B \pf(Y'_{B^c})$,
+$l_D = -120\, \sigma_D\, y_{D^c}$ and $l'_D = \sigma_D\, y'_{D^c}$, where $Y_C$ is the principal submatrix on $C$.
+With $\Kfull = \diag(t \Kmat, u \Kmat')$ and $\ell_{\mathrm{full}} = (t l, u l')$:
+\begin{enumerate}[label=(\alph*)]
+\item $\det(I - J \Kfull) = \beta^{70}$, so $\det^{-1/2} = \beta^{-35}$;
+\item $\Sigma = (I - J \Kfull)^{-1} J$ has, on a complementary pair of four-sets, the left-left block
+  $u \Kmat'/\beta$, the left-right block $I/\beta$ and the right-right block $t \Kmat/\beta$, and on a
+  six-set the blocks $0, 1, 0$; all other entries vanish;
+\item $\mu = \Sigma \ell_{\mathrm{full}}$ has left part $(z \Kmat' l + u l')/\beta$ and right part $(t l + z \Kmat l')/\beta$ on
+  four-sets, and $u l'$, $t l$ on six-sets;
+\item on the canonical layer,
+  \[
+    -tT + uT + \tfrac12 \ell_{\mathrm{full}}^T \Sigma \ell_{\mathrm{full}} = E_0 := -120 z e_1 + \frac{6z}{\beta} e_2 + (u - t) \kappa T.
+  \]
+\end{enumerate}
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+All entries are \PI{Lemma~2.8} with the coefficients of the table above. A four-set $B$ gives
+$6\, \sigma_B \pf(Y_{B^c})$ in $\Pt$ and $\sigma_B \pf(Y_{B^c})$ in $Q$ (type $4+2+2$), a six-set $D$ gives
+$-120\, \sigma_D\, y_{D^c}$ and $\sigma_D\, y_{D^c}$ (type $6+2$), and two complementary four-sets give $-36\, \sigma_B$ and
+$\sigma_B$ (type $4+4$). Since $s(B^c, B) = s(B, B^c)$, the matrices are symmetric. Two high bosons in one row must be complementary
+four-sets \eqref{eq:kind-count}. (a), (b): on one complementary pair,
+$\Kmat' \Kmat = -36 I_2$, so $I - tu \Kmat' \Kmat = \beta I_2$, and $(I - J \Kfull)^{-1} =
+\beta^{-1} \begin{psmallmatrix} I & u \Kmat'\\ t \Kmat & I \end{psmallmatrix}$. (c) is $\Sigma \ell_{\mathrm{full}}$. (d) Six-sets contribute
+$(t l_D)(u l'_D) = -120 z\, y_E y'_E$ with $E = D^c$; on the canonical layer this is $-120 z \lambda_i$ if $E$
+is the canonical pair $i$ and $0$ otherwise, in total $-120 z e_1$. On the canonical layer $\pf(Y_B) = r_k r_l$ if $B$ is the union of
+the canonical pairs $k$, $l$, and $0$ otherwise. So only the three complementary pairs $\{B, B^c\}$ of such unions contribute, with
+$\sigma_B = 1$, since the word $B, B^c$ permutes whole canonical pairs. By (b), the pair with $B$ the union of the canonical pairs
+$k$, $l$ and $B^c$ that of $i$, $j$ contributes $(6z/\beta)(\lambda_i \lambda_j + \lambda_k \lambda_l)$ through the left-right block of $\Sigma$
+and $(36z/\beta)(t - u)\, T$ through the left-left and right-right blocks, that is
+\[
+  \frac{6z}{\beta} (\lambda_i \lambda_j + \lambda_k \lambda_l) + \frac{36 z}{\beta} (t - u)\, T.
+\]
+The sum over the three pairs is $(6z/\beta)\, e_2 + 108 z (t - u) T/\beta$, and adding $-tT + uT$ gives
+$(u - t) T (1 - 108 z/\beta) = (u - t) \kappa T$.
+\end{proof}
+
+On the canonical layer the fermionic quadratic form of \eqref{eq:core-decomposition} also splits into small blocks, and
+Lemma~\ref{lem:grassmann-gaussian} turns its pairing into a product of determinants.
+
+\begin{figure}[ht]
+\centering
+\input{figures/three-sets}
+\caption{The three-sets in the proof of Lemma~\ref{lem:fermionic-base}: black dots form $I$, white dots $J$, and the black bar is the pair
+$E = I^c \setminus J$ (signs omitted). (a) A three-set meeting three canonical pairs once each; these sets give $16$ blocks of size $2$,
+contributing the $d_i$. (b) A three-set made of a canonical pair and one element of the pair $j$; for each $j$ these sets give one block
+with the matrix $C_j$, contributing $g_j$.}
+\label{fig:three-sets}
+\end{figure}
+
+\begin{lemma}\label{lem:fermionic-base}
+Index the left high fermions by the $56$ three-sets $I$ (variable
+$\xi_I$) and the $56$ five-sets, the latter labelled by their complementary three-set $I$ (variable
+$\eta_I$, oriented so that the $5+3$ term of $Q$ is $+\xi_I \eta_I$). For disjoint three-sets $I$, $J$ with
+$E = I^c \setminus J$ put $\Omega_{I,J}(Y) = s(I, J, E)\, y_E$ (the sign of the word $I, J, E$), and
+$\Omega_{I,J} = 0$ for overlapping $I$, $J$. Then
+$G = \begin{psmallmatrix} 4 \Omega(Y) & -48 I\\ 48 I & 0 \end{psmallmatrix}$ and
+$G' = \begin{psmallmatrix} \Omega(Y') & I\\ -I & 0 \end{psmallmatrix}$, and on the canonical layer
+\[
+\begin{split}
+  F := \langle E(tG), E(uG') \rangle &= \sum_K (4z)^{|K|/2} h^{56-|K|} \pf(\Omega_K)^2 = \det(h I + 2 \sqrt z\, \Omega)\\
+  &= \prod_{i=1}^4 d_i^4 \prod_{j=1}^4 g_j,
+\end{split}
+\]
+\[
+  d_i = h^2 + 4 z \lambda_i, \qquad g_j = h^6 + 8 z S_j h^4 + 16 z^2 S_j^2 h^2 + 256 z^3 P_j,
+\]
+with $S_j = \sum_{i \ne j} \lambda_i$, $P_j = \prod_{i \ne j} \lambda_i$. In particular $F$ is a polynomial in
+$z$ and $\lambda$ with $F(0, \lambda) = 1$.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+The coefficients are \PI{Lemma~2.8} with the table above. Two three-sets $I$, $J$ and the pair $E = I^c \setminus J$ give
+$4\, s(I, J, E)\, y_E$ in $\Pt$ and $s(I, J, E)\, y_E$ in $Q$ (type $3+3+2$), and a five-set and its complementary
+three-set give $-48$ and $1$ (type $5+3$), up to the orientation of $\eta_I$ fixed above. In
+$\langle E(tG), E(uG') \rangle = \sum_J \pf(tG_J) \pf(uG'_J)$, an index $\eta_I$ in $J$ must be matched with $\xi_I$, and the
+remaining $\xi$-indices $K$ by $\Omega$; the signs agree on both sides. Summing over the choice of the
+pairs $(\xi_I, \eta_I)$ for the $56 - |K|$ indices outside $K$ gives the factor $(1 - 48z)^{56-|K|} = h^{56-|K|}$.
+The identity $\sum_K x^{|K|} \pf(\Omega_K)^2 = \det(I + x \Omega)$ (principal minors of an antisymmetric
+matrix are squares of Pfaffians \cite[Lemma~A.2(b)]{CSS}) gives the determinant. On the canonical layer $\Omega$ splits into
+blocks (Figure~\ref{fig:three-sets}): the $32$ three-sets meeting three different canonical pairs in one element each pair up
+into $16$ blocks $\begin{psmallmatrix} 0 & \pm r_i\\ \mp r_i & 0 \end{psmallmatrix}$, four for each $i$ ($i$ the untouched pair); each contributes
+$\det\bigl(h I_2 + 2 \sqrt z \begin{psmallmatrix} 0 & r\\ -r & 0 \end{psmallmatrix}\bigr) = h^2 + 4z r^2 = d_i$. The $24$ three-sets consisting of a
+whole canonical pair and one element of another pair form, for each $j$, one $6 \times 6$ block
+$\begin{psmallmatrix} 0 & C_j\\ -C_j & 0 \end{psmallmatrix}$, where $C_j$ is the symmetric $3 \times 3$ matrix with zero diagonal and the three radii
+$r_i$, $i \ne j$, off the diagonal (after orienting the basis); its contribution is
+$\det(h^2 I_3 + 4z C_j^2) = h^6 + 4z h^4 \tr(C_j^2) + 16 z^2 h^2 e_2(C_j^2) + 64 z^3 \det(C_j)^2$ with
+$\tr(C_j^2) = 2 S_j$, $e_2(C_j^2) = S_j^2$ (the eigenvalues of $C_j$ sum to $0$) and $\det C_j = 2 \prod_{i \ne j} r_i$.
+\end{proof}
+
+\subsection{The exact-mask kernels}\label{subsec:exact-mask-kernels}
+
+The singleton rows are nilpotent, so their exponential is a finite product, and each of its terms is evaluated by the
+three Gaussian lemmas. After normalisation by explicit powers of $\beta$ and by $e^{E_0}$, the exact-mask kernels are
+polynomials.
+
+\begin{proposition}\label{prop:exact-mask-kernels}
+For $M \subseteq \{1, \dots, 7\}$ put
+\[
+  \Pi_M = \beta^{35 + 2|M|} e^{-E_0}\, C_M(t, u; \Lambda(\mathbf r), \Lambda(\mathbf r)).
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item $\Pi_M \in \Z[t, u, r_1, \dots, r_4]$, $\Pi_\emptyset = F$, and every monomial $t^a u^b r^\gamma$ of $\Pi_M$ satisfies
+  $\gamma_i \ge |a - b|$ and $\gamma_i \equiv a + b \pmod 2$ for $i = 1, \dots, 4$, that is, $\Pi_M$ is charge balanced.
+\item $\deg_t \Pi_M \le 56 + 3|M|$ and $\deg_u \Pi_M \le 56 + 3|M|$.
+\item Every monomial $t^a u^b$ of $\Pi_M$ satisfies $|a - b| \le |M|$.
+\item $\Pi_M(t, u) = \Pi_M(-u, -t)$.
+\end{enumerate}
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+Every singleton row $v_\rho$ is even and contains a singleton, so $v_\rho^2 = 0$, and the rows commute.
+Hence $\exp(tV) = \prod_\rho (1 + t v_\rho)$, and by \eqref{eq:core-decomposition}
+\[
+  e^{t P_c} = e^{-tT} e^{t(l^T w + \frac12 w^T \Kmat w)} E(tG) \prod_\rho (1 + t v_\rho),
+\]
+and likewise on the right. For exact mask $M$ only products of rows with pairwise disjoint singleton sets
+whose union is $M$ contribute: a set $R$ of left rows with $j = |R| \le |M|$ and a set $R'$ of right rows with
+$k = |R'| \le |M|$. Bring each such product into the form $c\, b(w)\, \theta_M \psi_K$ with the singletons in
+front ($c \in \Z[r]$ up to sign, $b$ a monomial in high bosons of degree at most $j$, since each row has
+$h \le 1$ by Lemma~\ref{lem:singleton-rows}(i)). The pairing of such products factorises into the bosonic pairing and the Grassmann
+pairing, and $\langle \theta_M \psi_K X, \theta'_M \psi'_L X' \rangle = \langle \psi_K X, \psi'_L X' \rangle$ for the normal order with
+singletons first. Lemmas~\ref{lem:bosonic-gaussian}, \ref{lem:bosonic-data} and~\ref{lem:grassmann-gaussian} give the finite expansion
+\begin{equation}\label{eq:finite-expansion}
+  \Pi_M = \beta^{2|M|} \sum_{R, R'} t^{|R|} u^{|R'|}\, c\, c'\, E[b(w)\, b'(w')]\;
+  \epsilon_{K,L} \pf\bigl( \Mcal(t,u) \setminus (K, 112 + L) \bigr),
+\end{equation}
+with $\Mcal(t, u) = \begin{psmallmatrix} tG & I\\ -I & -uG' \end{psmallmatrix}$ and $\Mcal \setminus (K, 112 + L)$ the matrix with these
+rows and columns removed; the factors $e^{-tT + uT + \frac12 \ell_{\mathrm{full}}^T \Sigma \ell_{\mathrm{full}}} = e^{E_0}$ and $\beta^{-35}$ have been cancelled.
+
+(a) Each Wick factor of $E[b b']$ is an entry of $\Sigma$ or $\mu$, a polynomial in $t$, $u$, $r$ with integer
+coefficients divided by $\beta^0$ or $\beta^1$, Wick's rule has integer weights, and there are at most
+$j + k \le 2|M|$ factors, so $\beta^{2|M|} E[b b'] \in \Z[t, u, r]$. The Pfaffian minors and the row coefficients
+are integer polynomials. The degree condition holds for $C_M(\Lambda(\mathbf r), \Lambda(\mathbf r))$ by \PI{Lemma~3.4}. It also holds for $\beta$ and
+$e^{-E_0}$, since the monomials of $z e_1$, $z e_2/\beta$ and $\beta$ have $a = b$ and those of $(u - t)\kappa T$ have $|a - b| = 1$ and
+$\gamma_i = 1$. It is preserved under products, since $|a - b| + |a' - b'| \ge |a + a' - b - b'|$. For $M$ empty, \eqref{eq:finite-expansion} has the single term $F$.
+
+(b) In a term of \eqref{eq:finite-expansion} let $f_L$ be the number of left high fermions in the rows $R$ and $b_6$
+the number of right six-set means in the Wick term. The Pfaffian minor is a sum over perfect matchings
+of the remaining indices, and each edge inside the left block carries $t$; the $112 - f_L$ remaining left
+indices allow at most $56 - f_L/2$ such edges. By Lemma~\ref{lem:bosonic-data}(b), (c) a Wick factor on four-sets is a
+numerator of $t$-degree at most $1$ over $\beta$, and a factor on six-sets has no denominator and $t$-degree
+$1$ only for a right mean $t\, l_D$; so $\beta^{2|M|} E[bb']$ has $t$-degree at most $2|M| + b_6$. A right row
+with a six-set boson is of type $1+1+6$ (Lemma~\ref{lem:singleton-rows}(iv)), so $b_6 \le |M|/2$. Finally $t^j$ with
+$j - f_L/2 = \sum_{\rho \in R} (1 - f_\rho/2) = |M|/2 - \sum_{\rho \in R} a_L(\rho) \le |M|/2$, since the rows of $R$ use the $|M|$
+singletons and $a_L \ge 0$ (Lemma~\ref{lem:singleton-rows}(ii)). Altogether
+$\deg_t \le (56 - f_L/2) + 2|M| + |M|/2 + j \le 56 + 3|M|$. The bound for $u$ follows from (d).
+
+(c) Give $t$ the weight $+1$, $u$ the weight $-1$ and $z$ weight $0$, and let $\delta$ be the weight of a term of
+\eqref{eq:finite-expansion}. Rows contribute $j - k$. By Lemma~\ref{lem:bosonic-data}(b), (c), the mean of a left boson has weight $0$ or $-1$,
+the mean of a right boson weight $+1$ or $0$, and a covariance has weight $-1$ (left-left), $0$
+(left-right) or $+1$ (right-right); so the bosonic weight is at most the number $h_R$ of right bosons used.
+In a perfect matching of the remaining fermion indices, left-left edges have weight $+1$, right-right
+edges $-1$ and the identity edges $0$; if $f_L$, $f_R$ are the numbers of left and right high fermions used by
+the rows, the fermionic weight is $(f_R - f_L)/2$. Since $1 - f/2 = s/2 - a_L$ and $-1 + h + f/2 = s/2 - a_R$, and each side uses $|M|$ singletons,
+\[
+  \delta \le \sum_{\rho \in R} (1 - f_\rho/2) + \sum_{\rho \in R'} (-1 + h_\rho + f_\rho/2) = |M| - \sum_{\rho \in R} a_L(\rho) - \sum_{\rho \in R'} a_R(\rho) \le |M|
+\]
+by Lemma~\ref{lem:singleton-rows}(ii). The lower bound $-|M|$ follows from (d).
+
+(d) Let $D$ be the diagonal substitution $z_B \mapsto m_{|B|} z_B$; on pair variables it is multiplication by $m_2 = -1$. By
+\PI{(2.1)}, $\Pt(w, Y) = -Q(Dw, -Y)$, where $w$ stands for the non-pair variables. $P_c$ and $Q_c$ arise from $\Pt$ and $Q$ by setting
+the same variables to zero ($\theta_0$, $y_I$ and the seven-block variables), which commutes with $D$, so $P_c(w, Y) = -Q_c(Dw, -Y)$.
+Since $D$ is diagonal, $\langle f \circ D, h \rangle = \langle f, h \circ D \rangle$, the pairing is symmetric, and $D$ preserves every singleton mask.
+Moving $D$ to the right side and exchanging the two arguments gives $C_M(t, u; Y, Y') = C_M(-u, -t; -Y', -Y)$. On the canonical
+layer the right side is at $(-u, -t; -\Lambda(\mathbf r), -\Lambda(\mathbf r))$, and
+$-\Lambda(\mathbf r) = \Lambda(-\mathbf r)$. Changing the sign of all four radii multiplies a monomial $t^a u^b r^\gamma$ by
+$(-1)^{|\gamma|} = 1$, since all $\gamma_i$ have the same parity by (a). Finally
+$E_0(t, u) = E_0(-u, -t)$ and $\beta$, $z$ are invariant under $(t, u) \mapsto (-u, -t)$.
+\end{proof}
+
+\subsection{The prefactor}\label{subsec:prefactor-definition}
+
+Summing the exact-mask kernels with the weights of Lemma~\ref{lem:whole-seven-blocks} gives the polynomial of
+\eqref{eq:source-prefactor}.
+
+\begin{definition}\label{def:prefactor}
+$P^* = \sum_{M \subseteq \{1,\dots,7\}} \omega^{7-|M|} \beta^{14-2|M|}\, \Pi_M$.
+\end{definition}
+
+\begin{proposition}\label{prop:prefactor}
+\begin{enumerate}[label=(\alph*)]
+\item $K^{(0)}(t, u; \Lambda(\mathbf r), \Lambda(\mathbf r)) = e^{5040 tu + E_0} \beta^{-49} P^*$.
+\item $P^* \in \Z[t, u, r_1, \dots, r_4]$, and every monomial $t^a u^b r^\gamma$ of $P^*$ satisfies $\gamma_i \ge |a - b|$ and
+  $\gamma_i \equiv a + b \pmod 2$, that is, $P^*$ is charge balanced. Moreover $\deg_t P^*, \deg_u P^* \le 77$, $P^*$ has
+  shift band $7$, and $P^*(t, u) = P^*(-u, -t)$.
+\item Write $P^*(t, z/t) = \sum_d C_d(z, r)\, t^d$. Then $C_d = 0$ for $|d| > 7$, $C_{-d} = (-z)^d C_d$, and for
+  $0 \le d \le 7$
+  \[
+    C_d = T^d\, \widehat R_d(z, \lambda), \qquad \widehat R_d \in \Z[z, \lambda], \qquad \deg_z \widehat R_d \le 77 - d.
+  \]
+  Consequently
+  \begin{equation}\label{eq:shift-expansion}
+    P^* = \widehat R_0(tu, \lambda) + \sum_{d=1}^7 \bigl(t^d + (-1)^d u^d\bigr)\, T^d\, \widehat R_d(tu, \lambda).
+  \end{equation}
+\item Each $\widehat R_d$ is symmetric in $\lambda_2, \lambda_3, \lambda_4$.
+\end{enumerate}
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+(a) is Lemma~\ref{lem:whole-seven-blocks} with the definition of $\Pi_M$. (b) follows from Proposition~\ref{prop:exact-mask-kernels}, since $\omega$ and
+$\beta$ are integer polynomials in $z$ without radii. The $t$-degree is at most
+$(7 - |M|) + (14 - 2|M|) + (56 + 3|M|) = 77$. The band follows from Proposition~\ref{prop:exact-mask-kernels}(c), since $\omega$ and $\beta$
+have weight $0$, and the exchange symmetry from Proposition~\ref{prop:exact-mask-kernels}(d). (c) Substituting $u = z/t$,
+the monomial $t^a u^b$ becomes $t^{a-b} z^b$, so $C_d = \sum_b c_{d+b, b}\, z^b$, where $c_{a,b}$ is the
+coefficient of $t^a u^b$; since $d + b \le 77$ this gives the band and the degree bound. The exchange symmetry gives
+$P^*(t, z/t) = P^*(-z/t, -t)$, whose $t^{-d}$ coefficient is $(-z)^d C_d$. For $d \ge 0$ every monomial of $C_d$ comes
+from a monomial $t^a u^b$ with $a - b = d$, so by (b) all exponents $\gamma_i$ are $\ge d$ and $\equiv d \pmod 2$; hence $C_d/T^d$
+is a polynomial in $z$ and $\lambda$. \eqref{eq:shift-expansion} is the resummation of these facts.
+(d) Let $g$ be the permutation matrix of a permutation of $\{2, \dots, 7\}$ that permutes the canonical
+pairs $2, 3, 4$ as wholes and keeps the order inside each pair. It fixes $0$ and $1$, is even, and
+$g^T \Lambda(\mathbf r) g = \Lambda(\mathbf r')$ with $r'$ a permutation of $(r_2, r_3, r_4)$. As in the proof of
+\PI{Proposition~4.4}, $K^{(0)}(\Lambda(\mathbf r'), \Lambda(\mathbf r')) = K^{(0)}(\Lambda(\mathbf r), \Lambda(\mathbf r))$, and $E_0$, $\beta$ are
+symmetric.
+\end{proof}
+
+\subsection{The moment identity}\label{subsec:moment-identity}
+
+Put $x = z \kappa^2 e_4$ and $\mathcal B_d(x) = \sum_{j \ge 0} (-x)^j/(j!\,(j+d)!)$ for $d \ge 0$. For a monomial
+$\mu = t^a u^b T^d \lambda^\alpha$ with $d = |a - b|$ and $M = \max(a, b)$ put
+\begin{equation}\label{eq:diag}
+  \mathrm{Diag}(\mu) = (-1)^{\max(b-a, 0)}\, z^M \kappa^d e_4^d \lambda^\alpha\, \mathcal B_d(x),
+\end{equation}
+extended linearly to charge-balanced polynomials. For a charge-balanced $P$ put
+\begin{equation}\label{eq:moment-functional}
+  H_P(z) = \beta^{-49}\, \mathcal M_4\bigl[ e^{-120 z e_1 + 6 z e_2/\beta}\, \mathrm{Diag}(P) \bigr],
+\end{equation}
+with $\mathcal M_4 = Z_4 R_4$ applied coefficientwise. Lemma~\ref{lem:moment-sum} gives the coefficients of $H_\mu$ for a monomial
+$\mu$ explicitly; $H_\mu$ starts with $z^M$. The proof below shows that $\mathrm{Diag}(\mu)$ is the part of
+$\mu\, e^{(u-t)\kappa T}$ that depends on $t$ and $u$ only through $z$.
+
+\begin{theorem}\label{thm:moment-identity}
+As formal power series in $z$:
+\begin{enumerate}[label=(\alph*)]
+\item \begin{gather*}
+  Z_4 \sum_{N \ge 0} A(N) \frac{z^N}{N!} = e^{5040z}\, H_{P^*}(z),\\
+  \mathrm{Diag}(P^*) = \widehat R_0\, \mathcal B_0(x) + 2 \sum_{d=1}^7 (z \kappa e_4)^d\, \widehat R_d\, \mathcal B_d(x);
+  \end{gather*}
+\item $H_{P^*} = Z_4\, \Phi_7$ with the series $\Phi_7$ of \PI{Lemma~2.5}.
+\end{enumerate}
+\end{theorem}
+% Backing: [proved here].
+
+\begin{proof}
+By \PI{Proposition~4.4} and Proposition~\ref{prop:prefactor}(a),
+\[
+  \frac{A(N)}{N!} = R_4\bigl( [t^N u^N]\, e^{5040 tu + E_0} \beta^{-49} P^* \bigr)
+\]
+with $E_0$ from Lemma~\ref{lem:bosonic-data}(d). As in the proof of \PI{Lemma~6.2}, with
+$\sigma_4 = -1$ and $T$ replaced by $\kappa T$, only the diagonal part of $P^* e^{(u-t) \kappa T}$ matters, and for a monomial
+$t^a u^b$ with $d = |a - b|$ it is
+\begin{equation}\label{eq:diagonal-part}
+  (-1)^{\max(b-a, 0)} z^{\max(a,b)} (\kappa T)^d \mathcal B_d(x).
+\end{equation}
+For $\mu = t^a u^b T^d \lambda^\alpha$ one has $T^d \cdot T^d = e_4^d$, so the diagonal part of $\mu\, e^{(u-t)\kappa T}$ is
+$\mathrm{Diag}(\mu)$. This gives the first identity of (a), and (b) follows from it and \PI{Lemma~2.5}. For the second identity of (a) use \eqref{eq:shift-expansion}: $t^d T^d \widehat R_d(tu, \lambda)$ and $(-1)^d u^d T^d \widehat R_d(tu, \lambda)$ have the
+same diagonal part $z^d \kappa^d e_4^d \widehat R_d \mathcal B_d(x)$, because the sign $(-1)^d$ cancels the sign in \eqref{eq:diagonal-part}.
+\end{proof}
+
+\subsection{The criterion for \texorpdfstring{$p + 7$}{p + 7}}\label{subsec:criterion-seven}
+
+The coefficients of $H_\mu$ are finite sums. For integers $k_1, k_2, k_3, q \ge 0$ put
+\[
+  G_q(k_1, k_2, k_3) = [z^q]\, (1 - 72z)^{k_1} (1 + 36z)^{-k_2} (1 + 120z)^{-k_3},
+\]
+and $\mathcal M(\alpha, k, l) = \mathcal M_4(\lambda^\alpha e_4^k e_2^l)$ for $\alpha \in \N^4$ and $k, l \ge 0$.
+
+\begin{lemma}\label{lem:moment-sum}
+Let $\mu = t^a u^b T^d \lambda^\alpha$ be a charge-balanced monomial, with $d = |a - b|$, $\alpha \in \N^4$ and $M = \max(a, b)$.
+\begin{enumerate}[label=(\alph*)]
+\item $G_q$ is an integer, and
+\begin{multline}\label{eq:moment-sum}
+    H_\mu(z) = \sum_{j, l, q \ge 0} (-1)^{j + \max(b-a, 0)}\, 6^l\, \frac{\mathcal M(\alpha, d+j, l)}{j!\,(j+d)!\,l!}\\
+  \cdot G_q\bigl(d + 2j,\ 49 + d + 2j + l,\ 28 + |\alpha| + 4(d+j) + 2l\bigr)\, z^{M+j+l+q}.
+\end{multline}
+\item $H_\mu$ has integer coefficients.
+\end{enumerate}
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+(a) The series $(1 + cz)^{-k}$ have integer coefficients. For the formula insert \eqref{eq:diag} into \eqref{eq:moment-functional} and
+expand $\mathcal B_d(x)$ (index $j$) and $e^{6 z e_2/\beta} = \sum_l 6^l z^l e_2^l/(l!\, \beta^l)$ (index $l$); use
+$\kappa^{d+2j} = (1 - 72z)^{d+2j} \beta^{-d-2j}$ and \PI{Lemma~4.2} for $e^{-120 z e_1}$ and the homogeneous polynomial
+$\lambda^\alpha e_4^{d+j} e_2^l$ of degree $|\alpha| + 4(d+j) + 2l$.
+
+(b) The proof of \PI{Lemma~6.1}, with $g = e_2$, shows that $j!\,(j+d)!\,l!$ divides $\mathcal M(\alpha, d+j, l)$. The factors $6^l$ and $G_q$ are integers.
+\end{proof}
+
+By Theorem~\ref{thm:moment-identity}(b), $H_{P^*} = Z_4\, \Phi_7$, so the criterion \PI{Theorem~2.6} can be evaluated on $P^*$. The functional below is that of \PI{Theorem~6.3}, applied to $H_P$
+instead of the moment series of the source $C_7$.
+
+\begin{theorem}\label{thm:uniform-precise}
+Let $p > 7$ be prime, and for a charge-balanced polynomial $P$ with coefficients in $\Z_{(p)}$ put
+\begin{equation}\label{eq:w-functional}
+  W_p(P) = \sum_{j=0}^{p-1} (-1)^j\, j!\, 5040^{\,p-1-j}\, [z^{8+j}]\, H_P - \frac{5040^7}{7}\, [z^0]\, H_P.
+\end{equation}
+Then $W_p(P) \in \Z_{(p)}$ depends modulo $p$ only on $P$ modulo $p$, and with $A = A(p + 7)$
+\[
+  \frac{D_{p+7}}{p^3} \equiv \frac{720^2}{Z_4}\, W_p(P^*), \qquad \frac{A}{p} \equiv \frac{7 \cdot 720}{Z_4}\, W_p(P^*) \pmod p.
+\]
+\end{theorem}
+% Backing: [proved here], using [cited] [AT26, Theorem 7.4, Corollary 7.3] through Part I, Theorem 2.6.
+
+\begin{proof}
+The weights are integers, and by Lemma~\ref{lem:moment-sum}(b) the coefficients of $H_P$ lie in $\Z_{(p)}$ and depend linearly on $P$; this
+gives the first claim. By Proposition~\ref{prop:prefactor}(b) and Theorem~\ref{thm:moment-identity}(b), $P^*$ is charge balanced and
+$H_{P^*} = Z_4 \Phi_7$; in particular $[z^0] H_{P^*} = Z_4$, a unit modulo $p$ \PI{Lemma~4.3}. With $5040^{p-1-j} \equiv 5040^{-j} \pmod p$,
+\PI{Theorem~2.6} for $m = 7$ gives the first congruence, and \PI{Proposition~2.1}, $D_{p+7}/p^3 \equiv (720/7)\, A/p$, the second.
+\end{proof}

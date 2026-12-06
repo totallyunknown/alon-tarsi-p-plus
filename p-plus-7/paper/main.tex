@@ -1,0 +1,71 @@
+% Comment conventions. After each statement a comment "% Backing: ..." records how it is backed:
+%   [proved here]   a complete proof is given in the text,
+%   [cited]         the statement is taken from the literature (mostly [AT26]),
+%   [computed]      the statement rests on an exact computer computation, described in the text.
+% "% GAP: ..." marks a point where the implementation is not checked against the text. Numbers inside
+% these comments may refer to an earlier numbering; the map is in numbering-map.md.
+\documentclass[11pt]{article}
+\usepackage{float}
+\usepackage[colorlinks]{pubpaper}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,patterns}
+
+% Statement type for Hypothesis (S_m) of Section 6, with the shared counter.
+\theoremstyle{plain}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+
+% Notation of this paper (not in pubpaper.sty).
+\DeclareMathOperator{\pf}{pf}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Lap}{Lap}
+\DeclareMathOperator{\Exp}{Exp}
+\newcommand{\C}{\mathbb C}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Ext}{\mathrm{Ext}}                 % exterior algebra on e_0, ..., e_7 ("Ext")
+\newcommand{\Pt}{\tilde P}                      % "Ptilde"
+\newcommand{\Kt}{\tilde K}                      % "Ktilde"
+\newcommand{\Lt}{\tilde L}                      % "Ltilde"
+\newcommand{\Mcal}{\mathcal M}                  % "Mcal"
+\newcommand{\Ecal}{\mathcal E}                  % "Ecal"
+\newcommand{\Kmat}{\mathbf K}                   % "Kmat" (bosonic quadratic form, Lemma 5.4)
+\newcommand{\Kfull}{\mathbf K_{\mathrm{full}}}  % "Kfull"
+\newcommand{\Rsym}{R^{\mathrm{sym}}}            % "Rsym"
+\newcommand{\np}{\mathrm{np}}                   % partial pairing <.,.>_np
+\newcommand{\Cpair}{C_{\mathrm{pair}}}          % "C_pair"
+\newcommand{\Id}{\mathit{Id}}                   % the ideal "Id" of Lemma 5.2
+\newcommand{\sg}{\mathrm{sg}}                   % "sg_k" of Lemma 5.3
+\newcommand{\Tab}{\mathrm{Tab}}                 % "Tab" of Section 10.4
+
+\newcommand{\PI}[1]{\cite[#1]{PartI}}           % reference to the companion paper (Part I)
+
+\title{The Alon--Tarsi conjecture at the orders $p + 7$ up to $344$}
+\author{Nils Juenemann\\ {\small\href{mailto:arxiv@nilsjuenemann.de}{\texttt{arxiv@nilsjuenemann.de}}}}
+\date{December 5, 2026}
+\hypersetup{pdftitle={The Alon-Tarsi conjecture at the orders p + 7 up to 344},pdfauthor={Nils Juenemann}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $D_n$ be the coefficient of $\prod_{i,j=1}^n x_{ij}$ in $\det(X)^n$; the Alon--Tarsi conjecture states that $D_n \ne 0$ for
+even $n$. I prove the conjecture at the ten orders $n = p + 7$ with $113 \le p \le 337$ that were not covered before: $120$,
+$146$, $188$, $206$, $218$, $248$, $290$, $300$, $324$ and $344$. The proof evaluates the criterion of a companion paper for
+the orders $p + m$. For eight indices the non-pair variables of the underlying pairing can be integrated out in closed form;
+this replaces the source of the criterion by a fixed polynomial $P^*$ with integer coefficients and gives
+$D_{p+7}/p^3 \equiv 720^2\, W_p(P^*)/Z_4 \pmod p$ for every prime $p > 7$, with an explicit functional $W_p$ with integer weights
+and $Z_4 = 3009871872000$. Evaluating $P^*$ modulo $p$ by a closed point formula, reconstructing its radial symmetrisation by interpolation under proved
+degree bounds and applying $W_p$ shows that $D_n/p^3$ is a $p$-adic unit for the ten orders; for instance
+$D_{120}/113^3 \equiv 100 \pmod{113}$.
+\end{abstract}
+
+
+% Sections are listed in sections/order.tex (edited by hand).
+\input{sections/order}
+
+% Literature on the conjecture:
+% (Literature on the conjecture as in [AT26]: Alon-Tarsi, Drisko, Glynn, Stones-Wanless,
+% Friedman-McGuinness.)
+\bibliographystyle{plainurl}
+{\small\raggedright\bibliography{references}}
+\end{document}

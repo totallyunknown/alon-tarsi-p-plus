@@ -1,0 +1,142 @@
+\subsection{The computation}\label{sec:computation}
+
+For each of the ten primes $p = 113, 139, \dots, 337$ I computed $W_p(P^*)$ in these three steps. All arithmetic is exact, in $\F_p$
+for the evaluation, the reconstruction and the contraction, with the radial weights in $\Z/p^3$, although Lemma~\ref{lem:weights-mod-p3} shows that $p^2$ suffices.
+
+\subsubsection{What is computed}\label{subsec:what-is-computed}
+
+The computation and the stored blocks use $R_d$ of Remark~\ref{rem:sharper-bounds} instead of $\widehat R_d$. Thus $\rho_0 = W_p(R_0)$ and $\rho_d = 2 W_p(t^d T^{[d]} R_d)$ for $d \ge 1$ in \eqref{eq:sector-sum}, and it suffices to know, for
+$d = 0, \dots, 7$, the symmetrisation
+\[
+  \Rsym_d(z, \lambda) = \frac14 \sum_{i=1}^4 R_d(z, \lambda \text{ with } \lambda_1 \text{ and } \lambda_i \text{ exchanged}) \pmod p
+\]
+(the marking $0$ lies in the first canonical pair). It is symmetric under $S_4$ (Proposition~\ref{prop:prefactor}(d)), and by
+Remark~\ref{rem:sharper-bounds} it has $\deg_z \le 77 - d$, $\deg_{\lambda_i} \le 17$ and $\deg_\lambda \le 38$.
+
+\subsubsection{Points, evaluation and reconstruction}\label{subsec:points}
+
+The grid has $80$ values of $z \in \F_p^\times$ with $\beta(z) \ne 0$ and $h(z) \ne 0$, $78$ for interpolation and two withheld for
+control, and for each $z$ $18$ radii (with distinct squares) such that every radial point used is regular, $d_i \ne 0$ and
+$g_j \ne 0$ (Lemma~\ref{lem:fermionic-base}). A key is $(x; y_1 \le y_2 \le y_3)$ with entries $\le 17$ and sum $\le 38$; its point is
+$(z, r_x, r_{y_1}, r_{y_2}, r_{y_3})$, with $r_x$ in the marked pair. There are $13468$ keys, and since $R_d$ is symmetric in its last
+three arguments they give the marked values at all ordered $4$-tuples of nodes with sum $\le 38$. In all I evaluated
+$80 \cdot 13468 = 1\,077\,440$ points by Theorem~\ref{thm:point-formula}, with a multithreaded C++ program, in about $90$ CPU hours
+for all ten primes.
+% GAP: that the program implements exactly the conventions fixed in the proof of Theorem A.4 is
+% supported by the controls of Section A.4.4, not by an independent line-by-line review.
+
+The evaluation ran modulo the two products $113 \cdot 139 \cdot 181 \cdot 199 \cdot 211 \cdot 241 \cdot 283 \cdot 293 =
+2385494660287341877$ and $317 \cdot 337 = 106829$, which suffices since $W_p$ depends only on $P^*$ modulo $p$. A point with a pivot
+that was not a unit modulo one of the primes was recomputed for that prime alone, and a node radius divisible by $p$ was
+replaced and every key using it evaluated again. For each prime the data therefore form the complete lower-set grid of
+Lemma~\ref{lem:lower-set-interpolation}.
+
+For fixed $d$ and $z$ and node indices $a, b, c, e$ with $a + b + c + e \le 38$ put
+\[
+  V_d(a, b, c, e) = \frac{C_d(r_a; r_b, r_c, r_e) + C_d(r_b; r_a, r_c, r_e) + C_d(r_c; r_a, r_b, r_e) + C_d(r_e; r_a, r_b, r_c)}
+                         {4\, (r_a r_b r_c r_e)^{[d]}},
+\]
+where $C_d(r_x; \cdot)$ is the computed value with $r_x$ in the marked pair. Then $V_d(a, b, c, e) = \Rsym_d(z, \lambda_a, \lambda_b, \lambda_c, \lambda_e)$,
+and the following lemma with the lower set $\mathcal A = \{\alpha \in \N^4 : \alpha_i \le 17,\ |\alpha| \le 38\}$ recovers $\Rsym_d(z, \cdot)$.
+
+\begin{lemma}\label{lem:lower-set-interpolation}
+Let $\mathcal A$ be a finite lower set in $\N^4$, and let $x^{(i)}_0, x^{(i)}_1, \dots$ be distinct nodes in a field for each
+coordinate $i$. Every polynomial $f$ with monomial support in $\mathcal A$ is determined by its values at the points
+$x_\alpha = (x^{(1)}_{\alpha_1}, \dots, x^{(4)}_{\alpha_4})$, $\alpha \in \mathcal A$, and its coefficients in the Newton basis
+$N_\alpha(x) = \prod_i \prod_{r < \alpha_i} (x_i - x^{(i)}_r)$ are obtained by one-variable divided differences along each axis.
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+$N_\alpha$ is $x^\alpha$ plus monomials $x^\beta$ with $\beta < \alpha$, so the $N_\alpha$, $\alpha \in \mathcal A$, span the same space as the $x^\alpha$.
+$N_\alpha(x_\beta) = 0$ unless $\alpha \le \beta$, and $N_\alpha(x_\alpha) \ne 0$, so the evaluation matrix is triangular with
+nonzero diagonal. The divided difference of order $a$ along the first axis uses only points with first index
+$\le a$, which lie in $\mathcal A$, and isolates the terms with $\alpha_1 = a$; repeating along the other axes gives the
+coefficients.
+\end{proof}
+
+The coefficients of the monomial symmetric functions were then interpolated in $z$, compared with the two withheld
+values, and converted to elementary blocks $c\, z^q e^\gamma$ with $c \in \F_p$. These blocks were contracted as in Section~\ref{sec:radial-moments}.
+Reconstruction and contraction take a few minutes per prime.
+
+\subsubsection{Sector values}\label{subsec:family-run}
+
+The sector values $\rho_d$ of \eqref{eq:sector-sum}, the number of elementary blocks, and their sums $W_p(P^*)$ with the residues of
+Section~\ref{sec:proof-main}:
+
+\begin{center}
+\small\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrr*{8}{r}rr}
+\toprule
+$p$ & $n$ & blocks & $\rho_0$ & $\rho_1$ & $\rho_2$ & $\rho_3$ & $\rho_4$ & $\rho_5$ & $\rho_6$ & $\rho_7$ & $W_p(P^*)$ & $D_n/p^3$\\
+\midrule
+$113$ & $120$ & $461690$ & $26$ & $15$ & $62$ & $20$ & $22$ & $60$ & $2$ & $7$ & $101$ & $100$\\
+$139$ & $146$ & $462683$ & $59$ & $135$ & $23$ & $88$ & $50$ & $30$ & $137$ & $78$ & $44$ & $12$\\
+$181$ & $188$ & $463527$ & $71$ & $104$ & $65$ & $165$ & $150$ & $9$ & $136$ & $98$ & $74$ & $160$\\
+$199$ & $206$ & $463658$ & $180$ & $29$ & $7$ & $94$ & $39$ & $101$ & $183$ & $40$ & $76$ & $44$\\
+$211$ & $218$ & $463833$ & $157$ & $175$ & $155$ & $163$ & $198$ & $74$ & $153$ & $87$ & $107$ & $45$\\
+$241$ & $248$ & $464099$ & $229$ & $181$ & $214$ & $188$ & $6$ & $139$ & $23$ & $160$ & $176$ & $40$\\
+$283$ & $290$ & $464489$ & $42$ & $66$ & $118$ & $0$ & $87$ & $191$ & $107$ & $63$ & $108$ & $198$\\
+$293$ & $300$ & $464465$ & $82$ & $259$ & $260$ & $282$ & $41$ & $163$ & $20$ & $0$ & $228$ & $118$\\
+$317$ & $324$ & $464501$ & $41$ & $198$ & $45$ & $168$ & $100$ & $34$ & $275$ & $235$ & $145$ & $57$\\
+$337$ & $344$ & $464602$ & $79$ & $81$ & $135$ & $302$ & $111$ & $209$ & $142$ & $307$ & $18$ & $152$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\subsubsection{Controls}\label{subsec:controls}
+
+All controls are exact and passed; (a) to (c) and (e) were run for every prime. They fall into five groups.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Known small moments.} Put $S_N(P) = (N!)^2\, [z^N]\, e^{5040 z} H_P(z)$; by Theorem~\ref{thm:moment-identity}(a),
+  $S_N(P^*) = Z_4\, N!\, A(N)$. The reconstructed $P^*$ gives $S_N(P^*) \equiv (Z_4, 0, \dots, 0, -7 Z_4 D_8) \pmod p$ for
+  $N = 0, \dots, 8$, as \PI{Proposition~2.2} and $A(8) = -7 D_8/8!$ \cite[Lemma~7.2(3)]{AT26} require (with $D_8 = 8!\, 7!\, U_8$,
+  $U_8 = 6210846720$ \cite{AT26}); for $p = 113$ this is $(55, 0, 0, 0, 0, 0, 0, 0, 95)$. These are nine checks of the
+  complete pipeline. Independently of the run, the radial evaluation of
+  \PI{Lemma~4.1} was verified exactly for the invariants $p_1, p_1^2, p_2, p_1^3, p_1 p_2, p_3$ by expansion in the $56$ pair
+  variables, and $C_j = R_4(e_4^j)$ of Section~\ref{sec:radial-moments} agrees with the Fischer norm of $\pf(Y)^j$ from the
+  antisymmetric Cayley identity \cite[Theorem~2.3]{CSS}. The recursion of Proposition~\ref{prop:moment-recursion} agrees with the
+  factorial formula for all $151$ moments with $s, a, b, c \le 3$ and $a + 2b + 3c + 4s \le 16$ (exact, modulo $2^{61} - 1$), and
+  \eqref{eq:gradient-identity} holds at random points for $r \le 7$.
+\item \emph{Consistency of reconstruction and contraction.} The withheld $z$-values agree with the interpolants. The
+  reconstructed polynomials are $S_4$-symmetric, which tests the assembly and the interpolation only, since the averaging
+  produces the symmetry. They satisfy the bounds of Remark~\ref{rem:sharper-bounds} and are divisible by $e_4^{\lfloor d/2 \rfloor}$
+  (Proposition~\ref{prop:prefactor}(c)). In every term of $W_p$ of every block the radial weight is divisible by the power of
+  $p$ in $j!\,(j+d)!\,l!$ (Lemma~\ref{lem:weights-mod-p3}), a test of the implementation of $W_p$.
+\item \emph{The Gaussian matrix formula.} At two random points modulo each of the ten primes, the kernel
+  $e^{5040 z + E_0} \beta^{-49} P^*$ assembled from the reconstructed blocks agrees with the symmetrised Gaussian matrix formula
+  \PI{Theorem~A.1 and~Corollary~A.3} in every coefficient $t^a u^b$ with $a, b \le 3$, and with $\min(a, b) \le 1$, $\max(a, b) \le 9$.
+\item \emph{Row data.} The bosonic data, the fermion bilinears and the singleton rows of the evaluator ($92$, $192$ and $1422$
+  entries, with signs, normal order, radius exponents and orders in $z$) agree entry by entry with a second construction
+  directly from \PI{Lemma~2.8}, which lists the blocks in a different order. Changing a sign or an order in that
+  construction produces mismatches.
+\item \emph{Source and prefactor.} With $C_7$ expanded from \eqref{eq:source-prefactor}, the numbers
+  $(N!)^2 [z^N]\, e^{5040 z} H_{C_7}(z)$, with $H_{C_7}$ as in \PI{Section~6}, agree with $S_N(P^*)$ of (a) for
+  $N \le 30$; the criterion \PI{Theorem~2.6} itself reproduces for $m = 3$ the known residues \PI{Section~7}.
+\end{enumerate}
+Control (d) tests the row data completely. The other conventions of Section~\ref{sec:point-evaluation} are tested through the
+radial diagonal moments $S_N$, $N \le 8$, in (a) and through the low coefficients stated in (c). Control (e) tests the passage from $C_7$ to
+$P^*$ independently of the point evaluation.
+
+\subsubsection{Code and data}\label{subsec:code-data}
+
+The repository of this paper, \url{https://github.com/totallyunknown/alon-tarsi-p-plus} (tag \texttt{p-plus-7-v1}), contains the
+programs in the directory \texttt{p-plus-7/code} (C++17), with the grids of the computation, and in \texttt{p-plus-7/data} the reconstructed block files of all ten primes ($18$ MB compressed, with SHA-256
+checksums). The three steps check different things:
+\begin{center}
+\small
+\begin{tabular}{lll}
+\toprule
+command & checks & time\\
+\midrule
+\texttt{pplus7 contract} & block files $\to$ $\rho_d$, $W_p(P^*)$, $D_n/p^3$; controls (a), (b) & up to a minute per prime\\
+\texttt{run}, \texttt{repair}, \texttt{prove} & point formula, grid, reconstruction $\to$ block files & about $90$ CPU hours\\
+\texttt{rowcheck} & row data against \PI{Lemma~2.8} (control (d)) & under a second\\
+\bottomrule
+\end{tabular}
+\end{center}
+A fresh run of \texttt{pplus7 contract} on the published block files reproduces the table of Section~\ref{subsec:family-run}. The full
+computation is reproduced by \texttt{pplus7 run}, \texttt{repair} and \texttt{prove} with \texttt{-{}-write-blocks} on the published grids,
+which recompute the point values, reconstruct the polynomials and write the block files; these can be compared with the archived
+ones through their SHA-256 checksums (there is no separate comparison command).

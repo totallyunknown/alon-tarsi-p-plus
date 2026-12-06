@@ -1,6 +1,6 @@
 # A modular criterion for the Alon-Tarsi conjecture at orders p + m
 
-Nils Juenemann. Preprint in preparation.
+Nils Juenemann. Preprint hexagon:2612.00574, https://hexagonmath.org/pdf/2612.00574v1 (the version of tag `p-plus-m-v1`).
 
 Let D_n be the coefficient of the product of all x_ij in det(X)^n; the Alon-Tarsi conjecture states that D_n ≠ 0 for even
 n. For every odd m ≥ 3 the paper constructs a power series Φ_m with integer coefficients, independent of the prime p, from a

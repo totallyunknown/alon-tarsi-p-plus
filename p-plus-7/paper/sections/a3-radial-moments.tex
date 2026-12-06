@@ -1,0 +1,95 @@
+\subsection{Radial moments and the contraction}\label{sec:radial-moments}
+
+To evaluate $W_p$ on a polynomial given in elementary symmetric functions, one needs the integers
+$\mathcal M(\alpha, k, l)$ modulo $p^2$ (Lemma~\ref{lem:weights-mod-p3}) for symmetric radial parts. Direct expansion of $\Delta^4$ is too slow for
+degrees around $120$, but the moments satisfy a short recursion.
+
+For $s \ge 0$ put $C_s = R_4(e_4^s) = \prod_{i=0}^3 (s+2i)!/(2i)!$, $\pi_s = C_{s+1}/C_s =
+(s+1)(s+3)(s+5)(s+7)$, and $\chi_s(b, c) = R_4(e_4^s e_2^b e_3^c)/C_s$.
+
+\begin{proposition}\label{prop:moment-recursion}
+$\chi_s(0, 0) = 1$, and for $b \ge 1$, $c \ge 0$
+\begin{multline*}
+  2 \chi_s(b,c) = (3s+14+b+2c)(4s+26+2b+3c)\, \chi_s(b-1,c)\\
+  + 3(b-1)\, \chi_s(b-2,c+1) + 4c\, \pi_s \chi_{s+1}(b-1,c-1),
+\end{multline*}
+and for $c \ge 1$
+\begin{multline*}
+  6 \chi_s(0,c) = (2s+c+5)(3s+2c+13)(4s+3c+25)\, \chi_s(0,c-1)\\
+  + 2(c-1)\, \pi_s (16s+11c+88)\, \chi_{s+1}(0,c-2),
+\end{multline*}
+terms with a negative index being omitted. Moreover
+\[
+  R_4(e_1^a e_2^b e_3^c e_4^s) = C_s\, (4s+28+2b+3c)(4s+29+2b+3c) \cdots (4s+27+2b+3c+a)\, \chi_s(b, c).
+\]
+In particular every $R_4(e_1^a e_2^b e_3^c e_4^s)$ is $C_s$ times an integer combination divided only
+by powers of $2$ and $3$, and the recursion can be run modulo any power of a prime $p > 3$ without
+dividing by $C_s$.
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+Two identities hold for any number $r$ of radii. First, with $\Gamma_{k\ell} = \sum_i \lambda_i (\partial_i e_k)(\partial_i e_\ell)$, $e_0 = 1$ and
+$e_q = 0$ for $q > r$,
+\begin{equation}\label{eq:gradient-identity}
+  \Gamma_{k\ell} = \sum_{j=0}^{k-1} (\ell - k + 2j + 1)\, e_{k-1-j}\, e_{\ell+j} \qquad (k, \ell \ge 0);
+\end{equation}
+indeed, with $E(x) = \prod_i (1 + x \lambda_i)$ one has $\sum_k (\partial_i e_k) x^k = x E(x)/(1 + x \lambda_i)$, so
+$\sum_{k,\ell} \Gamma_{k\ell} x^k y^\ell = \sum_i \lambda_i\, \frac{x E(x)}{1 + x\lambda_i} \frac{y E(y)}{1 + y \lambda_i} =
+\frac{xy}{x - y}\bigl(x E'(x) E(y) - y E'(y) E(x)\bigr)$ by partial fractions, and comparing coefficients gives
+\eqref{eq:gradient-identity}. Second, let $w_s = e^{-e_1} e_r^s \Delta_r^4$ on the positive orthant and $E_s[g] = \int g w_s / \int w_s$.
+Integrating $\sum_i \partial_i(\lambda_i (\partial_i e_k) f w_s) = 0$ (the factor $\lambda_i$ makes the boundary terms vanish), and using
+$\sum_i \partial_i e_k = (r - k + 1) e_{k-1}$, $\sum_i \lambda_i \partial_i e_k = k e_k$ and
+$\lambda_i \partial_i e_k - \lambda_j \partial_j e_k = (\lambda_i - \lambda_j)\, e_{k-1}^{(ij)}$ for the Vandermonde term, gives
+\[
+  k\, E_s[e_k f] = (r - k + 1)(s + 1 + 2(r - k))\, E_s[e_{k-1} f] + E_s\Bigl[ \sum_i \lambda_i (\partial_i e_k)(\partial_i f) \Bigr].
+\]
+Now take $r = 4$, so $E_s[g] = R_4(e_4^s g)/C_s$. The $e_1$ formula is \PI{Lemma~4.2} for the weight $w_s$. For $k = 2$,
+$f = e_2^{b-1} e_3^c$, \eqref{eq:gradient-identity} gives $\Gamma_{22} = e_1 e_2 + 3 e_3$ and $\Gamma_{23} = 2 e_1 e_3 + 4 e_4$, and with
+$E_s[e_1 g] = (28 + 4s + \deg g)\, E_s[g]$ and $E_s[e_4 g] = \pi_s E_{s+1}[g]$ this is the first recursion. For $k = 3$,
+$f = e_3^{c-1}$ and $\Gamma_{33} = e_2 e_3 + 3 e_1 e_4$ give
+$3 \chi_s(0,c) = (2s+c+5)\, \chi_s(1,c-1) + 3(c-1)\, \pi_s (4s+26+3c)\, \chi_{s+1}(0,c-2)$, and inserting the first
+recursion for $\chi_s(1, c-1)$ gives the second. 
+\end{proof}
+
+The factorials in the coefficients of $H_\mu$ (Lemma~\ref{lem:moment-sum}(a)) can contain $p$. Most such terms vanish modulo $p$, and
+for the others the radial weights modulo $p^2$ suffice.
+
+\begin{lemma}\label{lem:weights-mod-p3}
+Let $p > 7$ be prime, let $\mu = t^a u^b T^d \lambda^\alpha$ be a charge-balanced monomial as in Lemma~\ref{lem:moment-sum}, and let $j, l \ge 0$ with
+$M + j + l \le p + 7$. The quotient $\mathcal M(\alpha, d+j, l)/(j!\,(j+d)!\,l!)$ is an integer by Lemma~\ref{lem:moment-sum}(b).
+\begin{enumerate}[label=(\alph*)]
+\item If $j + d \ge p$, then $p$ divides the quotient.
+\item If $j + d < p$, write $l! = p^e u_l$ with $e = \lfloor l/p \rfloor \le 1$ and $u_l$ prime to $p$. Then $p^e$ divides $\mathcal M(\alpha, d+j, l)$ and
+  \[
+    \frac{\mathcal M(\alpha, d+j, l)}{j!\,(j+d)!\,l!} \equiv \frac{\mathcal M(\alpha, d+j, l)/p^e}{j!\,(j+d)!\,u_l} \pmod p,
+  \]
+  so $\mathcal M(\alpha, d+j, l)$ modulo $p^2$ suffices, and modulo $p$ if $l < p$. If $l \ge p$, then $M + j \le 7$.
+\end{enumerate}
+$G_q(k_1, k_2, k_3)$ modulo $p$ is obtained by repeated multiplication of power series by $(1 - 72z)$ and division by $(1 + 36z)$,
+$(1 + 120z)$, which only needs the integer recursion $g_n \leftarrow g_n - c\, g_{n-1}$.
+\end{lemma}
+% Backing: [proved here] (elementary: all arguments are < 2p, so v_p(n!) = floor(n/p)).
+
+\begin{proof}
+All of $j$, $j + d \le M + j$ and $l$ are at most $p + 7 < 2p$, so each of the three factorials contains $p$ at most once.
+(a) Every exponent of $\lambda_i$ in $\lambda^\alpha e_4^{d+j} e_2^l$ is at least $d + j \ge p$, so each of the four factorials
+in every term of $\mathcal M_4$ contains $p$, and $p^4 \mid \mathcal M(\alpha, d+j, l)$. As $j + d + l \le p + 7 < 2p$, the factorial $l!$ is then prime to
+$p$, so the denominator contains $p$ at most twice. (b) Here $j!$ and $(j+d)!$ are prime to $p$, and the quotient is an integer, which
+gives the divisibility and the congruence. If $l \ge p$, then $M + j \le p + 7 - l \le 7$.
+\end{proof}
+
+With these, $W_p$ of a charge-balanced polynomial is computed term by term. The polynomial is given as a list of blocks
+\[
+  c \cdot t^{d + q} u^q T^{[d]} e_1^{g_1} e_2^{g_2} e_3^{g_3} e_4^{g_4}, \qquad c \in \Z_{(p)},\ d \ge 0,\ g_4 \ge \lfloor d/2 \rfloor,
+\]
+and each block contributes through Lemma~\ref{lem:moment-sum}(a) and \eqref{eq:w-functional} modulo $p$. Since
+$T^{[d]} e_4^{g_4} = T^d e_4^{g_4 - \lfloor d/2 \rfloor}$, the radial weight is
+$\mathcal M(\cdot, d+j, l) = Z_4 R_4(e_1^{g_1} e_2^{g_2 + l} e_3^{g_3} e_4^{g_4 + \lceil d/2 \rceil + j})$, and $|\alpha|$ is replaced by
+$g_1 + 2g_2 + 3g_3 + 4(g_4 - \lfloor d/2 \rfloor)$. The two terms of each shift $d \ge 1$ in \eqref{eq:shift-expansion} have the same diagonal part
+(Theorem~\ref{thm:moment-identity}(a)), hence the same series $H$ and the same value of $W_p$. Therefore
+\begin{equation}\label{eq:sector-sum}
+    W_p(P^*) = \rho_0 + \rho_1 + \dots + \rho_7, \qquad \rho_0 = W_p(\widehat R_0), \qquad \rho_d = 2 W_p(t^d T^d \widehat R_d) \quad (d \ge 1).
+\end{equation}
+Moreover $W_p$ only depends on the symmetrisation of each $\widehat R_d$ over $S_4$ acting on $\lambda$, since $R_4$
+is symmetric.

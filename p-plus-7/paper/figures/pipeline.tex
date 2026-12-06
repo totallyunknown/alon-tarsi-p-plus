@@ -1,0 +1,30 @@
+% Figure: structure of the proof (top row, Section 3 with Part I) and of the computation (bottom row, Appendix A).
+\begin{tikzpicture}[
+  font=\footnotesize,
+  box/.style={draw=black!60, rounded corners=2pt, align=center, text width=2.45cm, minimum height=1.15cm, inner sep=3pt},
+  proof/.style={box, fill=blue!7},
+  comp/.style={box, fill=orange!12},
+  arr/.style={-{Stealth[length=2.2mm]}, thick, black!70},
+  node distance=0.42cm]
+  \node[proof] (pair) {pairing for eight indices \PI{Theorem~2.3}};
+  \node[proof, right=of pair] (elim) {elimination of the \mbox{non-pair} variables (Sections~\ref{subsec:whole-and-seven-blocks}--\ref{subsec:exact-mask-kernels})};
+  \node[proof, right=of elim] (pstar) {$P^* \in \Z[t, u, r]$, bounds\\ (Proposition~\ref{prop:prefactor}, \ref{prop:degree-bounds})};
+  \node[proof, right=of pstar] (hser) {$H_{P^*} = Z_4 \Phi_7$\\ (Theorem~\ref{thm:moment-identity})};
+  \node[proof, right=of hser] (crit) {criterion with $W_p$\\ (Theorem~\ref{thm:uniform-precise}, \PI{Theorem~2.6})};
+  \node[comp, below=1.05cm of elim] (point) {point formula modulo $p$ (Theorem~\ref{thm:point-formula})};
+  \node[comp, right=of point] (interp) {interpolation of $R_d^{\mathrm{sym}}$ on a grid (Section~\ref{subsec:points})};
+  \node[comp, right=of interp] (contr) {contraction with radial moments (Section~\ref{sec:radial-moments})};
+  \node[comp, right=of contr] (res) {$W_p(P^*) \ne 0$ for ten primes, Theorem~\ref{thm:order-120}};
+  \draw[arr] (pair) -- (elim);
+  \draw[arr] (elim) -- (pstar);
+  \draw[arr] (pstar) -- (hser);
+  \draw[arr] (hser) -- (crit);
+  \draw[arr] (elim) -- (point);
+  \draw[arr] (point) -- (interp);
+  \draw[arr] (interp) -- (contr);
+  \draw[arr] (contr) -- (res);
+  \draw[arr] (pstar) -- (interp);
+  \draw[arr] (crit) -- (res);
+  \node[anchor=east, font=\footnotesize\itshape, black!70] at ([xshift=-0.15cm]point.west) {computation};
+  \node[anchor=south west, font=\footnotesize\itshape, black!70] at ([yshift=0.08cm]pair.north west) {proof};
+\end{tikzpicture}

@@ -1,0 +1,161 @@
+\subsection{Evaluating \texorpdfstring{$P^*$}{P*} at a point}\label{sec:point-evaluation}
+
+The finite expansion \eqref{eq:finite-expansion} proves that $P^*$ is a polynomial with the bounds of Section~\ref{sec:degree-bounds}; the
+point formula below evaluates the same polynomial efficiently, but by itself it would not prove polynomiality, since it inverts a
+matrix. $P^*$ has far too many coefficients to be expanded symbolically from \eqref{eq:finite-expansion}, but its eight
+shift coefficients $C_0, \dots, C_7$ of Proposition~\ref{prop:prefactor}(c) can be evaluated at any given point
+$(z, r_1, \dots, r_4)$ of $\F_p^5$ at which $\beta$ and $F$ do not vanish. The high bosons are integrated first, while the singleton rows are still
+present, and then the high fermions. What remains is an ``effective action'' in the $14$ singleton
+variables, from which all $2^7$ exact masks are read off at once.
+
+\subsubsection{Normalised variables}\label{subsec:normalised-variables}
+
+The Gaussian identities are first derived as formal identities in characteristic $0$; the normalised contractions are then
+evaluated over $\Q(z, r)$. Every quantity in the final formula
+\eqref{eq:point-formula} lies in $\Z[1/210][z, r, \beta^{-1}, F^{-1}]$, since $\exp(\Ecal)$ stops after the seventh power, so the formula
+can be reduced modulo every prime $p > 7$ at points with $\beta(z) \ne 0$ and $F(z, r) \ne 0$.
+Write $\varepsilon$ for a formal variable standing for $1/t$, so $u = z \varepsilon$. Replace every left singleton and
+left high fermion by $\varepsilon^{1/2}$ times a new variable, every right singleton by $\varepsilon^{1/2}$ times, and
+every right high fermion by $\varepsilon^{-1/2}$ times a new variable, and every right high boson $w'_B$ by
+$w'_B / \varepsilon$ (formally adjoin $\varepsilon^{1/2}$; it disappears from all final expressions).
+
+\begin{lemma}\label{lem:normalised-variables}
+After this substitution:
+\begin{enumerate}[label=(\roman*)]
+\item A left singleton row with $s$ singletons, $f$ high fermions and $h$ high bosons, coefficient $c$,
+  becomes $c\, \varepsilon^{(s+f)/2 - 1}$ times the new monomial; a right one, with the sign $(-1)^{(s+f)/2}$ of $\rho$
+  (Lemma~\ref{lem:berezin}) included, becomes $(-1)^{(s+f)/2} z c\, \varepsilon^{(s-f)/2 + 1 - h}$ times the new monomial. All these
+  exponents are nonnegative integers, by Lemma~\ref{lem:singleton-rows}(ii).
+\item The base fermion matrix becomes $\Mcal_0 = \begin{psmallmatrix} G & I\\ -I & -z G' \end{psmallmatrix}$ (independent of $\varepsilon$), and
+  $\pf(\Mcal_0) = F$.
+\item For the singleton-free bosonic Gaussian of Lemma~\ref{lem:bosonic-data}, the vector $(w, w'/t)$ has mean
+  $\nu + \varepsilon \eta$ and covariance $\varepsilon \Sigma_0$, where on a complementary pair of four-sets
+  \[
+    \nu = (z \Kmat' l/\beta,\ l/\beta), \qquad \eta = (z l'/\beta,\ z \Kmat l'/\beta), \qquad
+    \Sigma_0 = \begin{pmatrix} z \Kmat'/\beta & I/\beta\\ I/\beta & \Kmat/\beta \end{pmatrix},
+  \]
+  and on a six-set $\nu = (0, l)$, $\eta = (z l', 0)$, $\Sigma_0 = \begin{psmallmatrix} 0 & 1\\ 1 & 0 \end{psmallmatrix}$.
+\item For an exact mask $M$ the coefficient of $\theta_M \theta'_M$ in the original variables is $t^{|M|}$
+  times the coefficient of the new variables.
+\end{enumerate}
+\end{lemma}
+% Backing: [proved here].
+
+\begin{proof}
+(i) Left: $t \cdot \varepsilon^{s/2} \varepsilon^{f/2} = \varepsilon^{(s+f)/2 - 1}$. Right: $u (\varepsilon^{1/2})^s (\varepsilon^{-1/2})^f
+(1/\varepsilon)^h = z\, \varepsilon^{1 + (s-f)/2 - h}$. These are the orders $a_L$ and $a_R$ of Lemma~\ref{lem:singleton-rows}. (ii) The left quadratic
+part $t \frac12 \psi^T G \psi$ becomes $\frac12 \psi^T G \psi$. The right one, with the sign $-1$ of $\rho$ on quadratic
+terms, becomes $-z \frac12 \psi'^T G' \psi'$. The identity coupling of Lemma~\ref{lem:berezin} and the coefficient extraction of
+the $224$ high fermions are unchanged, since the scalings of the two sides cancel (factor $t^{56} t^{-56}$). By Lemma~\ref{lem:grassmann-gaussian} with $K = L = \emptyset$ and $\sg_{112} = 1$, $\pf(\Mcal_0) = F$. (iii) is Lemma~\ref{lem:bosonic-data}(b), (c) after dividing the right components of
+the mean by $t$ and the right rows and columns of $\Sigma$ by $t$. (iv) Each of the $2|M|$ singleton
+variables carries $\varepsilon^{1/2} = t^{-1/2}$.
+\end{proof}
+
+\subsubsection{Bosons first}\label{subsec:bosons-first}
+
+Let $V(\varepsilon, Z)$ be the sum of all normalised singleton rows of both sides ($Z = (w, w'/t)$, the right
+rows including $(-1)^{(s+f)/2}$ and $z$). It is a polynomial in $\varepsilon$ whose coefficients are even elements of
+the Grassmann algebra of the $14$ singletons and $224$ high fermions, and it is affine in $Z$ (every
+singleton row has $h \le 1$). Write $V = a(\varepsilon) + J(\varepsilon)^T Z$.
+
+\begin{proposition}\label{prop:boson-step}
+The normalised high bosonic contraction of $\exp(V)$ is $\exp(S(\varepsilon))$ with
+\begin{equation}\label{eq:effective-action}
+  S(\varepsilon) = V(\varepsilon, \nu) + \varepsilon\, \eta^T J(\varepsilon) + \frac{\varepsilon}{2} J(\varepsilon)^T \Sigma_0 J(\varepsilon).
+\end{equation}
+$S$ is a polynomial in $\varepsilon$ of degree at most $4$; it is at most quadratic in the high fermions, and
+its high-fermion quadratic part has the form $\frac{\varepsilon}{2} \Psi^T \Delta \Psi$, where every entry of $\Delta$ has
+singleton degree $2$, and $\Delta$ vanishes outside the $56 + 56$ high fermions of the three-element sets.
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+By Lemma~\ref{lem:bosonic-gaussian} (over the commutative ring of even Grassmann elements) the normalised
+contraction is the Wick functional with mean $m = \nu + \varepsilon \eta$ and covariance $C = \varepsilon \Sigma_0$, and for an
+affine exponent $E[\exp(a + J^T Z)] = \exp(a + J^T m + \frac12 J^T C J)$, which is \eqref{eq:effective-action}. Degrees, from
+Lemma~\ref{lem:normalised-variables}(i) and Lemma~\ref{lem:singleton-rows}(ii): a left row has $\varepsilon$-order $a_L \le 2$ and a right row $a_R \le 4$; a row
+containing a high boson has order at most $1$ on the left and at most $2$ on the right.
+The term $\varepsilon\, \eta^T J$ has order at most $1 + 2 = 3$. The covariance term has order at most $1$ plus the
+orders of the two gradients: left-left $\le 1+1+1$, right-right $\le 1+2+2 = 5$, cross $\le 1+1+2 = 4$. A right-right term of
+order $5$ needs two right rows with a boson and four singletons each, that is, eight right singletons, whereas only seven are
+available. $S$ has degree $\le 4$ in $\varepsilon$. By Lemma~\ref{lem:singleton-rows}(iv) a row with two high fermions is of
+type $1+1+3+3$ and a row with a high boson and a high fermion of type $1+3+4$; their gradient products
+give exactly one factor $\varepsilon$ through $\Sigma_0$, and their high fermions are three-sets. Hence the high-fermion
+quadratic part is $\frac{\varepsilon}{2} \Psi^T \Delta \Psi$ with $\Delta$ of singleton degree $2$, supported on the three-set fermions.
+\end{proof}
+
+\subsubsection{Fermions second}\label{subsec:fermions-second}
+
+Order the Grassmann variables as $(\theta, \theta', \Psi)$ with $\Psi = (\psi, \psi')$ ($224$ entries), and
+bring every term of $S$ into this order (a term written as left variables followed by right
+variables, with $f_L$ left high fermions and $s_R$ right singletons, acquires the sign
+$(-1)^{f_L s_R}$). Then
+\[
+  S = B(\varepsilon, \Theta) + s(\varepsilon, \Theta)^T \Psi + \frac{\varepsilon}{2} \Psi^T \Delta \Psi,
+\]
+with $B$ even and $s$ odd in the $14$ singletons $\Theta = (\theta, \theta')$.
+
+\begin{proposition}\label{prop:fermion-step}
+Put $X = \Mcal_0^{-1} \Delta$. Then $X$ has singleton degree $2$, $X^8 = 0$, and
+\[
+  [\Psi_{\mathrm{top}}] \exp\bigl( \tfrac12 \Psi^T \Mcal_0 \Psi + S \bigr) = F \exp\bigl( \Ecal(\varepsilon, \Theta) \bigr),
+\]
+\begin{equation}\label{eq:effective-action-fermions}
+  \Ecal = B + \frac12 \sum_{k=0}^6 (-\varepsilon)^k s^T X^k \Mcal_0^{-1} s
+  + \frac12 \sum_{k=1}^7 \frac{(-1)^{k+1}}{k} \varepsilon^k \tr(X^k),
+\end{equation}
+where $[\Psi_{\mathrm{top}}]$ is the coefficient of $\psi_1 \cdots \psi_{112} \psi'_1 \cdots \psi'_{112}$ (taken to the right of the
+singletons).
+\end{proposition}
+% Backing: [proved here].
+
+\begin{proof}
+With $M = \Mcal_0 + \varepsilon \Delta$ (entries in the commutative ring of even singleton polynomials)
+the Grassmann Gaussian integral with odd sources $s$ (anticommuting with $\Psi$) is
+$[\Psi_{\mathrm{top}}] \exp(\frac12 \Psi^T M \Psi + s^T \Psi) = \pf(M) \exp(\frac12 s^T M^{-1} s)$ (Wick's theorem with sources, compare \cite[Theorem~A.15(a)]{CSS}), by the change of
+variables $\Psi \mapsto \Psi - M^{-1} s$ (check of the sign: for $M = \begin{psmallmatrix} 0 & m\\ -m & 0 \end{psmallmatrix}$ both sides equal
+$m - s_1 s_2$). Since $\Delta$ has singleton degree $2$ and there are $14$ singletons, $X^8 = 0$ and
+$M^{-1} = \sum_{k \le 7} (-\varepsilon X)^k \Mcal_0^{-1}$; the terms with $k = 7$ in the source term have singleton
+degree $16$ and vanish. $\pf(M)/\pf(\Mcal_0)$ is the square root with constant term $1$ of
+$\det(I + \varepsilon X) = \exp(\tr \log(I + \varepsilon X))$, and $2$ is invertible, which gives the trace term.
+Finally $\pf(\Mcal_0) = F$ (Lemma~\ref{lem:normalised-variables}(ii)).
+\end{proof}
+
+\subsubsection{The point formula}\label{subsec:point-formula}
+
+Together with the Berezin form of Lemma~\ref{lem:berezin}, the two steps give the shift coefficients of $P^*$ at a point.
+
+\begin{theorem}\label{thm:point-formula}
+Let $p > 7$ be prime, and let $(z, r) \in \F_p^5$ with $\beta(z) \ne 0$ and $F(z, r) \ne 0$. For
+an exact mask $M \subseteq \{1, \dots, 7\}$ let $\theta_M \theta'_M$ be the ordered product of the $\theta_a$, $a \in M$,
+followed by the $\theta'_a$, $a \in M$. Then, with $\Ecal$ from \eqref{eq:effective-action-fermions} (computed with the data of the
+normalised rows at this point) and for $0 \le d \le 7$,
+\begin{equation}\label{eq:point-formula}
+\begin{split}
+  C_d(z, r) = \beta^{14} F \sum_{M:\, |M| \ge d} &\omega^{7-|M|} (-1)^{|M|(|M|-1)/2}\\
+  &\cdot [\varepsilon^{|M|-d}]\, [\theta_M \theta'_M] \exp\bigl( \Ecal(\varepsilon, \Theta) \bigr),
+\end{split}
+\end{equation}
+where $\exp(\Ecal)$ is expanded modulo $\varepsilon^8$; it is a finite sum, since every term of $\Ecal$ has
+positive even singleton degree, so the exponential series stops after the seventh power.
+\end{theorem}
+% Backing: [proved here]; the signs rest on the Berezin form (lem:berezin, eq:berezin-mask) and prop:fermion-step.
+
+\begin{proof}
+By Lemma~\ref{lem:berezin} applied to all $119 + 119$ Grassmann variables (the rows are even, and $\rho$ is a ring
+homomorphism on even elements), with the order $x = (\theta, \psi)$, $y = (\theta', \psi')$, the exact mask $M$ part of the
+pairing of $e^{tP_c}$ and $e^{uQ_c}$ is obtained from $e^{tP_c(x)} e^{u \rho(Q_c)(y)} \prod_b (1 + \psi_b \psi'_b) \prod_{a \notin M}
+\theta_a \theta'_a$, with the high bosons contracted (the contraction is linear over the even
+Grassmann coefficients and commutes with taking coefficients). Reordering the top monomial from
+$(\theta, \psi, \theta', \psi')$ to $(\theta, \theta', \psi, \psi')$ costs $(-1)^{112 \cdot 7} = 1$, and the global
+sign splits as $(-1)^{119 \cdot 118/2} = (-1)^{7 \cdot 6/2} (-1)^{112 \cdot 111/2} (-1)^{7 \cdot 112}$, whose last two
+factors are $1$; the factor $(-1)^{7 \cdot 6/2}$ together with \eqref{eq:berezin-mask} for $n = 7$ gives $(-1)^{|M|(|M|-1)/2}$. The
+singleton-free parts give $\beta^{-35} e^{E_0}$ (Lemma~\ref{lem:bosonic-data}) and the base fermion Gaussian. Normalising
+as in Lemma~\ref{lem:normalised-variables} and using Propositions~\ref{prop:boson-step} and~\ref{prop:fermion-step}, the coefficient of $\theta_M \theta'_M$ in the
+original variables equals $\beta^{-35} e^{E_0} F\, t^{|M|} [\theta_M \theta'_M] \exp(\Ecal(1/t))$. Hence
+$C_M(\Lambda(\mathbf r)) = \beta^{-35} e^{E_0} F\, t^{|M|} T_M(1/t)$ with $T_M(\varepsilon)$ the signed coefficient, so
+$\Pi_M(t, z/t) = \beta^{2|M|} F\, t^{|M|} T_M(1/t)$ and, by Definition~\ref{def:prefactor}, $P^*(t, z/t) = \beta^{14} F
+\sum_M \omega^{7-|M|} t^{|M|} T_M(1/t)$. Taking the coefficient of $t^d$ gives \eqref{eq:point-formula}. All identities hold
+in the ring $\Z[1/210][z, r, 1/\beta, 1/F]$ and therefore after reduction modulo $p$ and evaluation at
+a point where $\beta$ and $F$ are units.
+\end{proof}
